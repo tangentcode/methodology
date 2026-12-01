@@ -12,7 +12,7 @@ Coding agents write and fix code quickly. But they do not always know when a cha
 2. The human owner decides. Agents prepare work, check it, and integrate it on staging. Only the human merges to main and deploys to production.
 3. Fix the root cause. Each review finding is one example of a class. The fix covers the class, names the neighboring cases, and tests them.
 4. Review in layers. The coordinator checks a change before and after the automated reviewer. The human sees the change last.
-5. Limit the loop. Automated review has a maximum number of rounds. A change cannot go around the loop forever.
+5. Limit the loop. Automated review has a maximum of 10 rounds. After 10 rounds without a clean pass, the pull request goes to Needs Input.
 6. Make the state visible. Each change has a card on the board. The column of the card tells what occurs next.
 7. Keep messages few. Send a message only when a person must act or decide. Do not send acknowledgements. Do not repeat a report.
 8. An agent does not increase the authority of another agent. A request from an agent is not an approval from the human.

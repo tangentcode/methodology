@@ -6,7 +6,7 @@ This page describes the tools that run the workflow on the coordinator host. The
 
 The tools run the loop and the gate in [workflow.md](workflow.md) and [review.md](review.md). They use these board columns:
 
-- **Ready** is the board column between Needs Input and Staging. It is the buffer of finished pull requests. Finished work piles up here, because a merge is easier than a first implementation. Each Ready pull request has no live first-implementation process and no open P1 or P2 findings. The automated review of the current head is clean, or it is at the round limit or has timed out and the post-check of the coordinator has passed. A Ready pull request is not merged into the staging branch, not deployed, and not gated. The one exception is a pull in a [screenshot wait](review.md#screenshot-waits). It is not on the staging environment. Its agent was closed with `/exit`. Its tmux window, saved session, branch, and worktree stay, so a reserved slot can revive the agent with feedback. See [Close idle agents with /exit](working-agreements.md#close-idle-agents-with-exit).
+- **Ready** is the board column between Needs Input and Staging. It is the buffer of finished pull requests. Finished work piles up here, because a merge is easier than a first implementation. Each Ready pull request has no live first-implementation process and no open P1 or P2 findings. The automated review of the current head is clean, or a review request has timed out and the post-check of the coordinator has passed. A pull request that used 10 Codex rounds without a clean pass goes to Needs Input, not to Ready. See [Round limit](review.md#round-limit). A Ready pull request is not merged into the staging branch, not deployed, and not gated. The one exception is a pull in a [screenshot wait](review.md#screenshot-waits). It is not on the staging environment. Its agent was closed with `/exit`. Its tmux window, saved session, branch, and worktree stay, so a reserved slot can revive the agent with feedback. See [Close idle agents with /exit](working-agreements.md#close-idle-agents-with-exit).
 - **Staging** is the board column with no fixed cap. Any Ready pull request that merges cleanly, by `git merge-tree`, with main, the staging branch (`work`), and every Human Review and Staging pull request may enter. When the column drops below a floor (default 2), the cascade pulls the next clean Ready pull request. This column was formerly named Pending. The option id did not change, so no card lost its status. Commands that say "Pending" in their names act on this column. Tools match columns by option id, not by name.
 - **Human Review** holds exactly two pull requests whenever two prepared pull requests are available, and never more than two.
 
@@ -16,7 +16,7 @@ Only Staging and Human Review are merged into the staging branch and deployed to
 
 ## What starts the tools
 
-Three triggers start the tools: a GitHub event, a board-move event, and a periodic tick.
+Three triggers start the tools: a GitHub event, a board-move event, and a short poll by `swarm-promoted`.
 
 ### GitHub events
 
@@ -28,13 +28,24 @@ The hook starts the matching tool for that event. It does not start a full coord
 
 A move of a project card is a signal. It can mean that Human Review dropped to one pull request, that the human rejected a change, or that a question was answered. The primary trigger is a webhook for project item events. That webhook runs `~/bin/swarm-advance --cascade` at once, so a new pull request can enter Human Review in seconds, and the rest of the chain can refill in the same run. A slow poll every few minutes is only a backup, in case an event is missed.
 
-### The periodic tick
+### The poll and other backups
 
-A timer runs one pass of the tools on a regular interval. The tick is a safety net for lost events. It also does work that events do not cover. It reports stalls. It starts the next new-work coding agent when fewer than 3 new-work agents are running and an Active issue has no pull request yet. It pulls the next clean Ready pull request into Staging when Staging is below the floor. It does not stop a first-implementation agent to free a slot, and it does not take a revival slot for new work.
+`swarm-promoted` is the refill daemon. A merge or board-move webhook wakes it, and it also polls, so a missed event still refills Human Review and Staging. On a pass, if a Human Review slot is open or Staging is below the floor, it runs the same cascade as `~/bin/swarm-advance --cascade`. The pane watcher checks worker sessions about once a minute. The sanity check runs at startup, on board-change events, and about once an hour.
 
-On each pass, the tick reports the board status. If a Human Review slot is open or Staging is below the floor, it runs `~/bin/swarm-advance --cascade`, which promotes the first Staging pull request when a Human Review slot is open, pulls the next clean Ready pull request while Staging is below the floor, may also pull other Ready pull requests that already merge cleanly, and starts the next new-work coding agent when fewer than 3 new-work agents are running and an Active issue has no pull request yet. If a pull request is eligible for Ready but is not yet in that column, the tick records the pass and moves the card to Ready.
+The older `swarm-tick` command is not the backstop. [tangentswarm #165](https://github.com/tangentcode/tangentswarm/issues/165) reports that it is no longer scheduled. This page does not claim what is on the live crontab, which was not checked for this edit.
 
-The tick opens a draft pull request only when its worker can start, and it checks that the worker started. A draft with no live worker does not sit in In Progress.
+The launcher opens a draft pull request only when its worker can start, and it checks that the worker started. A draft with no live worker does not sit in In Progress.
+
+## Who the tools wake
+
+On Project 6 (the methodology and tangentswarm repositories), the tools wake MethBot for four kinds of event:
+
+- `done`: a worker finished a pull request
+- `needs-input`: a worker asked a question only the human can answer
+- `exception`: a launch or merge cleanup step failed
+- `pull`: Backlog issues were queued so a worker can start
+
+These are the `METHBOT_KINDS` in the swarm tools. Other alerts go to swarmbot.
 
 ## The pull step into Staging
 
@@ -52,7 +63,7 @@ When Human Review drops to one, `~/bin/swarm-advance --cascade` runs the whole j
 
 ## The global lock
 
-Gate checks, promotions from Staging into Human Review, and merges into the staging branch share one global lock. Only one of these operations runs at a time. This is true for every caller: the event hook, the tick, and any helper agent. See [The pull into Staging](review.md#the-pull-into-staging).
+Gate checks, promotions from Staging into Human Review, and merges into the staging branch share one global lock. Only one of these operations runs at a time. This is true for every caller: the event hook, the `swarm-promoted` poll, and any helper agent. See [The pull into Staging](review.md#the-pull-into-staging).
 
 The lock file is `~/.cache/swarm-serial.lock`. The just-in-time cascade holds this lock for the whole run. A caller that finds the lock busy queues a rerun. The process that holds the lock drains every queued rerun before it exits.
 
@@ -88,7 +99,7 @@ With no flag, it only checks and prints a table. `--apply N` takes the lock, che
 
 ### swarm-advance
 
-`~/bin/swarm-advance --cascade` is the just-in-time cascade command. It takes the shared lock and, in one serial run, promotes the first Staging pull request into Human Review with the cheap check when a slot is open, pulls the next clean Ready pull request while Staging is below the floor (default 2), may also pull other Ready pull requests that already merge cleanly, by `git merge-tree`, with main, the staging branch (`work`), and every Human Review and Staging pull request, and starts the next new-work coding agent when fewer than 3 new-work agents are running and an Active issue has no pull request yet. The expensive steps happen only at pull time. It never rebases or reworks a pull request just to fill Staging. If the lock is busy, it queues a rerun. The process that holds the lock drains that rerun before it exits. See [The just-in-time cascade](review.md#the-just-in-time-cascade). This command is being built in [tangentswarm #26](https://github.com/tangentcode/tangentswarm/pull/26).
+`~/bin/swarm-advance --cascade` is the just-in-time cascade command. It takes the shared lock and, in one serial run, promotes the first Staging pull request into Human Review with the cheap check when a slot is open, pulls the next clean Ready pull request while Staging is below the floor (default 2), may also pull other Ready pull requests that already merge cleanly, by `git merge-tree`, with main, the staging branch (`work`), and every Human Review and Staging pull request, and starts the next new-work coding agent when fewer than 3 new-work agents are running and an Active issue has no pull request yet. The expensive steps happen only at pull time. It never rebases or reworks a pull request just to fill Staging. If the lock is busy, it queues a rerun. The process that holds the lock drains that rerun before it exits. See [The just-in-time cascade](review.md#the-just-in-time-cascade).
 
 ### pending-promote
 

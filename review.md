@@ -5,7 +5,7 @@
 A change goes through four reviews, in this sequence:
 
 1. **Coordinator pre-check**, before the first automated review.
-2. **Automated review**, for a maximum number of rounds.
+2. **Automated review**, for a maximum of 10 rounds. After 10 rounds without a clean pass, the pull request goes to Needs Input.
 3. **Coordinator post-check**, after the automated review is clean and before the merge to staging.
 4. **Human review**, after the change runs on staging and the pull request shows it.
 
@@ -42,7 +42,7 @@ The maintainer set this policy on 2026-11-07. Before that, on the same day, pull
 
 ## Round limit
 
-Automated review has a maximum number of rounds. Ten rounds is a good limit. After the limit, workers continue to fix each finding from the coordinator or the human. But the coordinator makes sure of those fixes itself and does not request more automated reviews. The limit stops a change from going around the loop forever on findings of less and less value.
+Automated review has a maximum of 10 rounds. After 10 rounds without a clean Codex pass, the coordinator does not request another review. It moves the pull request to Needs Input, with a question on the pull request that says it has had 10 Codex rounds without passing and lists the open findings. The worker stops, as it does for any other Needs Input question. The code for this is [tangentswarm #183](https://github.com/tangentcode/tangentswarm/issues/183).
 
 A finding that arrives late, after a card is in Human Review, also counts. The card goes back to In Progress until the fix is done.
 
@@ -153,11 +153,11 @@ A webhook event does not run the gate for a draft pull request, or for a pull re
 
 The human reviews the change on staging and in the pull request. Only the human merges to main and deploys to production.
 
+A comment alone does not move a ticket, except when it is the human's answer to an open question. When the human answers an open question, for example one in Needs Input, by commenting on the pull request or the issue himself, that comment is his answer. The coordinator must pick it up, act on it, and move the card on. It must not ask the same question again in chat, and it must not leave the card stuck. A comment that is not an answer does not move the card.
+
 A comment from the human on a pull request in Human Review does not move the card. The human can come back later and add more comments. Only a column move by the human starts the next step from Human Review:
 
 - Human Review to In Progress means that the human rejected the change. The coordinator sends the comments to the worker.
-
-When the human answers an open question, for example one in Needs Input, by commenting on the pull request or the issue himself, that comment is his answer. The coordinator must pick it up, act on it, and move the card on. It must not ask the same question again in chat, and it must not leave the card stuck. A comment that is not an answer does not move the card.
 
 - Needs Input to In Progress means that the questions are answered. The coordinator sends the answers, and the worker continues the work. The coordinator makes this move when the human's comment is the answer, or when the human moves the card.
 
@@ -189,8 +189,8 @@ The rule from 2026-11-17 ([issue #64](https://github.com/tangentcode/methodology
    - The work merge, the redeploy, and the gate happen only at pull time, and only one pull at a time.
    - Moving the first Staging pull request to Human Review is a card move after the cheap check, so it is almost instant. It does not run the full gate again.
 3. Ready is a board column between Needs Input and Staging. It is the buffer of finished pull requests. Finished work piles up here, because a merge is easier than a first implementation. Ready is also the finish line for a first-implementation coding agent. Agents work Active issues and the backlog until their pull requests are in Ready. See [Coding agent slots](#coding-agent-slots).
-   - A pull request in Ready is finished. Its worker is done. The automated review of the current head is clean, or it is at the round limit or has timed out and the post-check of the coordinator has passed. No P1 or P2 findings are open. If a person can see the change, the preview check passed and its screenshots are in the pull request.
-   - Thus Ready means two things on the exact head: the automated review is clean (or at its limit, as above), and a MinBot pass comment names that head. The post-check of the coordinator writes that comment. If a person can see the change, it also means a third thing: the preview check passed on that head. See [Screenshots from a preview of the real app](#screenshots-from-a-preview-of-the-real-app).
+   - A pull request in Ready is finished. Its worker is done. The automated review of the current head is clean, or a review request has timed out and the post-check of the coordinator has passed. A pull request that used 10 Codex rounds without a clean pass goes to Needs Input, not to Ready. See [Round limit](#round-limit). No P1 or P2 findings are open. If a person can see the change, the preview check passed and its screenshots are in the pull request.
+   - Thus Ready means two things on the exact head: the automated review is clean (or a review has timed out, as above), and a MinBot pass comment names that head. The post-check of the coordinator writes that comment. If a person can see the change, it also means a third thing: the preview check passed on that head. See [Screenshots from a preview of the real app](#screenshots-from-a-preview-of-the-real-app).
    - A pull request in Ready is not merged into the staging branch, not deployed, not gated, and not on the staging environment. The one exception is a pull in a [screenshot wait](#screenshot-waits).
    - Pull requests in Ready wait in this order:
      1. The one active fast-track pull request, if it is in Ready. See [Fast track](#fast-track).
@@ -244,7 +244,7 @@ The status output shows the fast-track card clearly, including how long it has b
 
 <a id="one-gate-or-merge-at-a-time"></a>
 
-Only one process can merge into the staging branch, deploy staging again, run the gate, or promote a pull request from Staging at a time. This applies to every caller, including the event hook, the periodic scan, and helper agents.
+Only one process can merge into the staging branch, deploy staging again, run the gate, or promote a pull request from Staging at a time. This applies to every caller, including the event hook, the `swarm-promoted` poll, and helper agents.
 
 These operations share one lock:
 
