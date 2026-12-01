@@ -153,10 +153,13 @@ A webhook event does not run the gate for a draft pull request, or for a pull re
 
 The human reviews the change on staging and in the pull request. Only the human merges to main and deploys to production.
 
-A comment from the human on a pull request in Human Review, or on a card in Needs Input, does not move the card. The human can come back later and add more comments. Only a column move by the human starts the next step of the workflow:
+A comment from the human on a pull request in Human Review does not move the card. The human can come back later and add more comments. Only a column move by the human starts the next step from Human Review:
 
 - Human Review to In Progress means that the human rejected the change. The coordinator sends the comments to the worker.
-- Needs Input to In Progress means that the human answered the questions. The coordinator sends the answers, and the worker continues the work.
+
+When the human answers an open question, for example one in Needs Input, by commenting on the pull request or the issue himself, that comment is his answer. The coordinator must pick it up, act on it, and move the card on. It must not ask the same question again in chat, and it must not leave the card stuck. A comment that is not an answer does not move the card.
+
+- Needs Input to In Progress means that the questions are answered. The coordinator sends the answers, and the worker continues the work. The coordinator makes this move when the human's comment is the answer, or when the human moves the card.
 
 Automation must act directly on these column-move events.
 
