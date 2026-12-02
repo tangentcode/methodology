@@ -69,7 +69,7 @@
 
 **Root-cause rule.** Fix the cause of a finding, write a list of its neighboring cases, and test each one.
 
-**Round.** One automated review of the current head. There is a maximum number of rounds.
+**Round.** One automated review of the current head. There is a maximum of 10 rounds. After 10 rounds without a clean Codex pass, the pull request goes to Needs Input. See [Round limit](review.md#round-limit).
 
 **Stacked pull request.** A pull request whose head also has the changes of a base pull request that is in Human Review. Its body starts with a banner that names the base. Human Review holds a maximum of one stacked pull request. If the human rejects the base, the coordinator resets the stacked pull request to its plain branch before the human can merge it.
 

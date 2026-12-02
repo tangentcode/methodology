@@ -24,7 +24,7 @@ The coordinator checks a change before and after the automated reviewer. The hum
 
 ## Limit the loop
 
-Automated review has a maximum number of rounds. A change cannot go around the loop forever.
+Automated review has a maximum of 10 rounds. After 10 rounds without a clean pass, the pull request goes to Needs Input.
 
 ## Make the state visible
 
