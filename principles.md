@@ -6,13 +6,13 @@ These are the general principles of the method. They tell how the team works. Th
 
 The attention of the human owner is the scarce resource. This method sends that attention to decisions, review, and new work. The human must not have to free stuck agents or find unfinished changes.
 
-When the human starts work, the work is ready. Each card that needs the human is easy to find. Open issues that wait on a review or a decision of the human are in Triage. Finished changes are in Human Review. Questions are in Needs Input. Every board has a Triage column, including the board that tracks this methodology. A board that does not have a Needs Input column yet keeps those question cards in their current column. But each of those cards must show clearly that it waits on the human, for example with a label and a question on the card. The human reviews the Triage items, approves finished changes, answers the questions, tries the software, and writes new issues.
+When the human starts work, the work is ready. Each card that needs the human is easy to find. Open issues that wait on a review or a decision of the human are in Triage. Finished changes that the human must check himself carry the `human-review` label and are in Human Review. Other finished changes are in Final Review, where the manager agent of the board approves them and merges them. Questions are in Needs Input. Every board has a Triage column, including the board that tracks this methodology. A board that does not have a Needs Input column yet keeps those question cards in their current column. But each of those cards must show clearly that it waits on the human, for example with a label and a question on the card. The human reviews the Triage items, approves the changes in Human Review, answers the questions, tries the software, and writes new issues.
 
 The coordinator bot, the worker agents, and the automation keep the work moving between sessions. Do not let work stop without attention. Use scripts to find stuck worker agents within minutes. Do not make the coordinator bot watch each session itself. Put mechanical steps in deterministic scripts. Then the coordinator bot and the worker agents use their attention on judgment.
 
 ## The human owner decides
 
-Agents prepare work, check it, and integrate it on staging. Only the human merges to main and deploys to production.
+Agents prepare work, check it, and integrate it on staging. The manager agent of the board may approve a change in Final Review and merge it to main. Only the human approves a change in Human Review and merges that change to main. A production deploy still needs a clear decision from the human, except where a project already deploys automatically when main changes.
 
 ## Fix the root cause
 
@@ -20,7 +20,7 @@ Each review finding is one example of a class. The fix covers the class, names t
 
 ## Review in layers
 
-The coordinator checks a change before and after the automated reviewer. The human sees the change last.
+The coordinator checks a change before and after the automated reviewer. For a pull request with the `human-review` label, the human sees the change last. For every other pull request, the manager agent of the board sees the change last.
 
 ## Limit the loop
 

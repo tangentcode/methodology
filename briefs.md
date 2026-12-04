@@ -1,6 +1,6 @@
 # Briefs
 
-A brief is the written instruction of the owner bot to one worker agent for one change. A change is a full issue or a named part of one. The coordinator starts the worker and sends the brief. The worker must be able to start from the brief only, without a request for more context.
+A brief is the written instruction of the manager agent to one worker agent for one change. A change is a full issue or a named part of one. The coordinator starts the worker and sends the brief. The worker must be able to start from the brief only, without a request for more context.
 
 ## One concern for each pull request
 

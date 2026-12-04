@@ -1,7 +1,7 @@
 flowchart TD
-    A([Issue in Triage]) --> B[Owner bot writes options]
+    A([Issue in Triage]) --> B[Manager agent writes options]
     B --> C{Human decides in a comment,<br/>or moves the issue}
-    C -->|owner bot has questions,<br/>issue not moved to Active| Q[Questions on the issue,<br/>issue stays in Triage]
+    C -->|manager agent has questions,<br/>issue not moved to Active| Q[Questions on the issue,<br/>issue stays in Triage]
     Q --> C
     C -->|brief written,<br/>card to Backlog| D[Coordinator starts worker]
     C -->|moves the issue to Active| D
@@ -24,8 +24,11 @@ flowchart TD
     PV -->|fails| I
     RQ -->|Staging below target:<br/>pull one at a time| L[Merge into staging,<br/>deploy staging,<br/>verify served commit]
     L --> M{Gate into Staging}
-    M -->|passes| P[Staging,<br/>3 to 5]
-    P -->|Human Review slot opens,<br/>card move| N[Human Review,<br/>exactly two]
+    M -->|passes| P[Staging,<br/>no fixed cap, floor of 2]
+    P -->|Final Review slot opens,<br/>no human-review label| FR[Final Review,<br/>exactly two]
+    P -->|Human Review slot opens,<br/>human-review label| N[Human Review,<br/>exactly two]
     M -->|fails| I
+    FR -->|manager agent moves card to In Progress,<br/>or late finding| I
+    FR -->|manager agent merges| O([Main])
     N -->|human moves card to In Progress,<br/>or late finding| I
-    N -->|human merges| O([Main])
+    N -->|human merges| O
