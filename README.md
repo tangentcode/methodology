@@ -8,8 +8,8 @@ Coding agents write and fix code quickly. But they do not always know when a cha
 
 ## Principles
 
-1. Optimize for human attention. The attention of the human is the scarce resource. When the human starts work, each card that needs the human is in Triage, Human Review, or Needs Input. The human reviews items that wait on a decision, approves finished changes, tries the software, and writes new issues.
-2. The human owner decides. Agents prepare work, check it, and integrate it on staging. Only the human merges to main and deploys to production.
+1. Optimize for human attention. The attention of the human is the scarce resource. When the human starts work, each card that needs the human is in Triage, Human Review, or Needs Input. The human reviews items that wait on a decision, approves the changes in Human Review, tries the software, and writes new issues. Other finished changes go to Final Review, where the manager agent of the board approves them and merges them.
+2. The human owner decides. Agents prepare work, check it, and integrate it on staging. The manager agent of the board may approve a change in Final Review and merge it to main. Only the human approves a change in Human Review and merges that change to main. A production deploy still needs a clear decision from the human, except where a project already deploys automatically when main changes.
 3. Fix the root cause. Each review finding is one example of a class. The fix covers the class, names the neighboring cases, and tests them.
 4. Review in layers. The coordinator checks a change before and after the automated reviewer. The human sees the change last.
 5. Limit the loop. Automated review has a maximum of 10 rounds. After 10 rounds without a clean pass, the pull request goes to Needs Input.
@@ -22,9 +22,9 @@ See [principles.md](principles.md).
 
 ## Roles
 
-- **Human owner.** Sets priorities. Decides Triage issues in comments, or by a move of the issue to Active or to Backlog. Reviews finished changes. Merges to main and deploys.
-- **Owner bot.** Owns the product decisions for its area. Writes options on Triage issues, asks questions, and writes briefs.
-- **Coordinator bot.** Sends Triage comments to the owner bot. Starts and steers worker agents from briefs. Does its own checks. Moves cards in the pull request loop. Merges approved changes into staging. Reports to the human.
+- **Human owner.** Sets priorities. Decides Triage issues in comments, or by a move of the issue to Active or to Backlog. Reviews changes in Human Review. Merges those changes to main and deploys to production.
+- **Manager agent.** The AI agent assigned to run one board or product. This role was previously called owner bot. It owns the product decisions for its board. It writes options on Triage issues, asks questions, and writes briefs. It approves pull requests in Final Review and merges them to main.
+- **Coordinator bot.** Sends Triage comments to the manager agent. Starts and steers worker agents from briefs. Does its own checks. Moves cards in the pull request loop. Merges approved changes into staging. Reports to the human. It does not merge to main.
 - **Worker agents.** Coding agents in terminal sessions. Each worker owns one change on one branch.
 - **Automated reviewer.** A code review service. It reads each change and reports findings by priority.
 - **Ops agent.** The only agent that makes root-level changes on shared machines.
@@ -33,7 +33,7 @@ See [roles.md](roles.md).
 
 ## The loop in one paragraph
 
-Work starts as an issue in Triage. The owner bot writes options. The human decides in a comment, or by a move of the issue to Active or to Backlog. A move to Active, with no comment, is sufficient approval to start the worker. If that issue has open questions, the worker takes the default or recommended answer and states it in the pull request body. The owner bot asks questions on the issue, or it writes a brief and moves the card to Backlog. The coordinator starts a worker agent. The worker makes the branch and pushes a first commit. The coordinator opens a draft pull request against main, with a closing link to the issue. It assigns the issue to the swarm and moves the issue card to Active, or keeps it there. Then the worker continues and pushes tests with the code. The coordinator checks the change. Then the automated reviewer reviews it, for a maximum number of rounds. The worker fixes each finding at its root cause. When the change is clean, the coordinator checks it again. If a person can see the change, the swarm deploys it on a preview site of the real app, checks it there, and takes the screenshots there. Then the pull request moves to Ready. The coordinator merges it into the staging branch, deploys it, and runs the gate only when it pulls the change into the Staging column. The first Staging pull request moves to Human Review when a slot opens, after only a cheap check. The human reviews the change and merges it to main.
+Work starts as an issue in Triage. The manager agent writes options. The human decides in a comment, or by a move of the issue to Active or to Backlog. A move to Active, with no comment, is sufficient approval to start the worker. If that issue has open questions, the worker takes the default or recommended answer and states it in the pull request body. The manager agent asks questions on the issue, or it writes a brief and moves the card to Backlog. The coordinator starts a worker agent. The worker makes the branch and pushes a first commit. The coordinator opens a draft pull request against main, with a closing link to the issue. It assigns the issue to the swarm and moves the issue card to Active, or keeps it there. Then the worker continues and pushes tests with the code. The coordinator checks the change. Then the automated reviewer reviews it, for a maximum number of rounds. The worker fixes each finding at its root cause. When the change is clean, the coordinator checks it again. If a person can see the change, the swarm deploys it on a preview site of the real app, checks it there, and takes the screenshots there. Then the pull request moves to Ready. The coordinator merges it into the staging branch, deploys it, and runs the gate only when it pulls the change into the Staging column. When a slot opens, the first eligible Staging pull request moves to Final Review or to Human Review, after only a cheap check. A pull request with the `human-review` label goes to Human Review, where the human reviews it and merges it to main. Every other pull request goes to Final Review, where the manager agent of the board approves it and merges it to main.
 
 
 See [workflow.md](workflow.md) for the board and the full loop. See [review.md](review.md) for review rounds.
@@ -47,9 +47,9 @@ For a new project, start with [adopting.md](adopting.md).
 | [principles.md](principles.md) | General principles. The first is to optimize for human attention |
 | [roles.md](roles.md) | Who does what, and what each role must not do |
 | [workflow.md](workflow.md) | Triage, board columns, the loop, the definitions of ready and done, and incident reports |
-| [review.md](review.md) | Review layers, the round limit, the root-cause rule, and the gate into Human Review |
+| [review.md](review.md) | Review layers, the round limit, the root-cause rule, the gate at Staging entry, and Final Review and Human Review |
 | [tooling.md](tooling.md) | The coordinator tools that run the loop: events, the tick, the gate commands, the lock, and the API budget |
-| [briefs.md](briefs.md) | The contents of a brief (the owner bot writes it), with a template |
+| [briefs.md](briefs.md) | The contents of a brief (the manager agent writes it), with a template |
 | [safety.md](safety.md) | Credentials, production, root-level operations, and requests from agents |
 | [working-agreements.md](working-agreements.md) | Daily agreements about messages, titles, writing style, and conduct |
 | [adopting.md](adopting.md) | Setup guide for a new project: board, labels, templates, first issue, and gate checklists |
@@ -68,7 +68,7 @@ The method does not need a specific tool. You need these items:
 - A staging environment that an integration branch feeds.
 - A way to send messages to agents in their sessions.
 
-You can change the names of the columns and roles for your team. But keep the gate into Human Review. Keep the rule that only the human merges and deploys. Edit [team-conventions.md](team-conventions.md) so that it records the customs of your team, not those of the original team.
+You can change the names of the columns and roles for your team. But keep the gate at Staging entry. Keep Final Review for the manager agent, and Human Review for the changes the human must check himself. Keep the rule that only the human merges a Human Review pull request and deploys to production, except where a project already deploys automatically when main changes. Edit [team-conventions.md](team-conventions.md) so that it records the customs of your team, not those of the original team.
 
 ## Lessons
 

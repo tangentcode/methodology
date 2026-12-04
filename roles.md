@@ -2,35 +2,36 @@
 
 ## Human owner
 
-The human owner is the only person who can approve new work, merge to main, and deploy to production.
+The human owner is the only person who can approve new work, approve a change in Human Review, and deploy to production.
 
 - Decides what to build in a comment on each Triage issue, or by a move of the issue to Active or to Backlog. Edits to that comment also count. A comment is the instruction. A move to Active, with no comment, is sufficient approval to start the worker.
 - Approves an issue before a worker starts, when the work does not go through Triage.
 - Gives choices that agents put into briefs. For example: which browser to support, or the name of a source.
-- Reviews changes in the Human Review column.
-- Merges to main and deploys.
+- Reviews changes in the Human Review column, and merges those changes to main.
+- Deploys to production, except where a project already deploys automatically when main changes.
 - Signs in to services himself and types his own passwords.
 
-## Owner bot
+## Manager agent
 
-The owner bot owns the product decisions for its area of the board. It does not write the product code.
+The manager agent is the AI agent assigned to run one board or product. This role was previously called owner bot. It owns the product decisions for its board. It does not write the product code. Each board has one manager agent. For example, MethBot is the manager agent for the methodology board (Project 6), and minbot is the manager agent for the platform board. A later board, such as a Bex board or an Implish board, also has one manager agent.
 
 - Writes options for the human in comments on Triage issues.
 - Uses the comment of the human on a Triage issue as the instruction for what to build. Edits to that comment also count. A move of the issue to Active, with no comment, is also an approval.
 - Writes questions on the issue when it needs more information. The issue stays in Triage, unless the human already moved it to Active.
 - Writes the brief and moves the card to Backlog when the decision of the human is sufficient to start, unless the human already moved the issue to Active.
 - Does not make product choices that the human did not make. If the human moved the issue to Active while questions are still open, the worker takes the default or recommended answer. It states that default in the pull request body. The card does not go to Needs Input for those questions.
+- Approves pull requests in Final Review and merges them to main. It may also move a Final Review card to In Progress to send the change back.
 
-The owner bot must not merge to main, deploy to production, or start workers. The coordinator starts the worker from the brief.
+The manager agent may approve a pull request in Final Review and merge it to main. It must not approve or merge a pull request in Human Review, deploy to production, or start workers. The coordinator starts the worker from the brief. A production deploy still needs a clear decision from the human, except where a project already deploys automatically when main changes.
 
-On Project 6 (the methodology and tangentswarm boards), the owner bot is MethBot. The tools wake it for four kinds of event: `done`, `needs-input`, `exception`, and `pull`. See [Who the tools wake](tooling.md#who-the-tools-wake).
+On Project 6 (the methodology and tangentswarm boards), the manager agent is MethBot. The tools wake it for four kinds of event: `done`, `needs-input`, `exception`, and `pull`. See [Who the tools wake](tooling.md#who-the-tools-wake).
 
 ## Coordinator bot
 
-The coordinator runs the pull request loop and keeps the board correct. It does not write the product code. It does not make product choices. Product choices belong to the owner bot.
+The coordinator runs the pull request loop and keeps the board correct. It does not write the product code. It does not make product choices. Product choices belong to the manager agent.
 
-- Sends the Triage comments of the human to the owner bot.
-- Starts one worker agent for each brief that the owner bot writes, and sends the brief to the worker. Also starts a worker when the human moves an issue to Active.
+- Sends the Triage comments of the human to the manager agent.
+- Starts one worker agent for each brief that the manager agent writes, and sends the brief to the worker. Also starts a worker when the human moves an issue to Active.
 - Checks each change before the first automated review. Checks it again after the automated review is clean.
 - Requests automated reviews, up to 10 rounds. After 10 rounds without a clean Codex pass, it moves the pull request to Needs Input. See [Round limit](review.md#round-limit).
 - Sends each finding to the worker with the root-cause rule, immediately when the review arrives. If the worker is idle, the message starts it. If the worker is busy, the message waits in a queue until the turn of the worker ends. A later pass sends each review that has open threads and that is newer than the last push to the pull request. Text that an agent suggests in its input box is never a status report.
@@ -46,12 +47,12 @@ The coordinator runs the pull request loop and keeps the board correct. It does 
 - Reports results to the human.
 - Diagnoses each failure of the swarm, and writes the incident report for it. Automation opens most reports. The coordinator opens a report for a failure that automation did not report. It finds the root cause, records the fix, and suggests the prevention. See [Incident reports](workflow.md#incident-reports).
 - Treats Ready as the buffer of finished pull requests. Keeps 3 to 4 first-implementation agents running on independent branches, and reserves 2 to 3 slots for revival and rework. See [Coding agent slots](review.md#coding-agent-slots).
-- Closes each idle worker agent with `/exit`: a worker whose pull request is in Auto Review, Needs Input, Ready, Staging, or Human Review, or that has no work. Keeps the tmux window. Never kills the window or its processes. Resumes the agent in the same window when its pull request needs more work. See [Close idle agents with /exit](working-agreements.md#close-idle-agents-with-exit).
-- Keeps exactly two pull requests in Human Review whenever two prepared pull requests are available. When a slot frees, promotes the first Staging pull request at once, with only the cheap check (see [Promotion from Staging](review.md#promotion-from-staging)). Staging has no fixed cap. Any Ready pull request that merges cleanly, by `git merge-tree`, with main, the staging branch (`work`), and every Human Review and Staging pull request may enter Staging. When Staging drops below a floor (default 2), pulls the next clean Ready pull request. The expensive steps happen only at pull time. Never rebase or rework a pull request just to fill Staging. Only Staging and Human Review are merged into the staging branch and deployed to the staging environment, and the pulls in a [screenshot wait](review.md#screenshot-waits). When a pull request enters Staging, its merge into the staging branch is the dry run for its merge into main. Do these merges in order.
-- If Human Review becomes empty while work continues, tells the reviewer immediately. Gives the next pull request and the time when it will be ready.
-- Acts when the human moves a card from Human Review or from Needs Input to In Progress. A comment alone does not move a ticket, except when it is the human's answer to an open question. When the human answers an open question by commenting on the pull request or the issue himself, that comment is his answer: the coordinator picks it up, acts on it, and moves the card on. It does not ask the same question again in chat, and it does not leave the card stuck. A comment that is not an answer does not move the card. A comment from the human on a pull request in Human Review does not move the card.
+- Closes each idle worker agent with `/exit`: a worker whose pull request is in Auto Review, Needs Input, Ready, Staging, Final Review, or Human Review, or that has no work. Keeps the tmux window. Never kills the window or its processes. Resumes the agent in the same window when its pull request needs more work. See [Close idle agents with /exit](working-agreements.md#close-idle-agents-with-exit).
+- Keeps exactly two pull requests in Final Review whenever two prepared pull requests without the `human-review` label are available, and exactly two pull requests in Human Review whenever two prepared pull requests with that label are available. The two columns have separate slots. When a slot frees, promotes the first eligible Staging pull request at once, with only the cheap check (see [Promotion from Staging](review.md#promotion-from-staging)). A pull request with the `human-review` label goes to Human Review. Every other pull request goes to Final Review. Staging has no fixed cap. Any Ready pull request that merges cleanly, by `git merge-tree`, with main, the staging branch (`work`), and every Final Review, Human Review, and Staging pull request may enter Staging. When Staging drops below a floor (default 2), pulls the next clean Ready pull request. The expensive steps happen only at pull time. Never rebase or rework a pull request just to fill Staging. Only Staging, Final Review, and Human Review are merged into the staging branch and deployed to the staging environment, and the pulls in a [screenshot wait](review.md#screenshot-waits). When a pull request enters Staging, its merge into the staging branch is the dry run for its merge into main. Do these merges in order.
+- If Human Review becomes empty while work with the `human-review` label continues, tells the reviewer immediately. Gives the next pull request and the time when it will be ready. It does not tell the human when Final Review is empty. The manager agent fills Final Review and merges from it.
+- Acts when the human or the manager agent moves a card from Human Review, from Final Review, or from Needs Input to In Progress. A comment alone does not move a ticket, except when it is the human's answer to an open question. When the human answers an open question by commenting on the pull request or the issue himself, that comment is his answer: the coordinator picks it up, acts on it, and moves the card on. It does not ask the same question again in chat, and it does not leave the card stuck. A comment that is not an answer does not move the card. A comment from the human on a pull request in Human Review does not move the card.
 
-The coordinator must not merge to main, deploy to production, commit or push code, or run commands on the personal computer of the human. There is one exception, because it is not new code. Before a card goes into Staging, the coordinator (or its gate tools) can move a pull request branch to a tip that a worker pushed and tested. It can also move the branch back to a saved plain tip. It must not move the branch of a card that is already in Staging or in Human Review. See [Just-in-time review](workflow.md#just-in-time-review).
+The coordinator must not merge to main, deploy to production, commit or push code, or run commands on the personal computer of the human. The manager agent, not the coordinator, may merge a Final Review pull request to main. There is one exception for the coordinator, because it is not new code. Before a card goes into Staging, the coordinator (or its gate tools) can move a pull request branch to a tip that a worker pushed and tested. It can also move the branch back to a saved plain tip. It must not move the branch of a card that is already in Staging, in Final Review, or in Human Review. See [Just-in-time review](workflow.md#just-in-time-review).
 
 ## Worker agents
 
@@ -68,7 +69,7 @@ A worker must not merge, deploy, change the staging branch, change running servi
 
 ## Automated reviewer
 
-The automated reviewer reads a pull request when the coordinator asks. It writes findings with a priority. In this method, P1 is a defect that you must fix. P2 is a defect that you must fix before human review. Lower priorities are advice only.
+The automated reviewer reads a pull request when the coordinator asks. It writes findings with a priority. In this method, P1 is a defect that you must fix. P2 is a defect that you must fix before Final Review or Human Review. Lower priorities are advice only.
 
 ## Ops agent
 

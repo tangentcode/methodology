@@ -8,7 +8,10 @@ flowchart LR
     IP -->|coordinator pre-check passes<br/>PR marked ready| AR[Auto Review<br/><i>automated reviewer runs</i>]
     AR -->|P1 or P2 finding<br/>PR back to draft| IP
     AR -->|clean + post-check| R[Ready<br/><i>not on the staging environment</i>]
-    R -->|pulled, merge, deploy,<br/>gate passes| P[Staging<br/><i>buffer of 3 to 5</i>]
-    P -->|Human Review slot opens,<br/>card move| HR[Human Review<br/><i>exactly two</i>]
+    R -->|pulled, merge, deploy,<br/>gate passes| P[Staging<br/><i>no fixed cap, floor of 2</i>]
+    P -->|slot opens,<br/>no human-review label| FR[Final Review<br/><i>exactly two</i>]
+    P -->|slot opens,<br/>human-review label| HR[Human Review<br/><i>exactly two</i>]
+    FR -->|manager agent moves the card<br/>or late finding| IP
+    FR -->|manager agent merges to main| D[Done]
     HR -->|human moves the card<br/>or late finding| IP
-    HR -->|human merges to main| D[Done]
+    HR -->|human merges to main| D
