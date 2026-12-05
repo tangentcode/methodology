@@ -111,6 +111,12 @@ flowchart LR
 
 The issue card stays in Active while its pull request is open in a flow column. The pull request card moves through In Progress, Auto Review, Needs Input, Staging, Human Review, and Ready.
 
+### The board as a Petri net
+
+The picture above shows the same board as a Petri net, drawn top to bottom. Columns are circles, steps are bars, and a card is a token that moves through the steps. Work comes in at the top and leaves at the bottom, in Done or Cancelled. A step fires only when every circle that feeds it has a token. That is why Launch needs both a Backlog card and a free worker slot, and why Staging holds one pull request at a time.
+
+The net follows the pull request. It leaves out the Active column, which holds the issue's card while its pull request is in a flow column. Four steps send work back to In Progress: a Codex finding, a failed staging gate, a human rejection in Human Review, and the manager agent sending a pull request back from Ready. A worker slot is taken at launch and given back at merge. The Petri-net panel of the swarm site should draw this same net. The source of the picture is `diagrams-src/petri.py`; edit its tables and run it again when the columns or steps change.
+
 
 ### The Staging place
 
