@@ -12,6 +12,8 @@
 
 **Cheap check.** The only check when a Staging pull request moves to Human Review. The head did not change since the gate, the pull request still merges with main and with each Human Review pull request, and no person commented after the gate, except comments that the coordinator cleared. The full gate does not run again. See [Promotion from Staging](review.md#promotion-from-staging).
 
+**CI column.** The board column between Auto Review and Ready that holds zero or one pull request while its tests run. The coordinator starts the tests there with a manual run on the branch of the pull request. It judges those manual workflow runs by the recorded head SHA, not the pull request check list, and it ignores a later skipped pull-request run on the same head. Green sends the card to Ready. Red sends it to In Progress. A new head sends it back to Auto Review. It replaces the `run-ci` label. See [The CI column](workflow.md#the-ci-column).
+
 **Claude cap.** The maximum number of live Claude agent processes that the start tools allow on the shared build machine. An agent counts only while its process runs. An agent that exited with `/exit` does not count (see Parked worker).
 
 **Coordinator bot.** The agent that runs the pull request loop. It sends Triage comments to the manager agent, steers workers, checks changes, and moves cards. It does not approve or merge pull requests to main. That is the work of the manager agent in Final Review, or of the human in Human Review.

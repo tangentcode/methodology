@@ -33,12 +33,12 @@ When a change touches timing, concurrency, or shared state, the coordinator make
 
 The maintainer set this policy on 2026-11-07. Before that, on the same day, pull request CI was off to decrease the Actions costs, and full suites ran on the shared build machine. Those suites used all the memory, and the machine had to restart.
 
-- Full suites run in GitHub Actions on Linux. They run for each push to a pull request that is ready for review, and for each push to main. They do not run for drafts. When you mark a pull request as ready, validation also starts. A newer push cancels the older run for that pull request or branch.
+- Full suites run in GitHub Actions on Linux. They run for each push to main. For a pull request, they run one time on its head, when the coordinator starts them from the [CI column](workflow.md#the-ci-column). A push to a pull request branch does not start them, so review rounds cost no test runs. A newer manual run on the same branch cancels the older run. (This replaces the rule of 2026-11-07 that ran them for each push to a pull request that is ready for review.)
 - Windows tests run one time each week only. They do not run for pull request pushes or for manual starts.
 - Workers run locally only the targeted test files that they changed. Use one test worker process. For example, with Vitest: `--maxWorkers=1 --no-file-parallelism`. Broad validation runs in Actions.
 - All local test runs and headless browser runs use the shared slot throttle. The throttle lets two runs operate at the same time across all workers. Each run also stays inside the worker resource limit in [working-agreements.md](working-agreements.md).
 - After a merge into the staging branch, the shared build machine runs only quick staging smoke checks. It makes sure of the deployed commit and the site authentication, and it runs a remote smoke test. It never runs full suites.
-- The gate at Staging entry needs green Linux checks on the current head of the pull request. The results of an older head do not count.
+- A pull request goes from the CI column to Ready only when each Linux test workflow has a green manual run on the current head. The coordinator looks up those workflow runs by the head SHA, not the pull request check list, because a manual run is attached to the branch and the commit, not automatically as a pull request check. A later skipped pull-request run on the same head must not hide an earlier green manual run. A skipped run is not green. The results of an older head do not count. The gate at Staging entry uses the same rule for pull requests that go through Staging.
 
 ## Round limit
 
