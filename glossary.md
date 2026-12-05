@@ -57,7 +57,7 @@
 
 **Needs Input.** The column for draft pull requests where a human must answer a question from the worker or the coordinator.
 
-**Next-version branch.** A branch `<branch>-vN`, made by the worker of a pull request that does not merge cleanly into pre-staging with main and with the pull requests in Human Review. N is the next unused number. The branch starts from the merged state. See [Next-version branches](workflow.md#next-version-branches).
+**Next-version branch.** A branch `<branch>-vN`, made by the worker of a pull request that does not merge cleanly into pre-staging with main, with the pull requests in Human Review, and with the pull requests in Ready. N is the next unused number. The branch starts from the merged state. See [Next-version branches](workflow.md#next-version-branches).
 
 **Neighboring cases.** Other examples of the same class of defect as a finding.
 
@@ -69,7 +69,7 @@
 
 **Pending.** The former name of the Staging column. The board option id did not change when the column was renamed. Cards kept their status. Tools must match the option id, not the name. See [Staging](#staging).
 
-**Pre-staging.** A separate checkout of the staging branch, on its own port on the build host. The swarm builds and smoke-tests the next staging there: main, plus every pull request in Human Review, plus the pull request in the Staging place. Only a pre-staging that passed is deployed to the staging environment, as a fast swap. See [Pre-staging and the staging redeploy](review.md#pre-staging-and-the-staging-redeploy).
+**Pre-staging.** A separate checkout of the staging branch, on its own port on the build host. The swarm builds and smoke-tests the next staging there: main, plus every pull request in Human Review and in Ready, plus the pull request in the Staging place. Only a pre-staging that passed is deployed to the staging environment, as a fast swap. See [Pre-staging and the staging redeploy](review.md#pre-staging-and-the-staging-redeploy).
 
 **Preview site.** A staging-like site of the real app, separate from the staging environment. It mirrors the staging branch and has its own data. Before a pull request that a person can see enters the Staging place, the swarm deploys it there, one pull request at a time, checks that the feature works, and takes the screenshots for Human Review or Ready. Then the site resets to the staging branch. See [Screenshots from a preview of the real app](review.md#screenshots-from-a-preview-of-the-real-app).
 
@@ -85,9 +85,9 @@
 
 **Stacked pull request.** A pull request whose head also has the changes of a base pull request that is in Human Review or in Ready. Its body starts with a banner that names the base. If the manager agent or the human rejects the base, the coordinator resets the stacked pull request to its plain branch before anyone can merge it.
 
-**Staging.** The board column, formerly named Pending, that holds zero or one pull request: the one that the swarm is now putting on staging. In it, the swarm runs the tests on the exact head, merges the pull request into pre-staging (main plus every pull request in Human Review), smoke-tests the result, redeploys staging from the pre-staging that passed, and runs the gate. Then the card goes to Human Review when the pull request has the `human-review` label, otherwise to Ready. A pull request without that label enters only when no other pull request without it is in Staging or Ready. See [The Staging place](workflow.md#the-staging-place).
+**Staging.** The board column, formerly named Pending, that holds zero or one pull request: the one that the swarm is now putting on staging. In it, the swarm runs the tests on the exact head, merges the pull request into pre-staging (main plus every pull request in Human Review and in Ready), smoke-tests the result, redeploys staging from the pre-staging that passed, and runs the gate. Then the card goes to Human Review when the pull request has the `human-review` label, otherwise to Ready. A pull request without that label enters only when no other pull request without it is in Staging or Ready. See [The Staging place](workflow.md#the-staging-place).
 
-**Staging environment.** A test environment that the staging branch feeds. The staging branch is an integration branch. It is never merged into main. It must always reflect current main plus the pull requests in Human Review and the pull request in the Staging column. Every merge to main, including a merge by the manager agent from Ready, must get onto this server promptly. It is never taken down for a build: the swarm builds the next version in pre-staging and then redeploys fast. Thus the commit that the staging environment serves is usually a merge that contains the head of a pull request, not the head itself.
+**Staging environment.** A test environment that the staging branch feeds. The staging branch is an integration branch. It is never merged into main. It must always reflect current main plus the pull requests in Human Review and in Ready, and the pull request in the Staging column. Every merge to main, including a merge by the manager agent from Ready, must get onto this server promptly. It is never taken down for a build: the swarm builds the next version in pre-staging and then redeploys fast. Thus the commit that the staging environment serves is usually a merge that contains the head of a pull request, not the head itself.
 
 **Swarm assignment.** An issue is assigned to the swarm when it is on the Project 4 card or has the swarm assignee. The `swarm` label is retired. Do not add it. An issue in Active must be assigned in this way. It must also have exactly one open linked pull request in a flow column, and it must not have the `work2` label.
 

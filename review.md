@@ -120,7 +120,7 @@ The screenshots of a change that a person can see come from a staging-like previ
 
 The coordinator runs this full gate one time, in the Staging place, after the smoke test and the staging redeploy. The command is `hr-gate`. The gate runs before the card leaves the Staging column for Human Review or Ready, and it is not run again when the card moves on. A pull request in Human Review or Ready must never conflict with main, or with any other pull request in Human Review. One pull request can be a stacked pull request (see [Stacked pull requests](workflow.md#stacked-pull-requests)). A card leaves Staging only when all these conditions are true on the current head. Check them in this sequence. Record the result before you move the card.
 
-- The pull request merges cleanly into pre-staging: main plus every pull request in Human Review. If it is a stacked pull request, its body starts with the stacked banner. If it conflicts with main or with a Human Review pull request, it does not pass. Its worker makes the next version branch. See [Next-version branches](workflow.md#next-version-branches).
+- The pull request merges cleanly into pre-staging: main plus every pull request in Human Review and in Ready. If it is a stacked pull request, its body starts with the stacked banner. If it conflicts with main or with a Human Review pull request, it does not pass. Its worker makes the next version branch. See [Next-version branches](workflow.md#next-version-branches).
 - If the pull request is stacked, its base is open in Human Review or in Ready, or its base merged to main. A stacked pull request fails the gate when the manager agent or the human sent its base back or closed it.
 - The card is a pull request. Issue cards never go in a flow column that holds pull requests.
 - The pull request is not a draft. A gate check does not start on a draft. See [The Staging step](#the-staging-step).
@@ -188,7 +188,7 @@ The manager agent reviews the change on staging and merges the head that was on 
 <a id="just-in-time-human-review-flow"></a>
 <a id="just-in-time-review-flow"></a>
 
-The rule is from 2026-12-05. The order of work is: a pull request passes the review and the tests, goes through the Staging place, and then waits in Ready or Human Review. The full checks run one time, in the Staging place. After a merge to main, the swarm puts the new main onto the staging server promptly, together with the pull requests in Human Review, and re-updates those pull requests against the new main so they stay ready to merge cleanly. See [After a merge to main](#after-a-merge-to-main).
+The rule is from 2026-12-05. The order of work is: a pull request passes the review and the tests, goes through the Staging place, and then waits in Ready or Human Review. The full checks run one time, in the Staging place. After a merge to main, the swarm puts the new main onto the staging server promptly, together with the pull requests in Human Review and in Ready, and re-updates the Human Review pull requests against the new main so they stay ready to merge cleanly. See [After a merge to main](#after-a-merge-to-main).
 
 #### Columns and limits
 
@@ -197,7 +197,7 @@ The rule is from 2026-12-05. The order of work is: a pull request passes the rev
    2. Then pull requests with a milestone, ordered by the milestone.
    3. Then the lowest pull request number.
 2. **Staging** holds zero or one pull request. It is the Staging place. See [The Staging step](#the-staging-step).
-3. **Human Review** has no cap. It holds each staged pull request that has the `human-review` label and waits on the human. Each one is merged into pre-staging with main and with every other pull request in Human Review, and must never conflict with them.
+3. **Human Review** has no cap. It holds each staged pull request that has the `human-review` label and waits on the human. Each one is merged into pre-staging with main, with every other pull request in Human Review, and with every pull request in Ready, and must never conflict with them.
 4. **Ready** holds the staged pull requests that wait on the manager agent. At most one pull request without the `human-review` label is in Staging or Ready at a time. A pull request that the human approved can also be in Ready. The manager agent merges it before it takes anything else.
 5. In Progress does not change. Workers build, and the automated reviewer reviews, in parallel. Only the Staging step is serial.
 
@@ -272,7 +272,7 @@ One event that frees the Staging place or Ready, such as a pull request that lea
 
 In that one run:
 
-1. If main moved, build the new staging in pre-staging: the new main plus every pull request in Human Review. Smoke test it, then redeploy staging. See [Pre-staging and the staging redeploy](#pre-staging-and-the-staging-redeploy).
+1. If main moved, build the new staging in pre-staging: the new main plus every pull request in Human Review and in Ready. Smoke test it, then redeploy staging. See [Pre-staging and the staging redeploy](#pre-staging-and-the-staging-redeploy).
 2. Re-update the pull requests in Human Review against the new main. A pull request that no longer merges cleanly goes to In Progress with a merge-main relay.
 3. If the Staging place is free, take the next pull request in the queue of Auto Review. A pull request without the `human-review` label is taken only when no other pull request without that label is in Staging or in Ready. If the pull request does not merge cleanly, try the next one.
 4. The next new-work coding agent starts whenever fewer than 3 new-work agents are running and an Active issue has no pull request yet. See [Coding agent slots](#coding-agent-slots).
@@ -283,11 +283,11 @@ Never rebase or rework a pull request just to fill the Staging place. If a pull 
 
 This rule is from 2026-12-05, 3:02 PM ET. The maintainer said: "we can't take down the staging server ... we have a mock staging area where we make sure all that works, and then redeploy staging", and "we don't introduce a lag". The place where it is built is decided in [tangentswarm #121](https://github.com/tangentcode/tangentswarm/issues/121): it is the build host, tcode.
 
-- **Pre-staging.** A separate checkout of the staging branch, on its own port. It is built as: current main, then every pull request in Human Review, then the one pull request in the Staging place. The merges refuse on a conflict or on conflict markers.
+- **Pre-staging.** A separate checkout of the staging branch, on its own port. It is built as: current main, then every pull request in Human Review and in Ready, then the one pull request in the Staging place. The merges refuse on a conflict or on conflict markers.
 - **Smoke test.** A quick check of the merged result in pre-staging, before every staging deploy. It checks that the build works, that the app starts, and that the main pages and the login respond. The manager agent of the board decides what is in the check for its product. It must be quick. A failure drops or blocks the pull request that caused it: the card goes to In Progress with the failure, and pre-staging is built again without it.
 - **The redeploy.** Only a pre-staging that passed the smoke test is deployed to staging, as a fast swap. The staging server is never stopped for a build, so it never goes down and never lags. The swarm confirms the served `.deploy-sha` after the swap.
 - **A rejected pull request.** A rejected pull request may stay on staging for a short time, until the next rebuild, as long as it breaks nothing. It cannot break anything, because it passed the Staging step.
-- **After a merge to main.** The swarm builds a new pre-staging from the new main and the pull requests in Human Review, smoke tests it, and redeploys staging.
+- **After a merge to main.** The swarm builds a new pre-staging from the new main and the pull requests in Human Review and in Ready, smoke tests it, and redeploys staging.
 
 The code is [tangentswarm #209](https://github.com/tangentcode/tangentswarm/issues/209).
 
@@ -305,7 +305,7 @@ A gate that fails on any other condition is a failure. Build the previous stagin
 
 #### After a merge to main
 
-This rule is from 2026-11-17 ([issue #64](https://github.com/tangentcode/methodology/issues/64)). It was updated on 2026-12-04 and on 2026-12-05. Every merge to main, including a merge by the manager agent from Ready, must get onto the staging server promptly. The staging server must always reflect current main plus the pull requests in Human Review and the pull request in the Staging place. After each merge, the coordinator re-updates the pull requests in Human Review against the new main so they stay ready to merge cleanly. Do not run the full gate again on those pull requests if only main changed.
+This rule is from 2026-11-17 ([issue #64](https://github.com/tangentcode/methodology/issues/64)). It was updated on 2026-12-04 and on 2026-12-05. Every merge to main, including a merge by the manager agent from Ready, must get onto the staging server promptly. The staging server must always reflect current main plus the pull requests in Human Review and in Ready, and the pull request in the Staging place. After each merge, the coordinator re-updates the pull requests in Human Review against the new main so they stay ready to merge cleanly. Do not run the full gate again on those pull requests if only main changed.
 
 - Use a local `git merge-tree` check, cached per main SHA and head SHA, and then update each Human Review pull request that still merges cleanly so that it includes the new main. Keep the card in its column. Send it no relay.
 - A pull request that conflicts goes to In Progress. Send a merge-main relay to its worker only. The worker merges main into the branch, with a merge commit and not a rebase, and fixes the conflict, or makes the next version branch. The new head then goes through the normal loop again, and through the Staging place again.
