@@ -48,7 +48,6 @@ slot
     <gs-edge id="triage-approve--backlog" src="triage-approve" dst="backlog" arrow-state="2" sc="#495057"></gs-edge>
     <gs-edge id="triage--close-not-planned" src="triage" dst="close-not-planned" arrow-state="2" sc="#495057"></gs-edge>
     <gs-edge id="backlog--launch" src="backlog" dst="launch" arrow-state="2" sc="#495057"></gs-edge>
-    <gs-edge id="worker-slot--launch" src="worker-slot" dst="launch" arrow-state="2" sc="#495057"></gs-edge>
     <gs-edge id="launch--in-progress" src="launch" dst="in-progress" arrow-state="2" sc="#495057"></gs-edge>
     <gs-edge id="in-progress--ask" src="in-progress" dst="ask" arrow-state="2" sc="#495057"></gs-edge>
     <gs-edge id="ask--needs-input" src="ask" dst="needs-input" arrow-state="2" sc="#495057"></gs-edge>
