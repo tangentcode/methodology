@@ -27,7 +27,7 @@ Make one board for the repository. Give it a single-select status field with the
 |---|---|---|
 | Inbox | The item is out of the flow for now, or it is a new ticket from a customer. Issues with the `work2` label stay here, even when they have a linked pull request | issue |
 | Discuss | The issue needs careful thought or a conversation. It waits here so that simple Triage items move first | issue |
-| Triage | An agent suggested plans, and the human must decide | issue |
+| Triage | A new issue. The manager agent triages it. It stays only when the human must decide | issue |
 | Backlog | The plan is approved, but it is not in the current sprint | issue |
 | Active | The issue is assigned to the swarm, it does not have the `work2` label, and it has exactly one open linked pull request in a flow column (In Progress, Auto Review, Needs Input, Ready, Staging, Final Review, or Human Review). The number of cards in Active equals the number of pull requests in those flow columns that belong to issues without the `work2` label | issue |
 | In Progress | A worker works on the draft pull request now | draft pull request |
@@ -43,7 +43,7 @@ Make one board for the repository. Give it a single-select status field with the
 
 The Staging column was formerly named Pending. The board option id did not change, so no card lost its status. Tools must match the option id, not the name. See [workflow.md](workflow.md#board-columns) for the full meaning of each column.
 
-Every board has a Triage column, including the board that tracks this methodology. Open issues that wait on the human to review or decide go in Triage. A board can start with a smaller set of columns than the table above, but it must still have that Triage column. Finished pull requests that wait on the human stay in Human Review. Other finished pull requests that wait on a merge stay in Final Review. Draft pull requests that wait on an answer stay in Needs Input.
+Every board has a Triage column, including the board that tracks this methodology. New open issues go in Triage. The manager agent triages them. An issue stays there only when it needs real input from the human. A board can start with a smaller set of columns than the table above, but it must still have that Triage column. Finished pull requests that wait on the human stay in Human Review. Other finished pull requests that wait on a merge stay in Final Review. Draft pull requests that wait on an answer stay in Needs Input.
 
 Board settings:
 
@@ -62,7 +62,7 @@ These labels are still in use:
 
 | Label | Use |
 |---|---|
-| `approved` | The human approved the issue. Workers start only on approved issues. A move to Active also counts as approval. |
+| `approved` | The manager agent or the human approved the issue. Workers start only on approved issues. A move to Backlog by the manager agent, or a move to Active, counts as approval. |
 | `work2` | The issue stays in Inbox, even when it has a linked pull request. That pull request still moves through the flow columns, but it does not count toward the Active total. |
 | `parked` | The human stopped the work for now. Do not touch it until he says otherwise. |
 | `blocked` | The item waits on another change or a decision. Name the blocker in a comment. |
@@ -197,7 +197,7 @@ Do these checks on the current head each time. A new push resets them. Run the g
 
 ### A. Pre-check, before the first automated review
 
-- [ ] The human decided the issue (with a Triage comment, a move to Active, a move to Backlog, or another approval), and the issue is not parked.
+- [ ] The issue is approved: the manager agent moved it to Backlog, or the human decided it (with a Triage comment, a move to Active, a move to Backlog, or another approval). The issue is not parked.
 - [ ] The branch starts from main, and the base of the pull request is main.
 - [ ] The change does what the issue and the brief asked, and nothing more.
 - [ ] The change obeys each choice in the brief.
