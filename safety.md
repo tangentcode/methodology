@@ -9,7 +9,7 @@
 
 ## Production
 
-- The manager agent of the board may merge a Final Review pull request to main. Only the human merges a Human Review pull request to main, and only the human deploys to production, except where a project already deploys automatically when main changes.
+- The manager agent of the board may merge a Ready pull request to main. A pull request with the `human-review` label is merged only after the human moved its card from Human Review to Ready. Only the human deploys to production, except where a project already deploys automatically when main changes.
 - To restart, configure, or change data on a production service, you need a clear decision from the human for that action. A general approval of the work is not sufficient.
 - Staging changes follow the standard workflow. They do not need more approval.
 
