@@ -12,7 +12,7 @@ A brief asks for one concern. If an issue holds a batch of unrelated changes, sp
 - **Where.** The files and modules that the change touches. Also any nearby code that the worker must not use again or change.
 - **First step.** What to read before the worker writes code, and which decision to explain in the pull request body.
 - **The issue.** The full text of the issue, copied into the brief. Then the brief is complete without other documents.
-- **The choices of the human.** Each choice from the Triage comment of the human, and from all later answers. If the human moved the issue to Active with no comment, write the default or recommended answer for each open question. Write them in the first time. Do not let a review round find them.
+- **The choices of the human.** Each choice from the Triage comment of the human, if there is one (an issue that the manager agent approved without a comment has none; say that the manager agent approved it), and from all later answers. If the human moved the issue to Active with no comment, write the default or recommended answer for each open question. Write them in the first time. Do not let a review round find them.
 - **Tests.** The cases that the worker must test. If the change touches save code or handoff code, include an edit made while a save is pending, and a side effect that fails.
 - **Acceptance.** How the human will check the result.
 - **The root-cause rule.** Always include it.
@@ -26,7 +26,7 @@ A brief asks for one concern. If an issue holds a batch of unrelated changes, sp
 # Brief: <short title> (<issue reference>)
 
 Work only in your own checkout. Make one pull request that targets main.
-Issue: <issue reference>. The human owner approved it on <date> (Triage comment, or a move to Active or to Backlog).
+Issue: <issue reference>. Approved on <date> by the manager agent (a move to Backlog) or by the human owner (Triage comment, or a move to Active or to Backlog).
 Pull request title: an imperative phrase that completes "Merging this pull request will ...". For a feature, the title says what to make, for example "Make the back button undo the last annotation while dictating".
 
 ## Base

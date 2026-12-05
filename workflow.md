@@ -221,10 +221,10 @@ Each pull request card gets a status in the same action that adds it to the boar
 
 An issue is ready for a worker when:
 
-- The human decided what to build in a Triage comment, or moved the issue to Active or to Backlog.
+- The issue is approved. The manager agent moved it to Backlog, or the human decided what to build in a Triage comment, or moved the issue to Active or to Backlog.
 - It gives the goal, the approach, and what is out of scope.
 - It has acceptance criteria that a person can check.
-- It has the choices of the human in it.
+- It has the choices of the human in it, when the human made any. For an issue that the manager agent approved, it states that the manager agent approved it.
 - The work is not started only to wait behind other work. Start new first-implementation work from Active issues so that Ready stays fed. The next new-work coding agent starts whenever fewer than 3 new-work agents are running and an Active issue has no pull request yet. See [Coding agent slots](review.md#coding-agent-slots).
 - It does not depend on unmerged work, or the issue names the dependency. If its finished pull request still waits on that work, and that work is not yet in Human Review or in Staging, the pull request does not enter the Staging column.
 

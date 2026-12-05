@@ -62,7 +62,7 @@ These labels are still in use:
 
 | Label | Use |
 |---|---|
-| `approved` | The human approved the issue. Workers start only on approved issues. A move to Active also counts as approval. |
+| `approved` | The manager agent or the human approved the issue. Workers start only on approved issues. A move to Backlog by the manager agent, or a move to Active, counts as approval. |
 | `work2` | The issue stays in Inbox, even when it has a linked pull request. That pull request still moves through the flow columns, but it does not count toward the Active total. |
 | `parked` | The human stopped the work for now. Do not touch it until he says otherwise. |
 | `blocked` | The item waits on another change or a decision. Name the blocker in a comment. |
@@ -197,7 +197,7 @@ Do these checks on the current head each time. A new push resets them. Run the g
 
 ### A. Pre-check, before the first automated review
 
-- [ ] The human decided the issue (with a Triage comment, a move to Active, a move to Backlog, or another approval), and the issue is not parked.
+- [ ] The issue is approved: the manager agent moved it to Backlog, or the human decided it (with a Triage comment, a move to Active, a move to Backlog, or another approval). The issue is not parked.
 - [ ] The branch starts from main, and the base of the pull request is main.
 - [ ] The change does what the issue and the brief asked, and nothing more.
 - [ ] The change obeys each choice in the brief.
