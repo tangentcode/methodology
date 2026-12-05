@@ -2,9 +2,9 @@
 
 ## Human owner
 
-The human owner is the only person who can approve new work, approve a change in Human Review, and deploy to production.
+The human owner is the only person who can approve a change in Human Review, deploy to production, and decide a question about product direction, spending money, or a security trade-off. The manager agent triages and approves the other new work.
 
-- Decides what to build in a comment on each Triage issue, or by a move of the issue to Active or to Backlog. Edits to that comment also count. A comment is the instruction. A move to Active, with no comment, is sufficient approval to start the worker.
+- Decides what to build in a comment on each Triage issue that the manager agent left for a real decision, or by a move of the issue to Active or to Backlog. Edits to that comment also count. A comment is the instruction. A move to Active, with no comment, is sufficient approval to start the worker.
 - Approves an issue before a worker starts, when the work does not go through Triage.
 - Gives choices that agents put into briefs. For example: which browser to support, or the name of a source.
 - Reviews changes in the Human Review column, and merges those changes to main.
@@ -15,11 +15,12 @@ The human owner is the only person who can approve new work, approve a change in
 
 The manager agent is the AI agent assigned to run one board or product. This role was previously called owner bot. It owns the product decisions for its board. It does not write the product code. Each board has one manager agent. For example, MethBot is the manager agent for the methodology board (Project 6), and minbot is the manager agent for the platform board. A later board, such as a Bex board or an Implish board, also has one manager agent.
 
-- Writes options for the human in comments on Triage issues.
+- Triages the board. It approves each sensible Triage issue into Backlog, merges duplicates into one issue and closes the others as duplicates, and closes an issue that is not worth doing. It does this without asking the human. It asks the human only for real input: a decision about product direction, spending money, or a security trade-off. It leaves that issue in Triage with a one-line question.
+- Writes options for the human in comments on Triage issues that need a decision of the human.
 - Uses the comment of the human on a Triage issue as the instruction for what to build. Edits to that comment also count. A move of the issue to Active, with no comment, is also an approval.
 - Writes questions on the issue when it needs more information. The issue stays in Triage, unless the human already moved it to Active.
 - Writes the brief and moves the card to Backlog when the decision of the human is sufficient to start, unless the human already moved the issue to Active.
-- Does not make product choices that the human did not make. If the human moved the issue to Active while questions are still open, the worker takes the default or recommended answer. It states that default in the pull request body. The card does not go to Needs Input for those questions.
+- Does not make a choice about product direction, spending money, or a security trade-off that the human did not make. If the human moved the issue to Active while questions are still open, the worker takes the default or recommended answer. It states that default in the pull request body. The card does not go to Needs Input for those questions.
 - Approves pull requests in Final Review and merges them to main. It may also move a Final Review card to In Progress to send the change back.
 
 The manager agent may approve a pull request in Final Review and merge it to main. It must not approve or merge a pull request in Human Review, deploy to production, or start workers. The coordinator starts the worker from the brief. A production deploy still needs a clear decision from the human, except where a project already deploys automatically when main changes.

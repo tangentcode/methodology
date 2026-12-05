@@ -33,7 +33,7 @@
 
 **Head.** The latest commit on the branch of a pull request. Checks apply only to the current head.
 
-**Human owner.** The person who decides Triage issues, reviews changes in Human Review, merges those changes to main, and deploys to production.
+**Human owner.** The person who decides the Triage issues that need real input (product direction, spending money, or a security trade-off), reviews changes in Human Review, merges those changes to main, and deploys to production.
 
 **Human Review.** The column for finished pull requests that wait on the human to test them and merge them to main. Only a pull request with the `human-review` label enters this column. It holds exactly two pull requests whenever two prepared pull requests with that label are available, and never more than two. Staging exists only to keep two more of those pull requests ready, so the human never has to wait. The two pull requests in this column must never conflict with each other, with main, or with a pull request in Final Review. The next card comes from Staging, as a card move after the cheap check, in seconds after a slot opens. After a merge to main, these pull requests are re-updated against the new main so they stay ready to merge cleanly. Human Review and Final Review have separate slots, so work in one column does not block the other. When it holds only one pull request, the first eligible Staging pull request can go in as a stacked pull request if it depends on that one.
 
@@ -51,7 +51,7 @@
 
 **Main.** The production branch. The manager agent may merge a Final Review pull request into it. Only the human merges a Human Review pull request into it.
 
-**Manager agent.** The AI agent assigned to run one board or product. This role was previously called owner bot. It owns the product decisions for its board: Triage options, questions on Triage issues, and briefs. It also approves pull requests in Final Review and merges them to main. Each board has one manager agent. For example, MethBot is the manager agent for the methodology board (Project 6), and minbot is the manager agent for the platform board. This is not the coordinator bot, which runs the pull request loop and must not merge to main.
+**Manager agent.** The AI agent assigned to run one board or product. This role was previously called owner bot. It owns the product decisions for its board. It triages the board: it approves issues into Backlog, merges duplicates, and closes issues that are not worth doing, without asking the human. It also writes briefs and questions on Triage issues that need a decision of the human. It also approves pull requests in Final Review and merges them to main. Each board has one manager agent. For example, MethBot is the manager agent for the methodology board (Project 6), and minbot is the manager agent for the platform board. This is not the coordinator bot, which runs the pull request loop and must not merge to main.
 
 **Mockup.** A picture or sketch in a Triage issue that shows how the change should look or work. Whoever writes the issue adds it, whenever that is possible. The usual form is a heading, a PNG or a mermaid or text sketch, and a short caption that starts "Mockup, not staging." See [Triage](workflow.md#triage).
 
@@ -87,7 +87,7 @@
 
 **Swarm assignment.** An issue is assigned to the swarm when it is on the Project 4 card or has the swarm assignee. The `swarm` label is retired. Do not add it. An issue in Active must be assigned in this way. It must also have exactly one open linked pull request in a flow column, and it must not have the `work2` label.
 
-**Triage.** The column for open issues that wait on the human to review or decide. This includes issues that have suggested plans, and proposals or new rules that wait on a decision. The human decides in a comment, or by a move of the issue to Active or to Backlog. Every board has this column, including the board that tracks this methodology. Finished pull requests that wait on the human stay in Human Review. Other finished pull requests that wait on a merge stay in Final Review. Draft pull requests that wait on an answer stay in Needs Input.
+**Triage.** The column where new open issues arrive. The manager agent of the board triages them: it moves each sensible issue to Backlog, merges duplicates, and closes issues that are not worth doing. An issue stays in Triage only when it needs real input from the human (product direction, spending money, or a security trade-off), and it carries a one-line question. The human decides in a comment, or by a move of the issue to Active or to Backlog. Every board has this column, including the board that tracks this methodology. Finished pull requests that wait on the human stay in Human Review. Other finished pull requests that wait on a merge stay in Final Review. Draft pull requests that wait on an answer stay in Needs Input.
 
 **work2.** A label that keeps an issue in Inbox, even when the issue has a linked pull request. The pull request of a `work2` issue still moves through the flow columns in the usual way, but it does not move the issue out of Inbox and it does not count in the Active total.
 
