@@ -18,17 +18,16 @@ flowchart TD
     J -->|limit reached:<br/>coordinator examines,<br/>no more automated rounds| K
     H -->|clean| K{Coordinator<br/>post-check}
     K -->|fails| I
-    K -->|passes, nothing visible| RQ[Ready,<br/>not on the staging environment]
+    K -->|passes, nothing visible| RQ[Waits in Auto Review<br/>for the Staging place]
     K -->|passes, visible change| PV{Preview check, one at a time:<br/>deploy on a preview site of the real app,<br/>check the feature, screenshots in the PR}
     PV -->|passes| RQ
     PV -->|fails| I
-    RQ -->|Staging below target:<br/>pull one at a time| L[Merge into staging,<br/>deploy staging,<br/>verify served commit]
-    L --> M{Gate into Staging}
-    M -->|passes| P[Staging,<br/>no fixed cap, floor of 2]
-    P -->|Final Review slot opens,<br/>no human-review label| FR[Final Review,<br/>exactly two]
-    P -->|Human Review slot opens,<br/>human-review label| N[Human Review,<br/>exactly two]
+    RQ -->|Staging place free,<br/>one at a time| L[Tests on the head,<br/>merge into pre-staging,<br/>smoke test, redeploy staging]
+    L --> M{Gate}
     M -->|fails| I
-    FR -->|manager agent moves card to In Progress,<br/>or late finding| I
-    FR -->|manager agent merges| O([Main])
-    N -->|human moves card to In Progress,<br/>or late finding| I
-    N -->|human merges| O
+    M -->|passes, no human-review label| R[Ready,<br/>manager agent wakes]
+    M -->|passes, human-review label| N[Human Review,<br/>human tests on staging]
+    N -->|human moves card to Ready| R
+    N -->|human comments, then moves card to In Progress,<br/>or late finding| I
+    R -->|manager agent sends it back| I
+    R -->|manager agent merges| O([Main])
