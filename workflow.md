@@ -248,6 +248,8 @@ This rule is from 2026-12-05, 2:54 PM and 3:02 PM ET. The maintainer decided it 
 
 **The route.** Finished work goes to staging first. A pull request goes from Auto Review to the Staging place when its tests pass and the swarm has it on staging. After Staging:
 
+**The label decides, every time.** Michal clarified it on 2026-12-05 at 3:18 PM ET: "any issue that has been tagged with human review winds up there and goes there before it goes into ready." Every pull request whose issue or pull request carries the `human-review` label goes from staging to Human Review, and only then to Ready. This is true every time, with no exceptions and no cap on Human Review. The human moving the card to Ready is the approval. Only a pull request without the label takes the one-at-a-time path (staging, smoke test, the manager agent approves, merge to main). Several labeled pull requests can be in Human Review together. They are all on staging together, and they are kept conflict-free and current with main by the pre-merge rules.
+
 - A pull request without the `human-review` label goes to Ready. The manager agent of the board reviews it on staging and merges it to main. The manager agent is a bot: minbot on the platform board, MethBot on the board of the methodology and the swarm.
 - A pull request with the `human-review` label goes to Human Review, which is a gate before Ready. The human tests it on staging, where it is already deployed. He approves it by moving the card to Ready. He never presses merge. From Ready, the bots merge it.
 - To reject a change, the human writes a comment first, then moves the card to In Progress.
