@@ -274,7 +274,7 @@ One event that frees the Staging place or Ready, such as a pull request that lea
 
 In that one run:
 
-1. If main moved, build the new staging in pre-staging: the new main plus every pull request in Human Review and in Ready. Smoke test it, then redeploy staging. See [Pre-staging and the staging redeploy](#pre-staging-and-the-staging-redeploy).
+1. If main moved, build the new staging in pre-staging: the new main plus every pull request in Human Review and in Ready, and the pull request that is in the Staging place, if one waits there (for example in a [screenshot wait](#screenshot-waits)). Never rebuild staging without that pull request while its card is in Staging. Smoke test it, then redeploy staging. See [Pre-staging and the staging redeploy](#pre-staging-and-the-staging-redeploy).
 2. Re-update the pull requests in Human Review against the new main. A pull request that no longer merges cleanly goes to In Progress with a merge-main relay.
 3. If the Staging place is free, take the next pull request in the queue of Auto Review. A pull request without the `human-review` label is taken only when no other pull request without that label is in Staging or in Ready. If the pull request does not merge cleanly, try the next one.
 4. The next new-work coding agent starts whenever fewer than 3 new-work agents are running and an Active issue has no pull request yet. See [Coding agent slots](#coding-agent-slots).
@@ -289,7 +289,7 @@ This rule is from 2026-12-05, 3:02 PM ET. The maintainer said: "we can't take do
 - **Smoke test.** A quick check of the merged result in pre-staging, before every staging deploy. It checks that the build works, that the app starts, and that the main pages and the login respond. The manager agent of the board decides what is in the check for its product. It must be quick. A failure drops or blocks the pull request that caused it: the card goes to In Progress with the failure, and pre-staging is built again without it.
 - **The redeploy.** Only a pre-staging that passed the smoke test is deployed to staging, as a fast swap. The staging server is never stopped for a build, so it never goes down and never lags. The swarm confirms the served `.deploy-sha` after the swap.
 - **A rejected pull request.** A rejected pull request may stay on staging for a short time, until the next rebuild, as long as it breaks nothing. It cannot break anything, because it passed the Staging step.
-- **After a merge to main.** The swarm builds a new pre-staging from the new main and the pull requests in Human Review and in Ready, smoke tests it, and redeploys staging.
+- **After a merge to main.** The swarm builds a new pre-staging from the new main, the pull requests in Human Review and in Ready, and the pull request that waits in the Staging place, smoke tests it, and redeploys staging.
 
 The code is [tangentswarm #209](https://github.com/tangentcode/tangentswarm/issues/209).
 
