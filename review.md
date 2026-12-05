@@ -159,7 +159,7 @@ A webhook event does not run the gate for a draft pull request, or for a pull re
 
 This rule is from 2026-12-05, 2:54 PM and 3:02 PM ET. It replaces the Final Review and Human Review rules of 2026-12-04 and the two-slot rules before them. The board rules are in [Staging-first review](workflow.md#staging-first-review).
 
-Every finished pull request goes to staging first. After that, it goes to Ready, where the manager agent of the board reviews it on staging and merges it to main. A pull request goes to Human Review first only when it has the `human-review` label. That label works like `fast-track`. The maintainer adds it to the issue, and the tools copy it onto the pull request. Human Review is a gate before Ready. It is a place where the pull request is already deployed on staging, so the human can test it there.
+Every finished pull request goes to staging first. After that, it goes to Ready, where the manager agent of the board reviews it on staging and merges it to main. A pull request goes to Human Review first only when it has the `human-review` label. That label is the maintainer's own flag, and it works like `fast-track`. The maintainer adds it to the issue, and the tools copy it onto the pull request. Bots do not add it on their own judgment. Human Review is a gate before Ready. It is a place where the pull request is already deployed on staging, so the human can test it there.
 
 The human approves a Human Review pull request by moving its card to Ready. He does not press merge. From Ready, the manager agent merges it. A production deploy still needs a clear decision from the human, except where a project already deploys automatically when main changes.
 
@@ -179,7 +179,7 @@ Automation must act directly on these column-move events.
 
 The human must never wait. No slot has to open before a pull request can enter Human Review, and the human does not need to merge anything. Do not tell the human when Ready is empty.
 
-When a card enters Ready, the swarm script wakes the manager agent of that board. The swarm script itself makes a plain HTTP call to the webhook of the agent, with the repository, the pull request number, and the head SHA. There is no AI step in that call. Nothing runs while the column is quiet. Entering Human Review wakes nobody. If a card sits in Ready for more than 30 minutes with no merge and no send-back, the deterministic stall sweep wakes the manager agent again. See [Who the tools wake](tooling.md#who-the-tools-wake).
+When a card enters Ready, the swarm wakes the manager agent of that board. A card enters Ready in two ways: the cascade moves a pull request without the label there, or the human drags a `human-review` card there from Human Review. The second way runs no script of ours, so the trigger is the board event itself: a `projects_v2_item` event whose Status changed to Ready. The swarm makes a plain HTTP call to the webhook of the agent, with the repository, the pull request number, and the head SHA. There is no AI step in that call. Nothing runs while the column is quiet. Entering Human Review wakes nobody. If a card sits in Ready for more than 30 minutes with no merge and no send-back, the deterministic stall sweep wakes the manager agent again. See [Who the tools wake](tooling.md#who-the-tools-wake).
 
 The manager agent reviews the change on staging and merges the head that was on staging, right away. If the head changed since the Staging step, the card goes back to In Progress. Bots merge to main. The human does not.
 
@@ -212,7 +212,7 @@ Within that, high-priority tickets and a fast-track pull request go first. It ma
 ##### How to mark it
 
 - The maintainer adds the `fast-track` label to the issue. The pull request inherits the label, as in [Milestones and labels](workflow.md#milestones-and-labels). The tools copy it when the pull request opens, and again when the issue is edited. A sweep backfills existing pull requests that are missing it.
-- Only the maintainer adds or removes the label. Bots must not invent labels. They may copy an inherited label, such as `fast-track` or `human-review`. They must not add a `MinBot-passed` or `swarm` label.
+- Only the maintainer adds or removes the label. Bots must not invent labels. They may copy an inherited label, such as `fast-track` or `human-review`, from the issue. They never add `human-review` on their own judgment. They must not add a `MinBot-passed` or `swarm` label.
 - Several tickets may carry the label at the same time. Only one of them runs through the fast track at a time. That ticket is the active fast-track ticket.
 - The other labeled tickets wait. They start, one at a time, in the order in which they received the label. The next one becomes active when the current one reaches Ready or Human Review, when the current one is canceled before it reaches those columns, or when the maintainer removes the `fast-track` label from the current one.
 - The tools remove the label when the pull request merges or is canceled. If that ticket was still the active one and it had not yet reached Ready or Human Review, the next labeled ticket becomes active.
