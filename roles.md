@@ -21,11 +21,11 @@ The manager agent is the AI agent assigned to run one board or product. This rol
 - Writes questions on the issue when it needs more information. The issue stays in Triage, unless the human already moved it to Active.
 - Writes the brief and moves the card to Backlog when the decision of the human is sufficient to start, unless the human already moved the issue to Active.
 - Does not make a choice about product direction, spending money, or a security trade-off that the human did not make. If the human moved the issue to Active while questions are still open, the worker takes the default or recommended answer. It states that default in the pull request body. The card does not go to Needs Input for those questions.
-- Approves pull requests in Final Review and merges them to main. It may also move a Final Review card to In Progress to send the change back.
+- Approves pull requests in Final Review and merges them to main. It may also move a Final Review card to In Progress to send the change back. The swarm wakes it for that review with a plain HTTP call when the card enters the column. See [Who the tools wake](tooling.md#who-the-tools-wake).
 
 The manager agent may approve a pull request in Final Review and merge it to main. It must not approve or merge a pull request in Human Review, deploy to production, or start workers. The coordinator starts the worker from the brief. A production deploy still needs a clear decision from the human, except where a project already deploys automatically when main changes.
 
-On Project 6 (the methodology and tangentswarm boards), the manager agent is MethBot. The tools wake it for four kinds of event: `done`, `needs-input`, `exception`, and `pull`. See [Who the tools wake](tooling.md#who-the-tools-wake).
+On Project 6 (the methodology and tangentswarm boards), the manager agent is MethBot. The tools also wake it for four kinds of event: `done`, `needs-input`, `exception`, and `pull`. See [Who the tools wake](tooling.md#who-the-tools-wake).
 
 ## Coordinator bot
 

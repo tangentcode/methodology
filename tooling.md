@@ -39,7 +39,11 @@ The launcher opens a draft pull request only when its worker can start, and it c
 
 ## Who the tools wake
 
-On Project 6 (the methodology and tangentswarm repositories), the tools wake MethBot, the manager agent for that board, for four kinds of event:
+When the swarm moves a pull request into Final Review, the swarm script itself wakes the manager agent of that board with a plain HTTP call to the agent's webhook. It is not an AI step. The call carries the repository, the pull request number, and the head SHA. Nothing runs while the column is quiet. Until a board has a Final Review column, the same wake applies when a pull request without the `human-review` label enters Human Review. As a safety net, the deterministic stall sweep re-wakes the manager agent for any card that has sat for more than 30 minutes in that review column with no review.
+
+This rule is from 2026-12-05. The code is [tangentswarm #191](https://github.com/tangentcode/tangentswarm/issues/191) and the stall sweep is [tangentswarm #200](https://github.com/tangentcode/tangentswarm/issues/200). On that day, platform #696 and #728 sat unreviewed in Human Review because nothing woke the manager agent.
+
+On Project 6 (the methodology and tangentswarm repositories), the tools also wake MethBot, the manager agent for that board, for four kinds of event:
 
 - `done`: a worker finished a pull request
 - `needs-input`: a worker asked a question only the human can answer

@@ -172,6 +172,8 @@ Automation must act directly on these column-move events.
 
 The attention of the human reviewer is still the limit for work with the `human-review` label. The reviewer must never wait for that work. Human Review must never be empty while labeled work continues, and Staging must keep two labeled pull requests ready for it. Final Review is filled from Ready when a slot opens. The manager agent does not need a pre-staged buffer, because it does not have the human's attention constraint. It fills Final Review and merges from it. Do not tell the human when Final Review is empty.
 
+When the swarm moves a pull request into Final Review, it wakes the manager agent of that board. The swarm script itself makes a plain HTTP call to the agent's webhook, with the repository, the pull request number, and the head SHA. There is no AI step in that call. Nothing runs while the column is quiet. Until a board has a Final Review column, the same wake applies when a pull request without the `human-review` label enters Human Review. If a card sits in that review column for more than 30 minutes with no review, the deterministic stall sweep re-wakes the manager agent. See [Who the tools wake](tooling.md#who-the-tools-wake).
+
 ### Just-in-time review flow
 
 <a id="just-in-time-human-review-flow"></a>
