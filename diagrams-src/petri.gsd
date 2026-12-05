@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>The board as a Petri net</title>
+  <script type="module" src="gamesketchlib"></script>
+</head>
+<body>
+  <gs-sketch name="board-petri" data-diagram="petri" width="1000" height="1470" bg="#ffffff">
+    <!-- Places: one per board column. The id is the column name. -->
+    <gs-node id="triage" data-kind="place" data-column="Triage" shape-type="ellipse" x="390" y="90" w="80" h="80" fc="#fff1d6" sc="#c77700" stroke-width="2.2" tc="#1b1f24" font-size="13" bold="1" text="Triage"></gs-node>
+    <gs-node id="backlog" data-kind="place" data-column="Backlog" shape-type="ellipse" x="390" y="280" w="80" h="80" fc="#eef4ff" sc="#3b5bdb" stroke-width="2.2" tc="#1b1f24" font-size="13" bold="1" text="Backlog"></gs-node>
+    <gs-node id="in-progress" data-kind="place" data-column="In Progress" shape-type="ellipse" x="390" y="470" w="80" h="80" fc="#eef4ff" sc="#3b5bdb" stroke-width="2.2" tc="#1b1f24" font-size="13" bold="1" text="In
+Progress"></gs-node>
+    <gs-node id="needs-input" data-kind="place" data-column="Needs Input" shape-type="ellipse" x="660" y="400" w="80" h="80" fc="#fff1d6" sc="#c77700" stroke-width="2.2" tc="#1b1f24" font-size="13" bold="1" text="Needs
+Input"></gs-node>
+    <gs-node id="auto-review" data-kind="place" data-column="Auto Review" shape-type="ellipse" x="390" y="660" w="80" h="80" fc="#eef4ff" sc="#3b5bdb" stroke-width="2.2" tc="#1b1f24" font-size="13" bold="1" text="Auto
+Review"></gs-node>
+    <gs-node id="staging" data-kind="place" data-column="Staging" shape-type="ellipse" x="390" y="850" w="80" h="80" fc="#eef4ff" sc="#3b5bdb" stroke-width="2.2" tc="#1b1f24" font-size="13" bold="1" text="Staging"></gs-node>
+    <gs-node id="human-review" data-kind="place" data-column="Human Review" shape-type="ellipse" x="600" y="1045" w="80" h="80" fc="#fff1d6" sc="#c77700" stroke-width="2.2" tc="#1b1f24" font-size="13" bold="1" text="Human
+Review"></gs-node>
+    <gs-node id="ready" data-kind="place" data-column="Ready" shape-type="ellipse" x="390" y="1135" w="80" h="80" fc="#eef4ff" sc="#3b5bdb" stroke-width="2.2" tc="#1b1f24" font-size="13" bold="1" text="Ready"></gs-node>
+    <gs-node id="done" data-kind="place" data-column="Done" shape-type="ellipse" x="390" y="1340" w="80" h="80" fc="#d8f3dc" sc="#2b8a3e" stroke-width="2.2" tc="#1b1f24" font-size="13" bold="1" text="Done"></gs-node>
+    <gs-node id="cancelled" data-kind="place" data-column="Cancelled" shape-type="ellipse" x="660" y="1340" w="80" h="80" fc="#fde0e0" sc="#c92a2a" stroke-width="2.2" tc="#1b1f24" font-size="12" bold="1" text="Cancelled"></gs-node>
+    <gs-node id="worker-slot" data-kind="place" data-column="Worker slot" shape-type="ellipse" x="80" y="375" w="80" h="80" fc="#e9ecef" sc="#495057" stroke-width="2.2" tc="#1b1f24" font-size="13" bold="1" text="Worker
+slot
+●●"></gs-node>
+    <!-- Steps: one per move. data-by says who or what fires it. -->
+    <gs-node id="new-issue" data-kind="transition" data-by="tool" shape-type="rectangle" x="375.0" y="34.0" w="110" h="12" br="2" fc="#212529" sc="#212529"></gs-node>
+    <gs-node id="triage-approve" data-kind="transition" data-by="tool" shape-type="rectangle" x="375.0" y="219.0" w="110" h="12" br="2" fc="#212529" sc="#212529"></gs-node>
+    <gs-node id="close-not-planned" data-kind="transition" data-by="tool" shape-type="rectangle" x="604.0" y="108" w="12" h="44" br="2" fc="#212529" sc="#212529"></gs-node>
+    <gs-node id="launch" data-kind="transition" data-by="tool" shape-type="rectangle" x="375.0" y="409.0" w="110" h="12" br="2" fc="#212529" sc="#212529"></gs-node>
+    <gs-node id="ask" data-kind="transition" data-by="tool" shape-type="rectangle" x="559.0" y="386" w="12" h="44" br="2" fc="#212529" sc="#212529"></gs-node>
+    <gs-node id="answer" data-kind="transition" data-by="human" shape-type="rectangle" x="559.0" y="450" w="12" h="44" br="2" fc="#c77700" sc="#c77700"></gs-node>
+    <gs-node id="mark-ready" data-kind="transition" data-by="tool" shape-type="rectangle" x="375.0" y="599.0" w="110" h="12" br="2" fc="#212529" sc="#212529"></gs-node>
+    <gs-node id="codex-finding" data-kind="transition" data-by="tool" shape-type="rectangle" x="244.0" y="678" w="12" h="44" br="2" fc="#212529" sc="#212529"></gs-node>
+    <gs-node id="clean-post-check" data-kind="transition" data-by="tool" shape-type="rectangle" x="375.0" y="789.0" w="110" h="12" br="2" fc="#212529" sc="#212529"></gs-node>
+    <gs-node id="staging-fails" data-kind="transition" data-by="tool" shape-type="rectangle" x="244.0" y="868" w="12" h="44" br="2" fc="#212529" sc="#212529"></gs-node>
+    <gs-node id="gate-no-label" data-kind="transition" data-by="tool" shape-type="rectangle" x="375.0" y="989.0" w="110" h="12" br="2" fc="#212529" sc="#212529"></gs-node>
+    <gs-node id="gate-human-review-label" data-kind="transition" data-by="tool" shape-type="rectangle" x="585.0" y="979.0" w="110" h="12" br="2" fc="#212529" sc="#212529"></gs-node>
+    <gs-node id="human-approves" data-kind="transition" data-by="human" shape-type="rectangle" x="539.0" y="1128" w="12" h="44" br="2" fc="#c77700" sc="#c77700"></gs-node>
+    <gs-node id="human-rejects" data-kind="transition" data-by="human" shape-type="rectangle" x="844.0" y="1063" w="12" h="44" br="2" fc="#c77700" sc="#c77700"></gs-node>
+    <gs-node id="sent-back" data-kind="transition" data-by="tool" shape-type="rectangle" x="244.0" y="1153" w="12" h="44" br="2" fc="#212529" sc="#212529"></gs-node>
+    <gs-node id="merge-to-main" data-kind="transition" data-by="tool" shape-type="rectangle" x="375.0" y="1274.0" w="110" h="12" br="2" fc="#212529" sc="#212529"></gs-node>
+    <!-- Arcs: src and dst are place and step ids. -->
+    <gs-edge id="new-issue--triage" src="new-issue" dst="triage" arrow-state="2" sc="#495057"></gs-edge>
+    <gs-edge id="triage--triage-approve" src="triage" dst="triage-approve" arrow-state="2" sc="#495057"></gs-edge>
+    <gs-edge id="triage-approve--backlog" src="triage-approve" dst="backlog" arrow-state="2" sc="#495057"></gs-edge>
+    <gs-edge id="triage--close-not-planned" src="triage" dst="close-not-planned" arrow-state="2" sc="#495057"></gs-edge>
+    <gs-edge id="backlog--launch" src="backlog" dst="launch" arrow-state="2" sc="#495057"></gs-edge>
+    <gs-edge id="worker-slot--launch" src="worker-slot" dst="launch" arrow-state="2" sc="#495057"></gs-edge>
+    <gs-edge id="launch--in-progress" src="launch" dst="in-progress" arrow-state="2" sc="#495057"></gs-edge>
+    <gs-edge id="in-progress--ask" src="in-progress" dst="ask" arrow-state="2" sc="#495057"></gs-edge>
+    <gs-edge id="ask--needs-input" src="ask" dst="needs-input" arrow-state="2" sc="#495057"></gs-edge>
+    <gs-edge id="needs-input--answer" src="needs-input" dst="answer" arrow-state="2" sc="#495057"></gs-edge>
+    <gs-edge id="answer--in-progress" src="answer" dst="in-progress" arrow-state="2" sc="#495057"></gs-edge>
+    <gs-edge id="in-progress--mark-ready" src="in-progress" dst="mark-ready" arrow-state="2" sc="#495057"></gs-edge>
+    <gs-edge id="mark-ready--auto-review" src="mark-ready" dst="auto-review" arrow-state="2" sc="#495057"></gs-edge>
+    <gs-edge id="auto-review--codex-finding" src="auto-review" dst="codex-finding" arrow-state="2" sc="#495057"></gs-edge>
+    <gs-edge id="auto-review--clean-post-check" src="auto-review" dst="clean-post-check" arrow-state="2" sc="#495057"></gs-edge>
+    <gs-edge id="clean-post-check--staging" src="clean-post-check" dst="staging" arrow-state="2" sc="#495057"></gs-edge>
+    <gs-edge id="staging--staging-fails" src="staging" dst="staging-fails" arrow-state="2" sc="#495057"></gs-edge>
+    <gs-edge id="staging--gate-no-label" src="staging" dst="gate-no-label" arrow-state="2" sc="#495057"></gs-edge>
+    <gs-edge id="staging--gate-human-review-label" src="staging" dst="gate-human-review-label" arrow-state="2" sc="#495057"></gs-edge>
+    <gs-edge id="gate-no-label--ready" src="gate-no-label" dst="ready" arrow-state="2" sc="#495057"></gs-edge>
+    <gs-edge id="gate-human-review-label--human-review" src="gate-human-review-label" dst="human-review" arrow-state="2" sc="#495057"></gs-edge>
+    <gs-edge id="human-review--human-approves" src="human-review" dst="human-approves" arrow-state="2" sc="#495057"></gs-edge>
+    <gs-edge id="human-approves--ready" src="human-approves" dst="ready" arrow-state="2" sc="#495057"></gs-edge>
+    <gs-edge id="human-review--human-rejects" src="human-review" dst="human-rejects" arrow-state="2" sc="#495057"></gs-edge>
+    <gs-edge id="ready--sent-back" src="ready" dst="sent-back" arrow-state="2" sc="#495057"></gs-edge>
+    <gs-edge id="ready--merge-to-main" src="ready" dst="merge-to-main" arrow-state="2" sc="#495057"></gs-edge>
+    <gs-edge id="merge-to-main--done" src="merge-to-main" dst="done" arrow-state="2" sc="#495057"></gs-edge>
+    <gs-edge id="codex-finding--in-progress" src="codex-finding" dst="in-progress" arrow-state="2" sc="#495057" control-count="2" ctrl1-x="250" ctrl1-y="550" ctrl2-x="250" ctrl2-y="510" dst-anchor-x="0" dst-anchor-y="0.5"></gs-edge>
+    <gs-edge id="staging-fails--in-progress" src="staging-fails" dst="in-progress" arrow-state="2" sc="#495057" control-count="2" ctrl1-x="250" ctrl1-y="740" ctrl2-x="250" ctrl2-y="510" dst-anchor-x="0" dst-anchor-y="0.5"></gs-edge>
+    <gs-edge id="sent-back--in-progress" src="sent-back" dst="in-progress" arrow-state="2" sc="#495057" control-count="2" ctrl1-x="250" ctrl1-y="1025" ctrl2-x="250" ctrl2-y="510" dst-anchor-x="0" dst-anchor-y="0.5"></gs-edge>
+    <gs-edge id="human-rejects--in-progress" src="human-rejects" dst="in-progress" arrow-state="2" sc="#495057" control-count="2" ctrl1-x="850" ctrl1-y="685" ctrl2-x="600" ctrl2-y="545" dst-anchor-x="0.85" dst-anchor-y="0.85"></gs-edge>
+    <gs-edge id="close-not-planned--cancelled" src="close-not-planned" dst="cancelled" arrow-state="2" sc="#495057" control-count="2" ctrl1-x="950" ctrl1-y="130" ctrl2-x="950" ctrl2-y="1380" dst-anchor-x="1" dst-anchor-y="0.5"></gs-edge>
+    <gs-edge id="worker-slot--launch" src="worker-slot" dst="launch" arrow-state="2" sc="#495057" dst-anchor-x="0" dst-anchor-y="0.5"></gs-edge>
+    <gs-edge id="merge-to-main--worker-slot" src="merge-to-main" dst="worker-slot" arrow-state="2" sc="#868e96" dashed="true" control-count="2" ctrl1-x="120" ctrl1-y="1280" ctrl2-x="120" ctrl2-y="600" src-anchor-x="0" src-anchor-y="0.5" dst-anchor-x="0.5" dst-anchor-y="1"></gs-edge>
+    <!-- Labels. -->
+    <gs-text id="new-issue-label" x="495.0" y="37" text-anchor="start" size="12.5" fc="#1b1f24" bold="1" text="new issue"></gs-text>
+    <gs-text id="new-issue-by" x="495.0" y="52" text-anchor="start" size="11" fc="#5b6470" bold="0" text="webhook"></gs-text>
+    <gs-text id="triage-approve-label" x="495.0" y="222" text-anchor="start" size="12.5" fc="#1b1f24" bold="1" text="triage: approve"></gs-text>
+    <gs-text id="triage-approve-by" x="495.0" y="237" text-anchor="start" size="11" fc="#5b6470" bold="0" text="manager agent"></gs-text>
+    <gs-text id="close-not-planned-label" x="610" y="85" text-anchor="middle" size="12.5" fc="#1b1f24" bold="1" text="close: not planned"></gs-text>
+    <gs-text id="close-not-planned-by" x="610" y="100" text-anchor="middle" size="11" fc="#5b6470" bold="0" text="manager agent"></gs-text>
+    <gs-text id="launch-label" x="495.0" y="412" text-anchor="start" size="12.5" fc="#1b1f24" bold="1" text="launch"></gs-text>
+    <gs-text id="launch-by" x="495.0" y="427" text-anchor="start" size="11" fc="#5b6470" bold="0" text="free slot"></gs-text>
+    <gs-text id="ask-label" x="565" y="363" text-anchor="middle" size="12.5" fc="#1b1f24" bold="1" text="ask"></gs-text>
+    <gs-text id="ask-by" x="565" y="378" text-anchor="middle" size="11" fc="#5b6470" bold="0" text="worker"></gs-text>
+    <gs-text id="answer-label" x="565" y="507" text-anchor="middle" size="12.5" fc="#1b1f24" bold="1" text="answer"></gs-text>
+    <gs-text id="answer-by" x="565" y="522" text-anchor="middle" size="11" fc="#5b6470" bold="0" text="human"></gs-text>
+    <gs-text id="mark-ready-label" x="495.0" y="602" text-anchor="start" size="12.5" fc="#1b1f24" bold="1" text="push, mark ready"></gs-text>
+    <gs-text id="mark-ready-by" x="495.0" y="617" text-anchor="start" size="11" fc="#5b6470" bold="0" text="worker"></gs-text>
+    <gs-text id="codex-finding-label" x="234.0" y="697" text-anchor="end" size="12.5" fc="#1b1f24" bold="1" text="Codex finding"></gs-text>
+    <gs-text id="codex-finding-by" x="234.0" y="712" text-anchor="end" size="11" fc="#5b6470" bold="0" text="back to draft"></gs-text>
+    <gs-text id="clean-post-check-label" x="495.0" y="792" text-anchor="start" size="12.5" fc="#1b1f24" bold="1" text="clean + post-check"></gs-text>
+    <gs-text id="clean-post-check-by" x="495.0" y="807" text-anchor="start" size="11" fc="#5b6470" bold="0" text="next in line"></gs-text>
+    <gs-text id="staging-fails-label" x="234.0" y="887" text-anchor="end" size="12.5" fc="#1b1f24" bold="1" text="tests or gate fail"></gs-text>
+    <gs-text id="staging-fails-by" x="234.0" y="902" text-anchor="end" size="11" fc="#5b6470" bold="0" text="back to draft"></gs-text>
+    <gs-text id="gate-no-label-label" x="365.0" y="992" text-anchor="end" size="12.5" fc="#1b1f24" bold="1" text="no label"></gs-text>
+    <gs-text id="gate-no-label-by" x="365.0" y="1007" text-anchor="end" size="11" fc="#5b6470" bold="0" text="gate passes"></gs-text>
+    <gs-text id="gate-human-review-label-label" x="705.0" y="982" text-anchor="start" size="12.5" fc="#1b1f24" bold="1" text="human-review label"></gs-text>
+    <gs-text id="gate-human-review-label-by" x="705.0" y="997" text-anchor="start" size="11" fc="#5b6470" bold="0" text="gate passes"></gs-text>
+    <gs-text id="human-approves-label" x="545" y="1185" text-anchor="middle" size="12.5" fc="#1b1f24" bold="1" text="moves card to Ready"></gs-text>
+    <gs-text id="human-approves-by" x="545" y="1200" text-anchor="middle" size="11" fc="#5b6470" bold="0" text="human approves"></gs-text>
+    <gs-text id="human-rejects-label" x="850" y="1120" text-anchor="middle" size="12.5" fc="#1b1f24" bold="1" text="reject"></gs-text>
+    <gs-text id="human-rejects-by" x="850" y="1135" text-anchor="middle" size="11" fc="#5b6470" bold="0" text="comments, then moves the card"></gs-text>
+    <gs-text id="sent-back-label" x="234.0" y="1172" text-anchor="end" size="12.5" fc="#1b1f24" bold="1" text="sent back"></gs-text>
+    <gs-text id="sent-back-by" x="234.0" y="1187" text-anchor="end" size="11" fc="#5b6470" bold="0" text="manager agent"></gs-text>
+    <gs-text id="merge-to-main-label" x="495.0" y="1277" text-anchor="start" size="12.5" fc="#1b1f24" bold="1" text="merge to main"></gs-text>
+    <gs-text id="merge-to-main-by" x="495.0" y="1292" text-anchor="start" size="11" fc="#5b6470" bold="0" text="manager agent"></gs-text>
+    <gs-text id="entry-note" x="430" y="16" text-anchor="middle" size="11" fc="#5b6470" text="a card enters here"></gs-text>
+    <gs-rect id="legend" x="26" y="36" width="300" height="190" br="8" fc="#f8f9fa" sc="#dee2e6"></gs-rect>
+    <gs-text id="legend-title" x="40" y="56" size="12" bold="1" fc="#1b1f24" text="How to read it"></gs-text>
+    <gs-ellipse id="legend-column" cx="48" cy="76" rx="8" ry="8" fc="#eef4ff" sc="#3b5bdb" stroke-width="1.8"></gs-ellipse><gs-text x="66" y="80" size="11" fc="#1b1f24" text="column (a card is a token in it)"></gs-text>
+    <gs-ellipse id="legend-human-column" cx="48" cy="98" rx="8" ry="8" fc="#fff1d6" sc="#c77700" stroke-width="1.8"></gs-ellipse><gs-text x="66" y="102" size="11" fc="#1b1f24" text="column the human watches"></gs-text>
+    <gs-rect id="legend-tool-step" x="40" y="115" width="16" height="8" br="1.5" fc="#212529" sc="#212529"></gs-rect><gs-text x="66" y="123" size="11" fc="#1b1f24" text="step done by a tool or a bot"></gs-text>
+    <gs-rect id="legend-human-step" x="40" y="133" width="16" height="8" br="1.5" fc="#c77700" sc="#c77700"></gs-rect><gs-text x="66" y="141" size="11" fc="#1b1f24" text="step done by the human"></gs-text>
+    <gs-text id="legend-note-1" x="40" y="166" size="10.5" fc="#5b6470" italic="1" text="Routes only: the drawing does not count cards."></gs-text>
+    <gs-text id="legend-note-2" x="40" y="180" size="10.5" fc="#5b6470" text="The swarm enforces two limits itself: Staging"></gs-text>
+    <gs-text id="legend-note-3" x="40" y="194" size="10.5" fc="#5b6470" text="holds one pull request, and an unlabelled one"></gs-text>
+    <gs-text id="legend-note-4" x="40" y="208" size="10.5" fc="#5b6470" text="is merged to main before the next enters Staging."></gs-text>
+  </gs-sketch>
+</body>
+</html>
