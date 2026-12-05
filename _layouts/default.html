@@ -29,6 +29,8 @@
     {% elsif page.path == "workflow.md" %}
       {% capture repl %}{% include fig-loop.html %}<h2 id="the-loop">{% endcapture %}
       {% assign body = body | replace: '<h2 id="the-loop">', repl %}
+      {% capture repl %}{% include fig-petri.html %}<h3 id="the-board-as-a-petri-net">{% endcapture %}
+      {% assign body = body | replace: '<h3 id="the-board-as-a-petri-net">', repl %}
       {% capture fig %}{% include fig-board.html %}{% endcapture %}
       {% assign rouge_open = '<div class="language-mermaid highlighter-rouge">' %}
       {% assign rouge_close = '</code></pre></div></div>' %}
