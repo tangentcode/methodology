@@ -36,7 +36,7 @@ STEPS = {
     'answer':  (565, 472, 'v', 'answer', 'human', 'd', 'human'),
     'handoff': (SPINE, 605, 'h', 'push, mark ready', 'worker', 'r', 'auto'),
     'codex':   (TRUNK_L, 700, 'v', 'Codex finding', 'back to draft', 'l', 'auto'),
-    'clean':   (SPINE, 795, 'h', 'clean + post-check', 'one at a time', 'r', 'auto'),
+    'clean':   (SPINE, 795, 'h', 'clean + post-check', 'next in line', 'r', 'auto'),
     'fail':    (TRUNK_L, 890, 'v', 'tests or gate fail', 'back to draft', 'l', 'auto'),
     'gate':    (SPINE, 995, 'h', 'no label', 'gate passes', 'l', 'auto'),
     'tagged':  (640, 985, 'h', 'human-review label', 'gate passes', 'r', 'auto'),
@@ -125,7 +125,7 @@ def main(out):
     add('<desc>Portrait Petri net of the board. Issues enter at the top in Triage and fall through Backlog, In Progress, Auto Review and Staging. '
         'After Staging, a pull request with the human-review label goes to Human Review and a human moves it to Ready; every other pull request goes to Ready. '
         'The manager agent merges from Ready to Done. Needs Input is a side loop from In Progress. Four steps send work back to In Progress. '
-        'A worker slot is taken at launch and returned at merge.</desc>')
+        'A worker slot is taken at launch and returned at merge. The drawing shows routes only; the swarm itself limits Staging to one pull request and merges an unlabelled one before the next enters Staging.</desc>')
     add('<defs>' + ''.join(
         f'<marker id="a-{k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">'
         f'<path d="M0,0 L10,5 L0,10 z" fill="{c}"/></marker>' for k, c in
@@ -202,13 +202,16 @@ def main(out):
     add(f'<text x="{SPINE}" y="16" text-anchor="middle" font-size="11" fill="{MUTE}">a card enters here</text>')
 
     # legend
-    lx, ly = 40, 1330
-    add(f'<rect x="{lx - 14}" y="{ly - 24}" width="270" height="126" rx="8" fill="#f8f9fa" stroke="#dee2e6"/>')
+    lx, ly = 40, 60
+    add(f'<rect x="{lx - 14}" y="{ly - 24}" width="300" height="190" rx="8" fill="#f8f9fa" stroke="#dee2e6"/>')
     add(f'<text x="{lx}" y="{ly - 4}" font-size="12" font-weight="700" fill="{INK}">How to read it</text>')
     add(f'<circle cx="{lx + 8}" cy="{ly + 16}" r="8" fill="{FILL["plain"]}" stroke="{EDGE["plain"]}" stroke-width="1.8"/><text x="{lx + 26}" y="{ly + 20}" font-size="11" fill="{INK}">column (a card is a token in it)</text>')
     add(f'<circle cx="{lx + 8}" cy="{ly + 38}" r="8" fill="{FILL["human"]}" stroke="{EDGE["human"]}" stroke-width="1.8"/><text x="{lx + 26}" y="{ly + 42}" font-size="11" fill="{INK}">column the human watches</text>')
     add(f'<rect x="{lx}" y="{ly + 55}" width="16" height="8" rx="1.5" fill="#212529"/><text x="{lx + 26}" y="{ly + 63}" font-size="11" fill="{INK}">step done by a tool or a bot</text>')
     add(f'<rect x="{lx}" y="{ly + 73}" width="16" height="8" rx="1.5" fill="#c77700"/><text x="{lx + 26}" y="{ly + 81}" font-size="11" fill="{INK}">step done by the human</text>')
+    notes = ['Routes only: the drawing does not count cards.', 'The swarm enforces two limits itself: Staging', 'holds one pull request, and an unlabelled one', 'is merged to main before the next enters Staging.']
+    for i, t in enumerate(notes):
+        add(f'<text x="{lx}" y="{ly + 106 + i * 14}" font-size="10.5" fill="{MUTE}"' + (' font-style="italic"' if i == 0 else '') + f'>{esc(t)}</text>')
     add('</svg>')
     open(out, 'w').write('\n'.join(svg) + '\n')
 
