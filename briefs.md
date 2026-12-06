@@ -18,7 +18,7 @@ A brief asks for one concern. If an issue holds a batch of unrelated changes, sp
 - **Acceptance.** How the human will check the result.
 - **The root-cause rule.** Always include it.
 - **The self-review checklist.** Always include it. It names the recurring finding classes (see [Recurring finding classes](review.md#recurring-finding-classes)).
-- **Rules.** What the worker must not do. Always include this rule: workers that do verification or screenshots must use a throwaway user or a scratch root, and must never write, change, or delete files in the real staging tree of the human.
+- **Rules.** What the worker must not do. Always include this rule: workers that do verification or screenshots must use a throwaway user or a scratch root, and must never write, change, or delete files in the real staging tree of the human. Also always include this rule: after Codex passes the pull request, the worker does not add new features to it. A new feature request goes into a new pull request. See [New feature requests after a clean review](workflow.md#new-feature-requests-after-a-clean-review).
 - **Reports.** What to report, and when.
 
 ## Variants for parser, tree, and media changes
@@ -124,6 +124,7 @@ change", or the places that you checked and fixed.
 - Start the branch from main. The base is main. Push a first commit and wait for the draft pull request from the coordinator.
 - Do not merge or deploy. Do not change the staging branch or running services.
 - Do not resolve review threads.
+- After Codex passes this pull request, do not add new features to it. Push only fixes for review findings and rebases. Send a new feature request to the coordinator. It goes into a follow-up issue and a new pull request (see workflow.md, New feature requests after a clean review).
 - Keep temporary files in your own working directory, not in a shared temporary directory.
 - Workers that do verification or screenshots must use a throwaway user or a scratch root. They must never write, change, or delete files in the real staging tree of the human.
 - If a person can see the change: local screenshots, such as from a Vite harness, help you while you work. They are not review evidence. The review screenshots come from the preview check of the real app before the Staging place (see review.md, Screenshots from a preview of the real app).
