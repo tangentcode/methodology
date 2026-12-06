@@ -38,7 +38,7 @@ Make one board for the repository. Give it a single-select status field with the
 | Ready | The pull request is on the staging environment. The manager agent of the board reviews it there and merges it to main. A pull request without the `human-review` label comes here from Staging. A pull request with that label comes here when the human moves its card. At most one pull request without the label is in Staging or Ready at a time | ready pull request |
 | Done | The manager agent merged it to main | merged pull request |
 | Canceled | The pull request is closed and not merged | closed pull request |
-| Parked | The draft has real work, but we decided not to merge it yet | draft pull request |
+| Parked | The draft has real work, but we decided not to merge it yet. This is a hold for a card, not the same as [parking a worker session](workflow.md#park-a-worker-session) | draft pull request |
 
 The Staging column was formerly named Pending. The board option id did not change, so no card lost its status. Tools must match the option id, not the name. See [workflow.md](workflow.md#board-columns) for the full meaning of each column.
 
@@ -63,7 +63,7 @@ These labels are still in use:
 |---|---|
 | `approved` | The manager agent or the human approved the issue. Workers start only on approved issues. A move to Backlog by the manager agent, or a move to Active, counts as approval. |
 | `work2` | The issue stays in Inbox, even when it has a linked pull request. That pull request still moves through the flow columns, but it does not count toward the Active total. |
-| `parked` | The human stopped the work for now. Do not touch it until he says otherwise. |
+| `parked` | The human stopped the work for now. Do not touch it until he says otherwise. This label is a hold for a card, not a parked worker session. |
 | `blocked` | The item waits on another change or a decision. Name the blocker in a comment. |
 | `ui` | The change has an effect that a person can see (UI, rendered images, or video). It needs screenshots or frames. |
 | `needs-decision` | The coordinator asked the human a question and waits for the answer. |
@@ -256,7 +256,7 @@ If an item fails later, move the card back to In Progress and change the pull re
 - Start each worker and each test command inside the cgroup slice with limits, automatically. Apply the limit to the command inside the terminal pane, not to the terminal client.
 - Keep a registry of active and parked workers. For each worker, record the issue, branch, pull request, window, worktree, saved session, last pushed head, idle time, and the resume command.
 - There is no fixed maximum number of workers. When resources are low, report the memory use and limit, swap, available memory, CPU use, and load.
-- Close each idle worker with `/exit`. A worker is idle when its pull request is in Auto Review, Needs Input, Staging, Human Review, or Ready, or when it has no work. It must also be clean, have pushed all its work, and be at an empty prompt. A worker in Needs Input can have uncommitted work, because its worktree stays. Close the agent, not its terminal window. Never kill the window or its processes. An exited worker does not count toward the agent cap. Resume saved sessions in their original windows and worktrees, inside the limit. Resume them automatically when the pull request needs more work. See [Close idle agents with /exit](working-agreements.md#close-idle-agents-with-exit).
+- Park each worker session when its card leaves In Progress, and close each idle worker with `/exit`. A worker is idle when its pull request is in Auto Review, Needs Input, Staging, Human Review, or Ready, or when it has no work. It must also be clean, have pushed all its work, and be at an empty prompt. A worker in Needs Input can have uncommitted work, because its worktree stays. Close the agent, not its terminal window. Never kill the window or its processes. The board event is the step that parks the session. A 5-minute idle timer is only a backup. A parked session does not count toward the agent cap. For stall and sanity checks, a parked session that can be resumed counts as a live worker. Resume saved sessions in their original windows and worktrees, inside the limit, before any relay and before or when the card moves back to In Progress. See [Park a worker session](workflow.md#park-a-worker-session) and [Close idle agents with /exit](working-agreements.md#close-idle-agents-with-exit).
 - When two changes touch the same files, start the second change only after the first merges. Or leave the second change in Auto Review until the first change is in Staging, is in Human Review, is in Ready, or has merged.
 - Start each worker in the automatic-review mode of its agent. In that mode, a reviewer model approves routine actions, not a person. Use this mode together with the standing allow list below. Select a mode that reviews each action. Never select a mode that skips checks. Mode names change. Thus look at the current documentation of each agent. When this page was written, the modes were:
   - **Claude Code:** auto mode, `--permission-mode auto`.

@@ -324,15 +324,15 @@ The hook uses the API quota of the bot app. It falls back to the human account o
 
 #### Coding agent slots
 
-This rule, from 2026-11-14 8:43 PM ET, sets how coding agents start and stop. The 2026-12-05 flow changes where the finished work waits.
+This rule, from 2026-11-14 8:43 PM ET, sets how coding agents start and stop. The 2026-12-05 flow changes where the finished work waits. The 2026-12-05, 9:24 PM ET rule says when a finished agent's session is parked: when its card leaves In Progress. See [Park a worker session](workflow.md#park-a-worker-session).
 
 Of the usual 5 to 8 running coding agents, 3 to 4 always do first implementations of Active issues, on independent branches. Do not stop those agents to free a slot. Finished pull requests queue in Auto Review for the Staging place, because a merge is easier than a first implementation.
 
 The other 2 to 3 slots are reserved for revival of agents that must rework a change.
 
-When a pull request is finished and waits for the Staging place, its coding agent is closed with `/exit`. Its tmux window, its saved session, its branch, and its worktree stay, so a reserved slot can start the agent again with feedback. Then the next Active issue starts, in a new-work slot.
+When a pull request is finished and its card leaves In Progress, the swarm parks the worker session at once. Its tmux window, its saved session, its branch, and its worktree stay, so a reserved slot can start the agent again with feedback. Then the next Active issue starts, in a new-work slot.
 
-The same applies to each idle agent (rule from 2026-11-15 4:40 AM ET). An agent whose pull request is in Auto Review, Needs Input, Staging, Human Review, or Ready, or that has no work, is closed with `/exit`. Close the agent, not the tmux window. Never kill the window or its processes for this. An exited agent does not take a slot and does not count toward the Claude cap. Resume it later in the same window with `claude --resume <session>` or `claude --continue`. See [Close idle agents with /exit](working-agreements.md#close-idle-agents-with-exit).
+The same applies to each idle agent (rule from 2026-11-15 4:40 AM ET). An agent whose pull request is in Auto Review, Needs Input, Staging, Human Review, or Ready, or that has no work, is closed with `/exit`. The board event is the step that parks it. A 5-minute idle timer is only a backup. Close the agent, not the tmux window. Never kill the window or its processes for this. A parked session does not take a slot and does not count toward the Claude cap. For stall and sanity checks, a parked session that can be resumed counts as a live worker. Only an In Progress pull request with no live process and no parked session is an orphan. Resume the session before any relay, and before or when the card moves back to In Progress, in the same window with `claude --resume <session>` or `claude --continue`. See [Park a worker session](workflow.md#park-a-worker-session) and [Close idle agents with /exit](working-agreements.md#close-idle-agents-with-exit).
 
 If the maintainer marks a pull request urgent, that pull request becomes the next one in the Staging place.
 

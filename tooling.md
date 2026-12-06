@@ -6,7 +6,7 @@ This page describes the tools that run the workflow on the coordinator host. The
 
 The tools run the loop and the gate in [workflow.md](workflow.md) and [review.md](review.md). They use these board columns:
 
-- **Auto Review** holds the finished pull requests that wait for the Staging place. The automated review of the current head is clean, a MinBot pass comment names the head, and the post-check passed. A pull request that used 10 Codex rounds without a clean pass goes to Needs Input. See [Round limit](review.md#round-limit). Its agent was closed with `/exit`. Its tmux window, saved session, branch, and worktree stay, so a reserved slot can revive the agent with feedback. See [Close idle agents with /exit](working-agreements.md#close-idle-agents-with-exit).
+- **Auto Review** holds the finished pull requests that wait for the Staging place. The automated review of the current head is clean, a MinBot pass comment names the head, and the post-check passed. A pull request that used 10 Codex rounds without a clean pass goes to Needs Input. See [Round limit](review.md#round-limit). Its worker session was parked when the card left In Progress. Its tmux window, saved session, branch, and worktree stay, so a reserved slot can revive the agent with feedback. See [Park a worker session](workflow.md#park-a-worker-session).
 - **Staging** holds zero or one pull request: the one that the swarm is now putting on staging. In it, the tools run the tests on the head, merge the pull request into pre-staging, run the smoke test, redeploy staging, and run the gate. Then the card goes to Human Review or Ready. See [The Staging place](workflow.md#the-staging-place). This column was formerly named Pending. The option id did not change, so no card lost its status. Commands that say "Pending" in their names act on this column. Tools match columns by option id, not by name.
 - **Human Review** holds the staged pull requests that have the `human-review` label and wait on the human. It has no cap. The human approves one by moving its card to Ready. The tools never make that move for a pull request that has the label. The tools must also never move an issue with the `human-review` label out of Triage. See [The human-review label: two checkpoints](workflow.md#the-human-review-label-two-checkpoints).
 - **Ready** holds the staged pull requests that wait on the manager agent of the board. The manager agent reviews them on staging and merges them to main. Entering Ready wakes the manager agent. At most one pull request without the `human-review` label is in Staging or Ready at a time.
@@ -27,7 +27,7 @@ The hook starts the matching tool for that event. It does not start a full coord
 
 ### The board-move trigger
 
-A move of a project card is a signal. It can mean that the human approved a change by moving it to Ready, that the human rejected a change, or that a question was answered. The primary trigger is a webhook for project item events. That webhook runs `~/bin/swarm-advance --cascade` at once, so the next pull request can enter the Staging place in seconds, and the rest of the chain can refill in the same run. A slow poll every few minutes is only a backup, in case an event is missed.
+A move of a project card is a signal. It can mean that the human approved a change by moving it to Ready, that the human rejected a change, or that a question was answered. When a worker's card leaves In Progress, that same board event parks the worker session at once. See [Park a worker session](workflow.md#park-a-worker-session). The primary trigger is a webhook for project item events. That webhook runs `~/bin/swarm-advance --cascade` at once, so the next pull request can enter the Staging place in seconds, and the rest of the chain can refill in the same run. A slow poll every few minutes is only a backup, in case an event is missed.
 
 ### The poll and other backups
 
@@ -35,7 +35,7 @@ A move of a project card is a signal. It can mean that the human approved a chan
 
 The older `swarm-tick` command is not the backstop. [tangentswarm #165](https://github.com/tangentcode/tangentswarm/issues/165) reports that it is no longer scheduled. This page does not claim what is on the live crontab, which was not checked for this edit.
 
-The launcher opens a draft pull request only when its worker can start, and it checks that the worker started. A draft with no live worker does not sit in In Progress.
+The launcher opens a draft pull request only when its worker can start, and it checks that the worker started. A draft with no live worker and no parked session does not sit in In Progress. A parked session that can be resumed counts as a live worker for stall and sanity checks. See [Park a worker session](workflow.md#park-a-worker-session).
 
 ## Who the tools wake
 

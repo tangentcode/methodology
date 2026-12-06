@@ -14,7 +14,7 @@
 
 **CI column.** Retired on 2026-12-05. It was a board column between Auto Review and Ready that held zero or one pull request while its tests ran. The tests now run in the Staging place. The rules for judging the test runs (by the recorded head SHA, a skipped run is not a pass) did not change. See [The Staging place](workflow.md#the-staging-place).
 
-**Claude cap.** The maximum number of live Claude agent processes that the start tools allow on the shared build machine. An agent counts only while its process runs. An agent that exited with `/exit` does not count (see Parked worker).
+**Claude cap.** The maximum number of live Claude agent processes that the start tools allow on the shared build machine. An agent counts only while its process runs. A parked worker session does not count. For stall and sanity checks, a parked session that can be resumed still counts as a live worker (see Parked worker).
 
 **Coordinator bot.** The agent that runs the pull request loop. It sends Triage comments to the manager agent, steers workers, checks changes, and moves cards. It does not approve or merge pull requests to main. That is the work of the manager agent in Ready, after the human approved a Human Review pull request by moving its card.
 
@@ -65,7 +65,7 @@
 
 **Owner bot.** The former name of the manager agent. See [Manager agent](#manager-agent).
 
-**Parked worker.** A worker agent that was closed with `/exit` because it was idle: its pull request is in Auto Review, Needs Input, Staging, Human Review, or Ready, or it has no work. Its tmux window, shell, saved session, branch, and worktree stay. It does not count toward the Claude cap. It is resumed later in the same window with `claude --resume <session>` or `claude --continue`. Nobody kills the window or its processes to park a worker. See [Close idle agents with /exit](working-agreements.md#close-idle-agents-with-exit). This is not the Parked column, which holds pull requests that we decided not to merge yet.
+**Parked worker** or **parked worker session.** A worker agent that was closed with `/exit` so that only its terminal session remains. The usual trigger is the board event: the card of its pull request leaves In Progress. A 5-minute idle timer is only a backup. Its tmux window, shell, saved session, branch, and worktree stay. It does not count toward the Claude cap. For stall and sanity checks, a parked session that can be resumed counts as a live worker. Only an In Progress pull request with no live process and no parked session is an orphan. The swarm resumes it before it relays anything to the worker, and before or when the card moves back to In Progress, in the same window with `claude --resume <session>` or `claude --continue`. Nobody kills the window or its processes to park a worker session. See [Park a worker session](workflow.md#park-a-worker-session). This is not the Parked column or the `parked` label, which were holds for cards that we decided not to merge yet. That kind of card parking is retired.
 
 **Pending.** The former name of the Staging column. The board option id did not change when the column was renamed. Cards kept their status. Tools must match the option id, not the name. See [Staging](#staging).
 
@@ -95,4 +95,4 @@
 
 **work2.** A label that keeps an issue in Inbox, even when the issue has a linked pull request. The pull request of a `work2` issue still moves through the flow columns in the usual way, but it does not move the issue out of Inbox and it does not count in the Active total.
 
-**Worker agent.** A coding agent in a terminal session. It owns one change. When it is idle, it is closed with `/exit` and its terminal session stays (see Parked worker).
+**Worker agent.** A coding agent in a terminal session. It owns one change. When its card leaves In Progress, or when it is idle, the swarm parks the worker session with `/exit`, and the terminal session stays (see Parked worker).
