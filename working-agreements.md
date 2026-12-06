@@ -3,6 +3,7 @@
 ## Messages
 
 - Send a message only when a person must act or decide. Do not send acknowledgements. Do not repeat a report.
+- Do not send a status update that only repeats the board. The human works from the board. See [All bots](roles.md#all-bots).
 - Give the result first. Put the details after it.
 - Do not ask other bots again and again about open items. Wait for them, or tell the human about the item.
 - Speak to worker agents only through the approved message tool. Never type into their sessions by hand.
