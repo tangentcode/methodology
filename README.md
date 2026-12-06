@@ -80,6 +80,6 @@ We moved full test suites onto a shared machine that had no resource limits. The
 - A throttle that lets only two test runs operate at the same time.
 - Only targeted tests run locally.
 - Full Linux CI runs in GitHub Actions again.
-- Idle workers that pushed all their work stop only when memory is low. Saved sessions make it easy to start them again. (Since 2026-11-15, idle agents close with `/exit` at once, not only when memory is low. See [Close idle agents with /exit](working-agreements.md#close-idle-agents-with-exit).)
+- Idle workers that pushed all their work stop only when memory is low. Saved sessions make it easy to start them again. (Since 2026-11-15, idle agents close with `/exit` at once, not only when memory is low. Since 2026-12-05, 9:24 PM ET, the swarm parks the worker session when the card leaves In Progress. The idle timer is only a backup. See [Park a worker session](workflow.md#park-a-worker-session).)
 
 See [review.md](review.md) and [working-agreements.md](working-agreements.md).
