@@ -13,12 +13,37 @@ A brief asks for one concern. If an issue holds a batch of unrelated changes, sp
 - **First step.** What to read before the worker writes code, and which decision to explain in the pull request body.
 - **The issue.** The full text of the issue, copied into the brief. Then the brief is complete without other documents.
 - **The choices of the human.** Each choice from the Triage comment of the human, if there is one (an issue that the manager agent approved without a comment has none; say that the manager agent approved it), and from all later answers. If the human moved the issue to Active with no comment, write the default or recommended answer for each open question. Write them in the first time. Do not let a review round find them.
+- **Variants.** For a change to a parser, a tree, or media code, the variant list from the issue. See [Variants for parser, tree, and media changes](#variants-for-parser-tree-and-media-changes).
 - **Tests.** The cases that the worker must test. If the change touches save code or handoff code, include an edit made while a save is pending, and a side effect that fails.
 - **Acceptance.** How the human will check the result.
 - **The root-cause rule.** Always include it.
 - **The self-review checklist.** Always include it. It names the recurring finding classes (see [Recurring finding classes](review.md#recurring-finding-classes)).
 - **Rules.** What the worker must not do. Always include this rule: workers that do verification or screenshots must use a throwaway user or a scratch root, and must never write, change, or delete files in the real staging tree of the human.
 - **Reports.** What to report, and when.
+
+## Variants for parser, tree, and media changes
+
+This rule records [methodology #140](https://github.com/tangentcode/methodology/issues/140). In the week of 2026-11-16 to 2026-11-23, most Codex findings on parser, tree, and media changes were structural variants that the spec did not name. The logic for the main case was correct. The spec gave only the flat case, so the first round tested only the flat case. Examples: nested spoken lines and grandchildren, groups and transforms in paths, multi-subpath paths, the order of sibling nodes, outer clips where all channels are silent, surrogate pairs and bad escapes, and nested fences and blockquotes in Markdown.
+
+A change is a parser, tree, or media change when it reads, writes, walks, or changes one of these:
+
+- Text in a format, such as Markdown, JSON, SVG path data, or a terminal screen.
+- A tree, such as a DOM, a document outline, or nested items.
+- Media, such as audio or video clips, channels, tracks, or a timeline.
+
+For each such issue, the manager agent fills in a `## Variants` list at Triage, before it moves the issue to Backlog. The list has one row for each of these classes. A row that does not apply says "does not apply" and gives a short reason.
+
+1. **Nested or grouped.** Children of children, groups, transforms, nested fences or quotes, sibling order.
+2. **Many.** More than one channel, track, repository, subpath, or root.
+3. **Empty and edge.** An empty input, a single item, all items silent or hidden, the first and the last item.
+4. **Unicode and bad input.** Surrogate pairs, wide characters, bad escapes, input that is cut short, malformed input.
+5. **Undo and redo.** The change can be undone and done again, and the state after undo is the state before the change.
+
+The manager agent adds a row for each other variant of the feature that it knows. The brief copies the list into its `## Variants` section.
+
+The worker adds at least one test for each row that applies before it marks the pull request ready. In the pull request body, it writes one line for each row: the test that covers it, or "does not apply" with the reason. A row without a test or a reason is not addressed.
+
+The manager agent checks this list before it approves the change in Ready. If a row is not addressed, it sends the change back to In Progress with the missing rows. See [Human Review and Ready](review.md#human-review-and-ready).
 
 ## Template
 
@@ -51,6 +76,18 @@ that is nearest to the existing code. Explain the choice in the pull request bod
 ## The choices of the human
 - <choice 1>
 - <choice 2>
+
+## Variants
+(For a parser, tree, or media change. Copy the list from the issue. Delete this
+section for other changes.)
+1. Nested or grouped: <case, or "does not apply" and why>
+2. Many (channels, tracks, repositories, subpaths): <case, or "does not apply" and why>
+3. Empty and edge (empty, one item, all silent or hidden): <case, or "does not apply" and why>
+4. Unicode and bad input (surrogate pairs, bad escapes, cut-short input): <case, or "does not apply" and why>
+5. Undo and redo: <case, or "does not apply" and why>
+Add at least one test for each row that applies, before you mark the pull
+request ready. In the pull request body, write one line for each row: the
+test that covers it, or "does not apply" and the reason.
 
 ## Tests
 - <case>
