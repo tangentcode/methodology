@@ -52,6 +52,10 @@ On Project 6 (the methodology and tangentswarm repositories), the tools also wak
 
 These are the `METHBOT_KINDS` in the swarm tools. Other alerts go to swarmbot.
 
+## Relays to a passed pull request
+
+When the tools relay a request to a worker whose pull request already has a clean Codex pass, the relay tells the worker not to add new features to that pull request. A new feature goes into a follow-up issue, which the coordinator files, and a new pull request. Fixes for review findings still go on the passed pull request. See [New feature requests after a clean review](workflow.md#new-feature-requests-after-a-clean-review). The code is [tangentswarm #179](https://github.com/tangentcode/tangentswarm/issues/179).
+
 ## The Staging step
 
 This is the step that puts one pull request on staging. The expensive steps happen only here. See [The Staging place](workflow.md#the-staging-place) for the rule.

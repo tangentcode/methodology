@@ -102,6 +102,8 @@ Workers do not resolve review threads. The coordinator resolves a thread after i
 
 A clean review is also an event. The latest automated review of the current head can be clean, with no open P1 or P2 threads. Then the automation of the coordinator immediately starts the post-check. If the post-check passes, the pull request waits in Auto Review for the Staging place, with a MinBot pass comment on the head. A change that a person can see first goes through the preview check, and only a pass keeps it in the queue. See [Screenshots from a preview of the real app](#screenshots-from-a-preview-of-the-real-app). The coordinator does not start a staging merge or a gate at this point. See [The Staging step](#the-staging-step). It does not wait for the worker, because the worker is usually already finished. The periodic scan counts a clean review with no post-check after it as a stall.
 
+After a clean review, the pull request takes no new features. Later pushes are only fixes for review findings and rebases. A new feature request goes into a follow-up issue and a new pull request. See [New feature requests after a clean review](workflow.md#new-feature-requests-after-a-clean-review).
+
 ## Screenshots from a preview of the real app
 
 This rule, from 2026-11-14, records the maintainer decision on [methodology #67](https://github.com/tangentcode/methodology/issues/67). Platform PR #476 reached Human Review with screenshots from a local Vite page that showed the component outside the app. The feature did not work in the real app.
