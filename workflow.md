@@ -24,6 +24,14 @@ This rule is from 2026-11-14, 7:21 PM ET, with a label decision at 7:22-7:23 PM 
 
 The maintainer expects the `fast-track` label and the `human-review` label. The `human-review` label marks two human checkpoints: design in Triage, and implementation in Human Review. See [The human-review label: two checkpoints](#the-human-review-label-two-checkpoints). The tools copy it from the issue onto the pull request, like `fast-track`. Most tickets do not have it. Those go through staging straight to Ready. The `MinBot-passed` and `swarm` labels are retired. Bots must not invent labels. They may copy an inherited label, such as `fast-track` or `human-review`, from an issue onto its pull request. They must not add `MinBot-passed` or `swarm`. Swarm assignment comes from the Project 4 card or the assignee, not from a label. A state is a column, not a label: there is no `run-ci` label, because whether a pull request is in its test run is shown by the Staging column. The gate checks a MinBot pass comment on the exact head, not a `MinBot-passed` label. The `merge-ready` and `pre-merging` labels are retired with the pre-merging of Ready pull requests (see [Staging-first review](#staging-first-review)). See [The gate at Staging entry](review.md#the-gate-at-staging-entry).
 
+The `slow-track` label is the opposite of `fast-track`. It keeps low-priority work in reserve, so the swarm does not spend the maintainer's tokens on it during the week. An example is a port of working code to another language, with no new features. The tools copy it from the issue onto the pull request, like `fast-track`.
+
+- When the swarm picks the next Backlog ticket on any board, it skips a ticket with the `slow-track` label while slow-track pickup is off. The ticket stays in Backlog.
+- Slow-track pickup turns on by itself in the last day before the maintainer's token allowance refreshes. Different services refresh on different days. For now the swarm uses one weekly reset, Friday at 23:00 America/New_York, so the window is Thursday 23:00 to Friday 23:00. The reset day and time are one value in the swarm config.
+- The maintainer can turn pickup on ("burn them") or off at any time. He tells the manager agent, and it sets the manual override. The override stays until it is set back to automatic.
+- While pickup is on, slow-track tickets come after every other Backlog ticket in the pick order.
+- The label only affects the start of new work. A slow-track pull request that is already in flight keeps its place in every queue.
+
 ## Board columns
 
 | Column | Holds | Who moves the card in |
