@@ -203,7 +203,7 @@ An issue with the `human-review` label stays in Triage until the human reviews t
 The manager agent triages like this:
 
 1. It groups the issues that ask for the same thing. It keeps the clearest or broadest one, copies the useful details of the others into it in a comment, and closes the others as not planned with the comment "Duplicate of #N".
-2. It moves each sensible issue that remains to Backlog, except an issue with the `human-review` label, and except a ticket that is not yet worked out. A `fast-track` label is added only when the human says to ship it, or when the issue is a fix for a stall of the flow.
+2. It moves each sensible issue that remains to Backlog, except an issue with the `human-review` label, and except a ticket that is not yet worked out. Before it moves a parser, tree, or media issue, it fills in the `## Variants` list of that issue. See [Variants for parser, tree, and media changes](briefs.md#variants-for-parser-tree-and-media-changes). A `fast-track` label is added only when the human says to ship it, or when the issue is a fix for a stall of the flow.
 3. It closes an issue that is not worth doing, with a short reason.
 4. It leaves an issue in Triage when the human must decide, and writes the one-line question on the issue. It also leaves every `human-review` issue, and every ticket that is not yet worked out.
 
@@ -264,6 +264,7 @@ An issue is ready for a worker when:
 - The issue is approved. The manager agent moved it to Backlog, or the human decided what to build in a Triage comment, or moved the issue to Active or to Backlog.
 - It gives the goal, the approach, and what is out of scope.
 - It has acceptance criteria that a person can check.
+- For a parser, tree, or media change, it has a `## Variants` list with a row for each variant class. See [Variants for parser, tree, and media changes](briefs.md#variants-for-parser-tree-and-media-changes).
 - It has the choices of the human in it, when the human made any. For an issue that the manager agent approved, it states that the manager agent approved it.
 - The work is not started only to wait behind other work. Start new first-implementation work from Active issues so that the queue for the Staging place stays fed. The next new-work coding agent starts whenever fewer than 3 new-work agents are running and an Active issue has no pull request yet. See [Coding agent slots](review.md#coding-agent-slots).
 - It does not depend on unmerged work, or the issue names the dependency. If its finished pull request still waits on that work, and that work is not yet in Staging, in Human Review, or in Ready, the pull request does not enter the Staging column.
@@ -275,6 +276,7 @@ A change is done when:
 - The manager agent merged it to main. For a pull request with the `human-review` label, the human first approved it by moving its card to Ready.
 - Its tests passed on the final head, and the worker reported the counts.
 - Each review finding is fixed at its root cause, and the neighboring cases have tests.
+- For a parser, tree, or media change, each row of the `## Variants` list has a test, or a reason why it does not apply.
 - It was merged into the staging branch, and staging was verified to serve it. If it changed something that a person can see, the pull request has screenshots or frames from the preview of the real app. Existing screenshots count, also from an older head.
 - No review threads are open.
 

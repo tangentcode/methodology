@@ -25,6 +25,7 @@ The post-check does the pre-check again on the current head. It also asks:
 - Is each P1 and P2 finding fixed, and is its thread resolved?
 - Does the pull request body give the neighboring cases for each fix?
 - Does the pull request body have a self-review line for each recurring finding class?
+- For a parser, tree, or media change, does the pull request body have a line for each row of the `## Variants` list, with a test or a reason? See [Variants for parser, tree, and media changes](briefs.md#variants-for-parser-tree-and-media-changes).
 - Can the pull request merge into main?
 
 When a change touches timing, concurrency, or shared state, the coordinator makes sure that the related tests passed two times. Local test runs stay targeted and throttled. Full suites run in GitHub Actions.
@@ -79,6 +80,8 @@ A project adds its own classes. Examples: terminal-screen parsing that breaks on
 ### Self-review before Ready
 
 Before the worker marks a pull request as ready, it reads its own diff for each class on the list. For each class, it writes one line in the pull request body: "not in this change", or the places that it checked and fixed.
+
+For a parser, tree, or media change, the worker also adds at least one test for each row of the `## Variants` list that applies. It writes one line for each row in the pull request body: the test that covers it, or "does not apply" and the reason. See [Variants for parser, tree, and media changes](briefs.md#variants-for-parser-tree-and-media-changes).
 
 ### Tests for save and handoff code
 
@@ -183,7 +186,7 @@ The human must never wait. No slot has to open before a pull request can enter H
 
 When a card enters Ready, the swarm wakes the manager agent of that board. A card enters Ready in two ways: the cascade moves a pull request without the label there, or the human drags a `human-review` card there from Human Review. The second way runs no script of ours, so the trigger is the board event itself: a `projects_v2_item` event whose Status changed to Ready. The swarm makes a plain HTTP call to the webhook of the agent, with the repository, the pull request number, and the head SHA. There is no AI step in that call. Nothing runs while the column is quiet. Entering Human Review wakes nobody. If a card sits in Ready for more than 30 minutes with no merge and no send-back, the deterministic stall sweep wakes the manager agent again. See [Who the tools wake](tooling.md#who-the-tools-wake).
 
-The manager agent reviews the change on staging and merges the head that was on staging, right away. If the head changed since the Staging step, the card goes back to In Progress. Bots merge to main. The human does not.
+The manager agent reviews the change on staging and merges the head that was on staging, right away. For a parser, tree, or media change, it first checks that each row of the `## Variants` list has a test or a reason in the pull request body. If a row is not addressed, it moves the card back to In Progress and names the missing rows in a comment. If the head changed since the Staging step, the card goes back to In Progress. Bots merge to main. The human does not.
 
 ### Staging-first review flow
 
