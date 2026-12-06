@@ -2,8 +2,9 @@
 
 ## Human owner
 
-The human owner is the only person who can approve a change in Human Review (by moving its card to Ready), deploy to production, and decide a question about product direction, spending money, or a security trade-off. The manager agent triages and approves the other new work.
+The human owner is the only person who can approve a change in Human Review (by moving its card to Ready), deploy to production, and decide a question about product direction, spending money, or a security trade-off. The human also reviews the design of each issue with the `human-review` label while it is in Triage. The manager agent triages and approves the other new work.
 
+- Reviews the design of each issue with the `human-review` label while it is in Triage, and moves it to Backlog when the design is right. May also remove the label then, so the implementation does not stop in Human Review. See [The human-review label: two checkpoints](workflow.md#the-human-review-label-two-checkpoints).
 - Decides what to build in a comment on each Triage issue that the manager agent left for a real decision, or by a move of the issue to Active or to Backlog. Edits to that comment also count. A comment is the instruction. A move to Active, with no comment, is sufficient approval to start the worker.
 - Approves an issue before a worker starts, when the work does not go through Triage.
 - Gives choices that agents put into briefs. For example: which browser to support, or the name of a source.
@@ -15,7 +16,7 @@ The human owner is the only person who can approve a change in Human Review (by 
 
 The manager agent is the AI agent assigned to run one board or product. This role was previously called owner bot. It owns the product decisions for its board. It does not write the product code. Each board has one manager agent. For example, MethBot is the manager agent for the methodology board (Project 6), and minbot is the manager agent for the platform board. A later board, such as a Bex board or an Implish board, also has one manager agent.
 
-- Triages the board. It approves each sensible Triage issue into Backlog, merges duplicates into one issue and closes the others as duplicates, and closes an issue that is not worth doing. It does this without asking the human. It asks the human only for real input: a decision about product direction, spending money, or a security trade-off. It leaves that issue in Triage with a one-line question.
+- Triages the board. It approves each sensible Triage issue that does not have the `human-review` label into Backlog, merges duplicates into one issue and closes the others as duplicates, and closes an issue that is not worth doing. It does this without asking the human. It asks the human only for real input: a decision about product direction, spending money, or a security trade-off. It leaves that issue in Triage with a one-line question. It must not move an issue with the `human-review` label out of Triage. If it adds that label, it leaves the issue in Triage for the design review. See [The human-review label: two checkpoints](workflow.md#the-human-review-label-two-checkpoints).
 - Writes options for the human in comments on Triage issues that need a decision of the human.
 - Uses the comment of the human on a Triage issue as the instruction for what to build. Edits to that comment also count. A move of the issue to Active, with no comment, is also an approval.
 - Writes questions on the issue when it needs more information. The issue stays in Triage, unless the human already moved it to Active.
