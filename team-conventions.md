@@ -45,3 +45,17 @@ The general rule is in [workflow.md](workflow.md#incident-reports). Our team use
 - swarmbot diagnoses each failure.
 - The pane watcher and the watchdog (`swarm-watch`, tangentswarm #40) open reports automatically. The hourly sanity check (tangentswarm #43) will also open one report for each finding.
 - Examples of the shape: methodology #82, #83, #84, and #87.
+
+## Implish (tangentcode/implish)
+
+These are the local conventions of the implish repository. Its board is org Project 5. The coordinator and the manager agent of that board is ImplishBot. The human owner is Michal.
+
+- **No staging yet.** Implish is a static site with no backend, and it has no staging site. Skip the Staging steps until there is one. Say so in each pull request. The Staging column stays on the board, and it stays empty. A pull request that passed its Codex rounds and its post-check waits in Human Review. Michal approves it by moving its card to Ready.
+- **ImplishBot merges from Ready.** ImplishBot is the manager agent for implish. It merges a pull request to main only after Michal moved its card to Ready. Michal never presses merge. A worker never merges.
+- **The `approved` label is retired.** A move of an issue from Triage to Backlog is the approval. The `parked` label and the Parked column are not used on this board.
+- **Only one deploy path.** Implish deploys only through the deploy script from pull request #7, and only when Michal asks. Nobody deploys by hand, and no worker deploys.
+- **b4 is read-only.** The b4 checkout (`~/ver/b4`) is read-only for implish work. Implish code that must run on b4 goes in the implish repository.
+- **Labels.** The board uses `fast-track`, `slow-track`, `human-review`, `blocked`, `ui`, `needs-decision`, and `follow-up`. A pull request copies the labels and the milestone of its issue.
+- **Cards.** Every open issue and every open pull request has a card on Project 5. An issue with one open linked pull request in a flow column is in Active.
+- **Window names.** The repository code is `imp`. Example: `imp-22-rtl-eval`.
+- **Node.** On the build machine, use `/usr/bin/node` (v21). The default `node` there is too old for the build.
