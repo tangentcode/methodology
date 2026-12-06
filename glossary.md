@@ -83,6 +83,8 @@
 
 **Round.** One automated review of the current head. There is a maximum of 10 rounds. After 10 rounds without a clean Codex pass, the pull request goes to Needs Input. See [Round limit](review.md#round-limit).
 
+**Slow track.** A maintainer mark, the `slow-track` label, that keeps a ticket in Backlog as reserve. The swarm starts slow-track tickets only while slow-track pickup is on: in the last day before the token allowance refreshes, or when the maintainer turns it on. Then they come after every other Backlog ticket. The label does not stop a pull request that is already in flight. It is the opposite of fast track. See [Milestones and labels](workflow.md#milestones-and-labels).
+
 **Stacked pull request.** A pull request whose head also has the changes of a base pull request that is in Human Review or in Ready. Its body starts with a banner that names the base. If the manager agent or the human rejects the base, the coordinator resets the stacked pull request to its plain branch before anyone can merge it.
 
 **Staging.** The board column, formerly named Pending, that holds zero or one pull request: the one that the swarm is now putting on staging. In it, the swarm runs the tests on the exact head, merges the pull request into pre-staging (main plus every pull request in Human Review and in Ready), smoke-tests the result, redeploys staging from the pre-staging that passed, and runs the gate. Then the card goes to Human Review when the pull request has the `human-review` label, otherwise to Ready. A pull request without that label enters only when no other pull request without it is in Staging or Ready. See [The Staging place](workflow.md#the-staging-place).
