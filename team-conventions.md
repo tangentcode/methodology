@@ -46,6 +46,16 @@ The general rule is in [workflow.md](workflow.md#incident-reports). Our team use
 - The pane watcher and the watchdog (`swarm-watch`, tangentswarm #40) open reports automatically. The hourly sanity check (tangentswarm #43) will also open one report for each finding.
 - Examples of the shape: methodology #82, #83, #84, and #87.
 
+## Platform self-review and Codex guidelines
+
+This rule records [methodology #241](https://github.com/tangentcode/methodology/issues/241). See classes 6, 7, and 8 in [Recurring finding classes](review.md#recurring-finding-classes).
+
+- **AGENTS.md.** The self-review rule and the "Review guidelines" section of the platform AGENTS.md contain these three lines, word for word. Then Codex checks them in round 1.
+  - "Any code that replaces or deletes user data: make it fail at each step (read old, back up, write new) and prove nothing is lost. Add a test that injects each failure."
+  - "After every `await`, re-resolve row indices, the active document, and the undo stack you captured before it. Add a test that edits or switches tabs while the await is pending."
+  - "Mode or session state you set (scripted dictation, transcript maps) must be cleared on every exit path, including errors."
+- **Briefs.** A brief for a platform change that touches `AttachClipCmd`, `LineAudio`, `PiperPlugin`, `VideoStreams`, replay code (for example `replay.rs`), or dictation code repeats these three lines in its self-review checklist. It also lists the three tests in [Tests for code that replaces user data or awaits](review.md#tests-for-code-that-replaces-user-data-or-awaits).
+
 ## Implish (tangentcode/implish)
 
 These are the local conventions of the implish repository. Its board is org Project 5. The coordinator and the manager agent of that board is ImplishBot. The human owner is Michal.

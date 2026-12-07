@@ -74,6 +74,11 @@ These classes come back most:
 3. **Success reported before it happens.** Code marks a handoff, a relay, or a route as done before the action succeeds. Or it records the attempt, not the result.
 4. **State that goes stale before an action.** Code reads mergeability, CI, the Codex state, or open questions, and later acts on the old value. Check each value again just before the action.
 5. **Lost repository or board scope.** In code for many repositories, a function does not get the repository, or a key for deduplication does not include the repository.
+6. **A failure path that loses user data.** Code replaces or deletes user data, and one step fails: the read of the old data, the backup, or the write of the new data. The code continues, and the old data is lost. Make each step fail, one at a time, and prove that nothing is lost.
+7. **State captured before an `await` and used after it.** Code captures a row index, the active document, or an undo stack before an `await`, and uses it after the `await`. While the `await` is pending, the user edits, switches tabs, or closes the document. After each `await`, find the row, the document, and the undo stack again.
+8. **Mode or session state that stays after the operation ends.** Code sets a mode or session state, such as scripted dictation or a transcript map. One exit path, often an error, does not clear it. Clear it on each exit path, including errors.
+
+Classes 6, 7, and 8 record [methodology #241](https://github.com/tangentcode/methodology/issues/241). In the week of 2026-11-30 to 2026-12-07, Codex found them again and again on editor and media pull requests. For example, one pull request replaced a clip when it could not back up the old clip. Another used a row index that it got before an `await`.
 
 A project adds its own classes. Examples: terminal-screen parsing that breaks on wide characters, line wraps, or prompt glyphs; timeline seek and hold state in an animation plugin.
 
@@ -89,6 +94,16 @@ When a change touches save code or handoff code, it includes these tests:
 
 - An edit made while a save is pending. The edit must not be lost.
 - A side effect that fails. The code must not report success, and the recorded state must show the failure.
+
+### Tests for code that replaces user data or awaits
+
+These tests cover classes 6, 7, and 8:
+
+- When a change replaces or deletes user data, add a test that injects each failure: the read of the old data, the backup, and the write of the new data. After each failure, the old data must be there and must be correct.
+- When a change uses a row index, the active document, or an undo stack after an `await`, add a test that edits the rows or switches tabs while the `await` is pending. The result must go to the correct row, document, and undo stack.
+- When a change sets a mode or session state, add a test for each exit path, including an error. After each exit, the state must be clear.
+
+A team can name the files and modules where these classes occur most. A brief for a change to those files repeats the three self-review lines and these tests. See [team-conventions.md](team-conventions.md).
 
 ### Review guidelines in AGENTS.md
 
