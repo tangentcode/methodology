@@ -32,6 +32,24 @@ The `slow-track` label is the opposite of `fast-track`. It keeps low-priority wo
 - While pickup is on, slow-track tickets come after every other Backlog ticket in the pick order.
 - The label only affects the start of new work. A slow-track pull request that is already in flight keeps its place in every queue.
 
+### Stop the line: the methodology board comes first
+
+This rule is from 2026-12-07 (methodology issue #259).
+
+The swarm is a production line. When something goes wrong on the line, we stop the line and fix the process before we continue. A methodology ticket is a fix to the process. So the methodology board (Project 6) must have almost nothing open at any time.
+
+When the swarm picks the next ticket across boards, it uses this order:
+
+1. Tickets on the methodology board (Project 6).
+2. Fast-track tickets on the other boards.
+3. Regular tickets on the other boards.
+
+- The order applies to every place where the swarm chooses between boards: the cross-board fill of free worker slots and the launch order.
+- A methodology ticket does not get the `fast-track` label automatically. The rule is a selection order between boards. It does not change the labels.
+- Within the methodology board, the usual pick order still applies: the active fast-track ticket, then milestone, then the lowest number.
+- A `slow-track` ticket on the methodology board still waits while slow-track pickup is off.
+- The rule changes only the order of work. It does not change the quality bar. A methodology ticket must pass every gate.
+
 ## Board columns
 
 | Column | Holds | Who moves the card in |

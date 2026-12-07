@@ -231,6 +231,8 @@ The highest priority is always to keep the flow moving. Finished work queues in 
 
 Within that, high-priority tickets and a fast-track pull request go first. It may jump the queue at every step: launch, automated review, the coordinator check, the queue for the Staging place, and the manager agent review in Ready. Fast tracks are rare.
 
+When the swarm picks between boards, tickets on the methodology board (Project 6) come before fast-track tickets on the other boards. A methodology ticket is not fast-track automatically. See [Stop the line: the methodology board comes first](workflow.md#stop-the-line-the-methodology-board-comes-first).
+
 ##### How to mark it
 
 - The maintainer adds the `fast-track` label to the issue. The pull request inherits the label, as in [Milestones and labels](workflow.md#milestones-and-labels). The tools copy it when the pull request opens, and again when the issue is edited. A sweep backfills existing pull requests that are missing it.
@@ -241,7 +243,7 @@ Within that, high-priority tickets and a fast-track pull request go first. It ma
 
 ##### What the active ticket gets
 
-1. **Launch.** Its coding agent starts at once, before any backlog launch.
+1. **Launch.** Its coding agent starts at once, before any other backlog launch on its board. Across boards, methodology tickets still go first. See [Stop the line: the methodology board comes first](workflow.md#stop-the-line-the-methodology-board-comes-first).
 2. **Review.** The automated reviewer, the coordinator check, and the preview check take it first in their queues.
 3. **The Staging place.** It takes the next free Staging place, ahead of the other waiting pull requests. A run that is already going does not stop. The new run waits for the shared lock, like every other operation. If the fast-track pull request has no `human-review` label, it also takes the next turn on the AI path.
 4. **Ready.** The manager agent reviews it first.
