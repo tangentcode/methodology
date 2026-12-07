@@ -14,7 +14,7 @@ A brief asks for one concern. If an issue holds a batch of unrelated changes, sp
 - **The issue.** The full text of the issue, copied into the brief. Then the brief is complete without other documents.
 - **The choices of the human.** Each choice from the Triage comment of the human, if there is one (an issue that the manager agent approved without a comment has none; say that the manager agent approved it), and from all later answers. If the human moved the issue to Active with no comment, write the default or recommended answer for each open question. Write them in the first time. Do not let a review round find them.
 - **Variants.** For a change to a parser, a tree, or media code, the variant list from the issue. See [Variants for parser, tree, and media changes](#variants-for-parser-tree-and-media-changes).
-- **Tests.** The cases that the worker must test. If the change touches save code or handoff code, include an edit made while a save is pending, and a side effect that fails.
+- **Tests.** The cases that the worker must test. If the change touches save code or handoff code, include an edit made while a save is pending, and a side effect that fails. If the change replaces or deletes user data, captures state before an `await`, or sets a mode or session state, include the tests in [Tests for code that replaces user data or awaits](review.md#tests-for-code-that-replaces-user-data-or-awaits). If the change touches a file that the team lists for these classes, write these tests in the brief, and do not delete them.
 - **Acceptance.** How the human will check the result.
 - **The root-cause rule.** Always include it.
 - **The self-review checklist.** Always include it. It names the recurring finding classes (see [Recurring finding classes](review.md#recurring-finding-classes)).
@@ -95,6 +95,14 @@ test that covers it, or "does not apply" and the reason.
 - If the change touches save code or handoff code: an edit made while a save
   is pending is not lost, and a side effect that fails is not reported as a
   success.
+- If the change replaces or deletes user data: a test that injects each
+  failure (read the old data, back it up, write the new data). After each
+  failure, the old data is there.
+- If the change uses a row index, the active document, or an undo stack
+  after an `await`: a test that edits or switches tabs while the `await`
+  is pending.
+- If the change sets a mode or session state: a test for each exit path,
+  including an error. After each exit, the state is clear.
 
 ## Acceptance
 <how the human will check it, usually on staging>
@@ -118,7 +126,15 @@ change", or the places that you checked and fixed.
    questions again just before the action.
 5. Lost repository or board scope: pass the repository through, and
    include it in each key for deduplication.
-6. <class for this project, if any>
+6. Any code that replaces or deletes user data: make it fail at each step
+   (read old, back up, write new) and prove nothing is lost. Add a test
+   that injects each failure.
+7. After every `await`, re-resolve row indices, the active document, and
+   the undo stack you captured before it. Add a test that edits or
+   switches tabs while the `await` is pending.
+8. Mode or session state you set (scripted dictation, transcript maps)
+   must be cleared on every exit path, including errors.
+9. <class for this project, if any>
 
 ## Rules
 - Start the branch from main. The base is main. Push a first commit and wait for the draft pull request from the coordinator.
