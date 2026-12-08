@@ -4,6 +4,10 @@ These are the conventions of our team. A team that adopts this method must edit 
 
 ## Title prefixes
 
+<!-- rule:tc-title-prefixes -->
+<div class="rule-note" id="rule-tc-title-prefixes"><a class="rule-id" href="#rule-tc-title-prefixes">tc-title-prefixes</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/323" title="Reason">Reason #323</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
+
 The general rules for issue and pull request titles are in [working-agreements.md](working-agreements.md#issue-and-pull-request-titles).
 
 Our team also uses short product prefixes in titles. We do not write the full product names:
@@ -21,6 +25,10 @@ Put the prefix at the start of the title when the work is about that product. Us
 
 ## Window names
 
+<!-- rule:tc-window-names -->
+<div class="rule-note" id="rule-tc-window-names"><a class="rule-id" href="#rule-tc-window-names">tc-window-names</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/117" title="Reason">Reason #117</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
+
 Give each tmux window of a worker the name `<code>-<PR>-<branch>`.
 
 - `code` is a short code for the git repository, not for the product. Each window for the platform repository uses `mn`. The methodology repository uses `meth`. The swarm tooling repository uses `swarm`. Each other repository has its own short code.
@@ -31,13 +39,25 @@ Give each tmux window of a worker the name `<code>-<PR>-<branch>`.
 
 ## Speculative branch names
 
+<!-- rule:tc-branch-names -->
+<div class="rule-note" id="rule-tc-branch-names"><a class="rule-id" href="#rule-tc-branch-names">tc-branch-names</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/323" title="Reason">Reason #323</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
+
 When a worker rebases a change onto a stack, the speculative branch has the name `<branch>-vN`. `v0` is the plain original branch. The next try is `-v1`, then `-v2`, and so on. The rules for when to make and install these branches are in [workflow.md](workflow.md#just-in-time-review).
 
 ## Comments
 
+<!-- rule:tc-comments -->
+<div class="rule-note" id="rule-tc-comments"><a class="rule-id" href="#rule-tc-comments">tc-comments</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/34" title="Reason">Reason #34</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
+
 Our team uses the sparse-comments convention in [suggested-conventions.md](suggested-conventions.md#sparse-comments-and-a-file-summary). Each file starts with a summary of one or two lines.
 
 ## Incident reports
+
+<!-- rule:tc-incident-reports -->
+<div class="rule-note" id="rule-tc-incident-reports"><a class="rule-id" href="#rule-tc-incident-reports">tc-incident-reports</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/81" title="Reason">Reason #81</a> <a class="rule-impl octicon-code" href="https://github.com/tangentcode/tangentswarm/blob/5faa880d7902f8266e07ad7c9a1f12a497228fed/tangentswarm/alerts.py#L220" title="Implementation">alerts.py:220</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
 
 The general rule is in [workflow.md](workflow.md#incident-reports). Our team uses these names:
 
@@ -48,6 +68,10 @@ The general rule is in [workflow.md](workflow.md#incident-reports). Our team use
 
 ## Platform self-review and Codex guidelines
 
+<!-- rule:tc-platform-self-review -->
+<div class="rule-note" id="rule-tc-platform-self-review"><a class="rule-id" href="#rule-tc-platform-self-review">tc-platform-self-review</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/241" title="Reason">Reason #241</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
+
 This rule records [methodology #241](https://github.com/tangentcode/methodology/issues/241). See classes 6, 7, and 8 in [Recurring finding classes](review.md#recurring-finding-classes).
 
 - **AGENTS.md.** The self-review rule and the "Review guidelines" section of the platform AGENTS.md contain these three lines, word for word. Then Codex checks them in round 1.
@@ -57,6 +81,10 @@ This rule records [methodology #241](https://github.com/tangentcode/methodology/
 - **Briefs.** A brief for a platform change that touches `AttachClipCmd`, `LineAudio`, `PiperPlugin`, `VideoStreams`, replay code (for example `replay.rs`), or dictation code repeats these three lines in its self-review checklist. It also lists the three tests in [Tests for code that replaces user data or awaits](review.md#tests-for-code-that-replaces-user-data-or-awaits).
 
 ## Implish (tangentcode/implish)
+
+<!-- rule:tc-implish -->
+<div class="rule-note" id="rule-tc-implish"><a class="rule-id" href="#rule-tc-implish">tc-implish</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/325" title="Reason">Reason #325</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
 
 These are the local conventions of the implish repository. Its board is org Project 5. The coordinator and the manager agent of that board is ImplishBot. The human owner is Michal.
 

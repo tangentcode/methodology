@@ -4,6 +4,10 @@ A project can adopt these conventions. They are not part of the core method. Eac
 
 ## Sparse comments and a file summary
 
+<!-- rule:sc-sparse-comments -->
+<div class="rule-note" id="rule-sc-sparse-comments"><a class="rule-id" href="#rule-sc-sparse-comments">sc-sparse-comments</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/34" title="Reason">Reason #34</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
+
 ### Rule
 
 1. Use few comments. Good names and small functions explain the code. Write a comment only when the code cannot show something itself: the reason for a choice, a constraint, or a known trap.

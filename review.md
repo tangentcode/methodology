@@ -2,6 +2,10 @@
 
 ## Layers
 
+<!-- rule:review-layers -->
+<div class="rule-note" id="rule-review-layers"><a class="rule-id" href="#rule-review-layers">review-layers</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/317" title="Reason">Reason #317</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
+
 A change goes through four reviews, in this sequence:
 
 1. **Coordinator pre-check**, before the first automated review.
@@ -12,6 +16,10 @@ A change goes through four reviews, in this sequence:
 The checks of the coordinator find problems that the automated reviewer does not look for. Examples: a change that does more or less than the issue asked, a missing test, an instruction in the brief that the worker did not obey, or a change to files outside its scope.
 
 ## Coordinator checks
+
+<!-- rule:review-coordinator-checks -->
+<div class="rule-note" id="rule-review-coordinator-checks"><a class="rule-id" href="#rule-review-coordinator-checks">review-coordinator-checks</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/317" title="Reason">Reason #317</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
 
 The pre-check asks these questions:
 
@@ -32,6 +40,10 @@ When a change touches timing, concurrency, or shared state, the coordinator make
 
 ## Tests and CI
 
+<!-- rule:review-tests-and-ci -->
+<div class="rule-note" id="rule-review-tests-and-ci"><a class="rule-id" href="#rule-review-tests-and-ci">review-tests-and-ci</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/320" title="Reason">Reason #320</a> <a class="rule-impl octicon-code" href="https://github.com/tangentcode/tangentswarm/blob/5faa880d7902f8266e07ad7c9a1f12a497228fed/tangentswarm/startupfail.py#L111" title="Implementation">startupfail.py:111</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
+
 The maintainer set this policy on 2026-11-07. Before that, on the same day, pull request CI was off to decrease the Actions costs, and full suites ran on the shared build machine. Those suites used all the memory, and the machine had to restart.
 
 - Full suites run in GitHub Actions on Linux. They run for each push to main. For a pull request, they run one time on its head, when the coordinator starts them in the [Staging place](workflow.md#the-staging-place). A push to a pull request branch does not start them, so review rounds cost no test runs. A newer manual run on the same branch cancels the older run. (This replaces the rule of 2026-11-07 that ran them for each push to a pull request that is ready for review, and the CI column of 2026-12-04.)
@@ -43,6 +55,10 @@ The maintainer set this policy on 2026-11-07. Before that, on the same day, pull
 
 ## Round limit
 
+<!-- rule:review-round-limit -->
+<div class="rule-note" id="rule-review-round-limit"><a class="rule-id" href="#rule-review-round-limit">review-round-limit</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/tangentswarm/issues/183" title="Reason">Reason tangentswarm#183</a> <a class="rule-impl octicon-code" href="https://github.com/tangentcode/tangentswarm/blob/5faa880d7902f8266e07ad7c9a1f12a497228fed/tangentswarm/codexrounds.py#L155" title="Implementation">codexrounds.py:155</a></div>
+<!-- /rule -->
+
 Automated review has a maximum of 10 rounds. After 10 rounds without a clean Codex pass, the coordinator does not request another review. It moves the pull request to Needs Input, with a question on the pull request that says it has had 10 Codex rounds without passing and lists the open findings. The worker stops, as it does for any other Needs Input question. The code for this is [tangentswarm #183](https://github.com/tangentcode/tangentswarm/issues/183).
 
 A finding that arrives late, after a card is in Human Review, also counts. The card goes back to In Progress until the fix is done.
@@ -50,6 +66,10 @@ A finding that arrives late, after a card is in Human Review, also counts. The c
 Each review request has a time limit of 30 minutes. The coordinator records when it asked, and for which head. An acknowledgement, such as a reaction, is not a review. If no review of that head arrives in time, the coordinator asks one more time. If the second request also passes its time limit, the coordinator marks the pull request as timed out. It counts the round as used, tells the human in its next report, and starts its post-check.
 
 ## The root-cause rule
+
+<!-- rule:review-root-cause -->
+<div class="rule-note" id="rule-review-root-cause"><a class="rule-id" href="#rule-review-root-cause">review-root-cause</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/317" title="Reason">Reason #317</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
 
 Use the same procedure for each finding, from all reviewers:
 
@@ -64,6 +84,10 @@ The coordinator puts this rule in each message that sends a finding. If a second
 Before you push a fix for a finding, search the whole diff for the same class of bug. Fix each instance. Add at least one test that covers the class, not only the line that the reviewer shows.
 
 ## Recurring finding classes
+
+<!-- rule:review-recurring-classes -->
+<div class="rule-note" id="rule-review-recurring-classes"><a class="rule-id" href="#rule-review-recurring-classes">review-recurring-classes</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/85" title="Reason">Reason #85</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
 
 This rule, from 2026-11-17, records [methodology #85](https://github.com/tangentcode/methodology/issues/85). In the week of 2026-11-09 to 2026-11-16, Codex gave 201 inline findings. Most of them were in a small number of classes. Each review reports only a few findings, so a large pull request lets the same class come back round after round. One pull request had 33 findings in 15 reviews.
 
@@ -84,11 +108,19 @@ A project adds its own classes. Examples: terminal-screen parsing that breaks on
 
 ### Self-review before Ready
 
+<!-- rule:review-self-review -->
+<div class="rule-note" id="rule-review-self-review"><a class="rule-id" href="#rule-review-self-review">review-self-review</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/85" title="Reason">Reason #85</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
+
 Before the worker marks a pull request as ready, it reads its own diff for each class on the list. For each class, it writes one line in the pull request body: "not in this change", or the places that it checked and fixed.
 
 For a parser, tree, or media change, the worker also adds at least one test for each row of the `## Variants` list that applies. It writes one line for each row in the pull request body: the test that covers it, or "does not apply" and the reason. See [Variants for parser, tree, and media changes](briefs.md#variants-for-parser-tree-and-media-changes).
 
 ### Tests for save and handoff code
+
+<!-- rule:review-save-handoff-tests -->
+<div class="rule-note" id="rule-review-save-handoff-tests"><a class="rule-id" href="#rule-review-save-handoff-tests">review-save-handoff-tests</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/85" title="Reason">Reason #85</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
 
 When a change touches save code or handoff code, it includes these tests:
 
@@ -96,6 +128,10 @@ When a change touches save code or handoff code, it includes these tests:
 - A side effect that fails. The code must not report success, and the recorded state must show the failure.
 
 ### Tests for code that replaces user data or awaits
+
+<!-- rule:review-replace-await-tests -->
+<div class="rule-note" id="rule-review-replace-await-tests"><a class="rule-id" href="#rule-review-replace-await-tests">review-replace-await-tests</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/241" title="Reason">Reason #241</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
 
 These tests cover classes 6, 7, and 8:
 
@@ -107,19 +143,35 @@ A team can name the files and modules where these classes occur most. A brief fo
 
 ### Review guidelines in AGENTS.md
 
+<!-- rule:review-agents-md-guidelines -->
+<div class="rule-note" id="rule-review-agents-md-guidelines"><a class="rule-id" href="#rule-review-agents-md-guidelines">review-agents-md-guidelines</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/85" title="Reason">Reason #85</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
+
 Codex reads the "Review guidelines" section of the AGENTS.md file of a project. Put the same list of classes there, with this instruction: when you find one instance of a class, report every instance of that class in the diff in the same review. Then one round finds the whole class.
 
 ## Threads
 
+<!-- rule:review-threads -->
+<div class="rule-note" id="rule-review-threads"><a class="rule-id" href="#rule-review-threads">review-threads</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/317" title="Reason">Reason #317</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
+
 Workers do not resolve review threads. The coordinator resolves a thread after it checks the fix on the current head. Thus only one party says that a finding is closed.
 
 ## Act on a clean review
+
+<!-- rule:review-act-on-clean -->
+<div class="rule-note" id="rule-review-act-on-clean"><a class="rule-id" href="#rule-review-act-on-clean">review-act-on-clean</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/10" title="Reason">Reason #10</a> <a class="rule-impl octicon-code" href="https://github.com/tangentcode/tangentswarm/blob/5faa880d7902f8266e07ad7c9a1f12a497228fed/tangentswarm/advance.py#L6" title="Implementation">advance.py:6</a></div>
+<!-- /rule -->
 
 A clean review is also an event. The latest automated review of the current head can be clean, with no open P1 or P2 threads. Then the automation of the coordinator immediately starts the post-check. If the post-check passes, the pull request waits in Auto Review for the Staging place, with a MinBot pass comment on the head. A change that a person can see first goes through the preview check, and only a pass keeps it in the queue. See [Screenshots from a preview of the real app](#screenshots-from-a-preview-of-the-real-app). The coordinator does not start a staging merge or a gate at this point. See [The Staging step](#the-staging-step). It does not wait for the worker, because the worker is usually already finished. The periodic scan counts a clean review with no post-check after it as a stall.
 
 After a clean review, the pull request takes no new features. Later pushes are only fixes for review findings and rebases. A new feature request goes into a follow-up issue and a new pull request. See [New feature requests after a clean review](workflow.md#new-feature-requests-after-a-clean-review).
 
 ## Screenshots from a preview of the real app
+
+<!-- rule:review-preview-screenshots -->
+<div class="rule-note" id="rule-review-preview-screenshots"><a class="rule-id" href="#rule-review-preview-screenshots">review-preview-screenshots</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/67" title="Reason">Reason #67</a> <a class="rule-impl octicon-code" href="https://github.com/tangentcode/tangentswarm/blob/5faa880d7902f8266e07ad7c9a1f12a497228fed/tangentswarm/gatechecks.py#L273" title="Implementation">gatechecks.py:273</a></div>
+<!-- /rule -->
 
 This rule, from 2026-11-14, records the maintainer decision on [methodology #67](https://github.com/tangentcode/methodology/issues/67). Platform PR #476 reached Human Review with screenshots from a local Vite page that showed the component outside the app. The feature did not work in the real app.
 
@@ -135,6 +187,10 @@ The screenshots of a change that a person can see come from a staging-like previ
 
 
 ## The gate at Staging entry
+
+<!-- rule:review-staging-gate -->
+<div class="rule-note" id="rule-review-staging-gate"><a class="rule-id" href="#rule-review-staging-gate">review-staging-gate</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/64" title="Reason">Reason #64</a> <a class="rule-impl octicon-code" href="https://github.com/tangentcode/tangentswarm/blob/5faa880d7902f8266e07ad7c9a1f12a497228fed/tangentswarm/gatechecks.py#L134" title="Implementation">gatechecks.py:134</a></div>
+<!-- /rule -->
 
 <a id="the-gate-into-human-review"></a>
 
@@ -157,6 +213,10 @@ The automation that moves cards must check each condition on this list. A condit
 
 ### Checks that do not finish
 
+<!-- rule:review-unfinished-checks -->
+<div class="rule-note" id="rule-review-unfinished-checks"><a class="rule-id" href="#rule-review-unfinished-checks">review-unfinished-checks</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/321" title="Reason">Reason #321</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
+
 A wait for a required check is not progress. A check is a stall when it did not start or did not finish in its usual run time plus a margin.
 
 - On each scan, the coordinator looks at checks that wait in the queue and checks that run, not only failed checks. It records how long each one waited.
@@ -172,6 +232,10 @@ A webhook event does not run the gate for a draft pull request, or for a pull re
 
 
 ## Human Review and Ready
+
+<!-- rule:review-human-review-and-ready -->
+<div class="rule-note" id="rule-review-human-review-and-ready"><a class="rule-id" href="#rule-review-human-review-and-ready">review-human-review-and-ready</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/tangentswarm/issues/212" title="Reason">Reason tangentswarm#212</a> <a class="rule-impl octicon-code" href="https://github.com/tangentcode/tangentswarm/blob/5faa880d7902f8266e07ad7c9a1f12a497228fed/tangentswarm/readymerge.py#L305" title="Implementation">readymerge.py:305</a></div>
+<!-- /rule -->
 
 <a id="human-review"></a>
 <a id="final-review"></a>
@@ -214,6 +278,10 @@ The rule is from 2026-12-05. The order of work is: a pull request passes the rev
 
 #### Columns and limits
 
+<!-- rule:review-columns-limits -->
+<div class="rule-note" id="rule-review-columns-limits"><a class="rule-id" href="#rule-review-columns-limits">review-columns-limits</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/56" title="Reason">Reason #56</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
+
 1. **Auto Review** holds the finished pull requests that wait for the Staging place. A pull request waits there when its automated review of the current head is clean, a MinBot pass comment names the head, the post-check passed, and, for a change that a person can see, the preview check passed. Finished work queues here, because a merge is easier than a first implementation. The queue order is:
    1. The one active fast-track pull request. See [Fast track](#fast-track).
    2. Then pull requests with a milestone, ordered by the milestone.
@@ -224,6 +292,10 @@ The rule is from 2026-12-05. The order of work is: a pull request passes the rev
 5. In Progress does not change. Workers build, and the automated reviewer reviews, in parallel. Only the Staging step is serial.
 
 #### Fast track
+
+<!-- rule:review-fast-track -->
+<div class="rule-note" id="rule-review-fast-track"><a class="rule-id" href="#rule-review-fast-track">review-fast-track</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/60" title="Reason">Reason #60</a> <a class="rule-impl octicon-code" href="https://github.com/tangentcode/tangentswarm/blob/5faa880d7902f8266e07ad7c9a1f12a497228fed/tangentswarm/board.py#L249" title="Implementation">board.py:249</a></div>
+<!-- /rule -->
 
 This rule, from 2026-11-13, records the maintainer decision on the fast-track proposal. The 2026-12-05 flow changes where it applies.
 
@@ -268,6 +340,10 @@ The status output shows the fast-track card clearly, including how long it has b
 
 #### The Staging step
 
+<!-- rule:review-staging-step -->
+<div class="rule-note" id="rule-review-staging-step"><a class="rule-id" href="#rule-review-staging-step">review-staging-step</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/65" title="Reason">Reason #65</a> <a class="rule-impl octicon-code" href="https://github.com/tangentcode/tangentswarm/blob/5faa880d7902f8266e07ad7c9a1f12a497228fed/tangentswarm/stagingplace.py#L1" title="Implementation">stagingplace.py:1</a> <a class="rule-impl octicon-code" href="https://github.com/tangentcode/tangentswarm/blob/5faa880d7902f8266e07ad7c9a1f12a497228fed/tangentswarm/gatelock.py#L114" title="Implementation">gatelock.py:114</a></div>
+<!-- /rule -->
+
 <a id="the-pull-into-staging"></a>
 <a id="one-gate-or-merge-at-a-time"></a>
 
@@ -305,6 +381,10 @@ Never rebase or rework a pull request just to fill the Staging place. If a pull 
 
 #### Pre-staging and the staging redeploy
 
+<!-- rule:review-pre-staging -->
+<div class="rule-note" id="rule-review-pre-staging"><a class="rule-id" href="#rule-review-pre-staging">review-pre-staging</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/tangentswarm/issues/209" title="Reason">Reason tangentswarm#209</a> <a class="rule-impl octicon-code" href="https://github.com/tangentcode/tangentswarm/blob/5faa880d7902f8266e07ad7c9a1f12a497228fed/tangentswarm/prestaging.py#L648" title="Implementation">prestaging.py:648</a></div>
+<!-- /rule -->
+
 This rule is from 2026-12-05, 3:02 PM ET. The maintainer said: "we can't take down the staging server ... we have a mock staging area where we make sure all that works, and then redeploy staging", and "we don't introduce a lag". The place where it is built is decided in [tangentswarm #121](https://github.com/tangentcode/tangentswarm/issues/121): it is the build host, tcode.
 
 - **Pre-staging.** A separate checkout of the staging branch, on its own port. It is built as: current main, then every pull request in Human Review and in Ready, then the one pull request in the Staging place. The merges refuse on a conflict or on conflict markers.
@@ -316,6 +396,10 @@ This rule is from 2026-12-05, 3:02 PM ET. The maintainer said: "we can't take do
 The code is [tangentswarm #209](https://github.com/tangentcode/tangentswarm/issues/209).
 
 ##### Screenshot waits
+
+<!-- rule:review-screenshot-waits -->
+<div class="rule-note" id="rule-review-screenshot-waits"><a class="rule-id" href="#rule-review-screenshot-waits">review-screenshot-waits</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/82" title="Reason">Reason #82</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
 
 This rule is from the incident of 2026-11-15 ([issue #82](https://github.com/tangentcode/methodology/issues/82)). Until an app has its preview site, the worker takes the screenshots of a change from staging, after the Staging step deploys it. See [Screenshots from a preview of the real app](#screenshots-from-a-preview-of-the-real-app). Thus a gate that fails only on condition 7a (no screenshots) is a wait, not a failure:
 
@@ -329,12 +413,20 @@ A gate that fails on any other condition is a failure. Build the previous stagin
 
 #### After a merge to main
 
+<!-- rule:review-after-main-merge -->
+<div class="rule-note" id="rule-review-after-main-merge"><a class="rule-id" href="#rule-review-after-main-merge">review-after-main-merge</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/64" title="Reason">Reason #64</a> <a class="rule-impl octicon-code" href="https://github.com/tangentcode/tangentswarm/blob/5faa880d7902f8266e07ad7c9a1f12a497228fed/tangentswarm/promoted.py#L873" title="Implementation">promoted.py:873</a></div>
+<!-- /rule -->
+
 This rule is from 2026-11-17 ([issue #64](https://github.com/tangentcode/methodology/issues/64)). It was updated on 2026-12-04 and on 2026-12-05. Every merge to main, including a merge by the manager agent from Ready, must get onto the staging server promptly. The staging server must always reflect current main plus the pull requests in Human Review and in Ready, and the pull request in the Staging place. After each merge, the coordinator re-updates the pull requests in Human Review against the new main so they stay ready to merge cleanly. Do not run the full gate again on those pull requests if only main changed.
 
 - Use a local `git merge-tree` check, cached per main SHA and head SHA, and then update each Human Review pull request that still merges cleanly so that it includes the new main. Keep the card in its column. Send it no relay.
 - A pull request that conflicts goes to In Progress. Send a merge-main relay to its worker only. The worker merges main into the branch, with a merge commit and not a rebase, and fixes the conflict, or makes the next version branch. The new head then goes through the normal loop again, and through the Staging place again.
 
 #### API budget
+
+<!-- rule:review-api-budget -->
+<div class="rule-note" id="rule-review-api-budget"><a class="rule-id" href="#rule-review-api-budget">review-api-budget</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/56" title="Reason">Reason #56</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
 
 The event hook must make these checks before it makes any API call:
 
@@ -345,6 +437,10 @@ The event hook must make these checks before it makes any API call:
 The hook uses the API quota of the bot app. It falls back to the human account only when the app quota fails.
 
 #### Coding agent slots
+
+<!-- rule:review-agent-slots -->
+<div class="rule-note" id="rule-review-agent-slots"><a class="rule-id" href="#rule-review-agent-slots">review-agent-slots</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/70" title="Reason">Reason #70</a> <a class="rule-impl octicon-code" href="https://github.com/tangentcode/tangentswarm/blob/5faa880d7902f8266e07ad7c9a1f12a497228fed/tangentswarm/slots.py#L184" title="Implementation">slots.py:184</a></div>
+<!-- /rule -->
 
 This rule, from 2026-11-14 8:43 PM ET, sets how coding agents start and stop. The 2026-12-05 flow changes where the finished work waits. The 2026-12-05, 9:24 PM ET rule says when a finished agent's session is parked: when its card leaves In Progress. See [Park a worker session](workflow.md#park-a-worker-session).
 
@@ -363,5 +459,9 @@ The next new-work coding agent starts whenever fewer than 3 new-work agents are 
 Do not take a revival slot for new work. Do not stop a first-implementation agent to free a slot.
 
 #### Work in progress
+
+<!-- rule:review-wip -->
+<div class="rule-note" id="rule-review-wip"><a class="rule-id" href="#rule-review-wip">review-wip</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/56" title="Reason">Reason #56</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
 
 Keep 3 to 4 first-implementation agents running. Use the reserved slots for rework. New-work launches follow [Coding agent slots](#coding-agent-slots).

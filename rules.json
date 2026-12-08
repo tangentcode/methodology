@@ -1,0 +1,1835 @@
+{
+  "repo": "tangentcode/methodology",
+  "pages": {
+    "README.md": {
+      "rules": false,
+      "why": "The home page summarizes the rule pages and links to them."
+    },
+    "adopting.md": {
+      "rules": false,
+      "why": "A setup guide for a new project; the rules it applies are on the rule pages."
+    },
+    "board-manager-setup.md": {
+      "rules": false,
+      "why": "A setup checklist for the manager bot of a board; the rules it lists link to the rule pages."
+    },
+    "briefs.md": {
+      "rules": true
+    },
+    "changelog.md": {
+      "rules": false,
+      "why": "A generated list of changes."
+    },
+    "dependencies.md": {
+      "rules": true
+    },
+    "diagrams-src/README.md": {
+      "rules": false,
+      "why": "How to build the diagrams."
+    },
+    "docs/proposals/deterministic-swarm.md": {
+      "rules": false,
+      "why": "A proposal, not an adopted rule."
+    },
+    "glossary.md": {
+      "rules": false,
+      "why": "Definitions of terms, not rules."
+    },
+    "principles.md": {
+      "rules": true
+    },
+    "proposals/idle-claudes-and-slots.md": {
+      "rules": false,
+      "why": "A proposal, not an adopted rule."
+    },
+    "proposals/one-flow-every-board.md": {
+      "rules": false,
+      "why": "A proposal, not an adopted rule."
+    },
+    "proposals/stage-dependent-rules.md": {
+      "rules": false,
+      "why": "A proposal, not an adopted rule."
+    },
+    "proposals/staging-refill-incident.md": {
+      "rules": false,
+      "why": "A proposal, not an adopted rule."
+    },
+    "review.md": {
+      "rules": true
+    },
+    "roles.md": {
+      "rules": true
+    },
+    "rules.md": {
+      "rules": false,
+      "why": "The generated rule index."
+    },
+    "safety.md": {
+      "rules": true
+    },
+    "suggested-conventions.md": {
+      "rules": true
+    },
+    "team-conventions.md": {
+      "rules": true
+    },
+    "tooling.md": {
+      "rules": false,
+      "why": "It describes the tools that implement the rules; the rules link to that code."
+    },
+    "workflow.md": {
+      "rules": true
+    },
+    "working-agreements.md": {
+      "rules": true
+    }
+  },
+  "not_rules": [
+    {
+      "file": "briefs.md",
+      "heading": "Template",
+      "why": "The brief template; its sections are in a code fence."
+    },
+    {
+      "file": "review.md",
+      "heading": "Staging-first review flow",
+      "why": "An overview of the subsections below it, which are rules."
+    },
+    {
+      "file": "review.md",
+      "heading": "How to mark it",
+      "why": "Parts of the rule review-fast-track."
+    },
+    {
+      "file": "review.md",
+      "heading": "What the active ticket gets",
+      "why": "Parts of the rule review-fast-track."
+    },
+    {
+      "file": "review.md",
+      "heading": "What it may skip",
+      "why": "Parts of the rule review-fast-track."
+    },
+    {
+      "file": "review.md",
+      "heading": "Visibility",
+      "why": "Parts of the rule review-fast-track."
+    },
+    {
+      "file": "review.md",
+      "heading": "The cascade",
+      "why": "Part of the rule review-staging-step."
+    },
+    {
+      "file": "suggested-conventions.md",
+      "heading": "Rule",
+      "why": "Parts of the rule sc-sparse-comments."
+    },
+    {
+      "file": "suggested-conventions.md",
+      "heading": "Example",
+      "why": "Parts of the rule sc-sparse-comments."
+    },
+    {
+      "file": "suggested-conventions.md",
+      "heading": "Prompt for an agent",
+      "why": "Parts of the rule sc-sparse-comments."
+    },
+    {
+      "file": "suggested-conventions.md",
+      "heading": "How to adopt it",
+      "why": "Parts of the rule sc-sparse-comments."
+    },
+    {
+      "file": "workflow.md",
+      "heading": "Artifacts",
+      "why": "Definitions of the artifacts, not a rule."
+    },
+    {
+      "file": "workflow.md",
+      "heading": "The board as a Petri net",
+      "why": "A diagram of the board columns."
+    },
+    {
+      "file": "workflow.md",
+      "heading": "What this replaces",
+      "why": "History of the flow before staging-first review."
+    },
+    {
+      "file": "workflow.md",
+      "heading": "What is a failure",
+      "why": "Parts of the rule workflow-incident-reports."
+    },
+    {
+      "file": "workflow.md",
+      "heading": "Who opens the report",
+      "why": "Parts of the rule workflow-incident-reports."
+    },
+    {
+      "file": "workflow.md",
+      "heading": "Who diagnoses",
+      "why": "Parts of the rule workflow-incident-reports."
+    },
+    {
+      "file": "workflow.md",
+      "heading": "The contents of a report",
+      "why": "Parts of the rule workflow-incident-reports."
+    },
+    {
+      "file": "workflow.md",
+      "heading": "The card of a report",
+      "why": "Parts of the rule workflow-incident-reports."
+    },
+    {
+      "file": "dependencies.md",
+      "heading": "Terms",
+      "why": "Definitions of terms, not rules."
+    },
+    {
+      "file": "dependencies.md",
+      "heading": "When a blocker is canceled",
+      "why": "A part of the rule What happens on merge."
+    },
+    {
+      "file": "dependencies.md",
+      "heading": "Example: the gs-phaser chain",
+      "why": "An example of the rules above it."
+    }
+  ],
+  "rules": [
+    {
+      "id": "principles-human-attention",
+      "file": "principles.md",
+      "heading": "Optimize for human attention",
+      "text": "The human finds every card that needs him ready; scripts find stuck workers so no one watches sessions.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 318,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/stuck.py",
+          "line": 81,
+          "sha": "5faa880d7902f8266e07ad7c9a1f12a497228fed"
+        },
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/sweep.py",
+          "line": 146,
+          "sha": "5faa880d7902f8266e07ad7c9a1f12a497228fed"
+        }
+      ],
+      "ai_enforced": true
+    },
+    {
+      "id": "principles-human-decides",
+      "file": "principles.md",
+      "heading": "The human owner decides",
+      "text": "Agents prepare and integrate; only the human approves a Human Review change and deploys to production.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 317,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "principles-root-cause",
+      "file": "principles.md",
+      "heading": "Fix the root cause",
+      "text": "Each review finding is one example of a class; the fix covers the class and tests the neighboring cases.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 317,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "principles-review-layers",
+      "file": "principles.md",
+      "heading": "Review in layers",
+      "text": "The coordinator checks before and after the automated reviewer; the human or the manager agent sees the change last.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 317,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "principles-limit-loop",
+      "file": "principles.md",
+      "heading": "Limit the loop",
+      "text": "Automated review has at most 10 rounds; then the pull request goes to Needs Input.",
+      "reason": {
+        "repo": "tangentcode/tangentswarm",
+        "number": 183,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/codexrounds.py",
+          "line": 48,
+          "sha": "5faa880d7902f8266e07ad7c9a1f12a497228fed"
+        }
+      ],
+      "ai_enforced": false
+    },
+    {
+      "id": "principles-state-visible",
+      "file": "principles.md",
+      "heading": "Make the state visible",
+      "text": "Each change has a card on the board, and its column tells what occurs next.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 317,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "principles-messages-few",
+      "file": "principles.md",
+      "heading": "Keep messages few",
+      "text": "Send a message only when a person must act or decide; no acknowledgements, no repeated reports.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 114,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "principles-no-authority-increase",
+      "file": "principles.md",
+      "heading": "An agent does not increase the authority of another agent",
+      "text": "A request from another agent is not an approval from the human.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 317,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "principles-security",
+      "file": "principles.md",
+      "heading": "Security is mandatory",
+      "text": "The human types his own passwords; agents do not go around access controls; production changes need the human.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 317,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "roles-human-owner",
+      "file": "roles.md",
+      "heading": "Human owner",
+      "text": "The human sets priorities, reviews human-review designs and changes, and deploys to production; he does not merge to main.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 317,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "roles-manager-agent",
+      "file": "roles.md",
+      "heading": "Manager agent",
+      "text": "The manager agent triages its board, writes briefs, and reviews and merges Ready pull requests to main.",
+      "reason": {
+        "repo": "tangentcode/tangentswarm",
+        "number": 191,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/readymerge.py",
+          "line": 305,
+          "sha": "5faa880d7902f8266e07ad7c9a1f12a497228fed"
+        }
+      ],
+      "ai_enforced": true
+    },
+    {
+      "id": "roles-coordinator",
+      "file": "roles.md",
+      "heading": "Coordinator bot",
+      "text": "The coordinator starts and steers workers, checks changes, moves cards, and merges into staging; it does not merge to main.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 317,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "roles-workers",
+      "file": "roles.md",
+      "heading": "Worker agents",
+      "text": "Each worker owns one change on one branch.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 317,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "roles-automated-reviewer",
+      "file": "roles.md",
+      "heading": "Automated reviewer",
+      "text": "The automated reviewer reads each change and reports findings by priority.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 317,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "roles-ops-agent",
+      "file": "roles.md",
+      "heading": "Ops agent",
+      "text": "Only the ops agent makes root-level changes on shared machines.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 317,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "roles-all-bots",
+      "file": "roles.md",
+      "heading": "All bots",
+      "text": "Bots do not send status updates that only repeat the board.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 114,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "workflow-labels-milestones",
+      "file": "workflow.md",
+      "heading": "Milestones and labels",
+      "text": "A pull request inherits the labels and the milestone of every issue it fixes.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 68,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/labels.py",
+          "line": 115,
+          "sha": "5faa880d7902f8266e07ad7c9a1f12a497228fed"
+        }
+      ],
+      "ai_enforced": false
+    },
+    {
+      "id": "workflow-stop-the-line",
+      "file": "workflow.md",
+      "heading": "Stop the line: the methodology board comes first",
+      "text": "A free worker slot goes first to a ticket of the methodology board.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 259,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/board.py",
+          "line": 506,
+          "sha": "5faa880d7902f8266e07ad7c9a1f12a497228fed"
+        }
+      ],
+      "ai_enforced": false
+    },
+    {
+      "id": "workflow-board-columns",
+      "file": "workflow.md",
+      "heading": "Board columns",
+      "text": "Each board column holds one kind of item, and the table says who moves a card in.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 33,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "workflow-issues-and-prs",
+      "file": "workflow.md",
+      "heading": "Issues and pull requests on the board",
+      "text": "Issues define scope and wait in Backlog; once a pull request picks one up, the pull request card carries the work.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 319,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "workflow-staging-place",
+      "file": "workflow.md",
+      "heading": "The Staging place",
+      "text": "The Staging column holds zero or one pull request at a time.",
+      "reason": {
+        "repo": "tangentcode/tangentswarm",
+        "number": 211,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/stagingplace.py",
+          "line": 1,
+          "sha": "5faa880d7902f8266e07ad7c9a1f12a497228fed"
+        }
+      ],
+      "ai_enforced": false
+    },
+    {
+      "id": "workflow-same-repo",
+      "file": "workflow.md",
+      "heading": "The issue and its pull request are in the same repo",
+      "text": "An issue and the pull request that fixes it are in the same repository.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 121,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/p6launch.py",
+          "line": 361,
+          "sha": "5faa880d7902f8266e07ad7c9a1f12a497228fed"
+        }
+      ],
+      "ai_enforced": true
+    },
+    {
+      "id": "workflow-move-cards",
+      "file": "workflow.md",
+      "heading": "Move cards without a lost step",
+      "text": "Entering Auto Review is one action: move the card, mark the pull request ready, request a review of the head, and record the head.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 7,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "workflow-human-review-label",
+      "file": "workflow.md",
+      "heading": "The human-review label: two checkpoints",
+      "text": "The human-review label holds an issue in Triage for a design review and sends its pull request to Human Review.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 324,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/advance.py",
+          "line": 6,
+          "sha": "5faa880d7902f8266e07ad7c9a1f12a497228fed"
+        }
+      ],
+      "ai_enforced": true
+    },
+    {
+      "id": "workflow-triage",
+      "file": "workflow.md",
+      "heading": "Triage",
+      "text": "Items that wait on the review or the decision of the human stay in Triage, on every board.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 61,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "workflow-the-loop",
+      "file": "workflow.md",
+      "heading": "The loop",
+      "text": "Work goes from issue to brief, worker, checks, automated review, staging, and Ready or Human Review.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 317,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/tick.py",
+          "line": 1,
+          "sha": "5faa880d7902f8266e07ad7c9a1f12a497228fed"
+        }
+      ],
+      "ai_enforced": true
+    },
+    {
+      "id": "workflow-new-requests-new-pr",
+      "file": "workflow.md",
+      "heading": "New feature requests after a clean review",
+      "text": "After the automated reviewer passes a pull request, a later feature request goes into a new pull request.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 145,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/gatechecks.py",
+          "line": 508,
+          "sha": "5faa880d7902f8266e07ad7c9a1f12a497228fed"
+        }
+      ],
+      "ai_enforced": true
+    },
+    {
+      "id": "workflow-non-main-base",
+      "file": "workflow.md",
+      "heading": "Pull requests that do not target main",
+      "text": "A pull request with a base other than main still finishes the loop.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 4,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "workflow-definition-of-ready",
+      "file": "workflow.md",
+      "heading": "Definition of ready",
+      "text": "An issue is ready for a worker only when it meets the definition of ready.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 317,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "workflow-definition-of-done",
+      "file": "workflow.md",
+      "heading": "Definition of done",
+      "text": "A change is done only when it meets the definition of done.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 317,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "workflow-staging-first",
+      "file": "workflow.md",
+      "heading": "Staging-first review",
+      "text": "Finished work goes through Staging first, then to Ready or Human Review.",
+      "reason": {
+        "repo": "tangentcode/tangentswarm",
+        "number": 191,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/advance.py",
+          "line": 6,
+          "sha": "5faa880d7902f8266e07ad7c9a1f12a497228fed"
+        }
+      ],
+      "ai_enforced": false
+    },
+    {
+      "id": "workflow-next-version-branches",
+      "file": "workflow.md",
+      "heading": "Next-version branches",
+      "text": "A pull request that does not merge cleanly into pre-staging gets a next-version branch <branch>-vN from the merged state.",
+      "reason": {
+        "repo": "tangentcode/tangentswarm",
+        "number": 191,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/prestaging.py",
+          "line": 24,
+          "sha": "5faa880d7902f8266e07ad7c9a1f12a497228fed"
+        }
+      ],
+      "ai_enforced": true
+    },
+    {
+      "id": "workflow-agent-slots",
+      "file": "workflow.md",
+      "heading": "Slots for agents",
+      "text": "Ready is the buffer: keep 3 to 4 new-work agents running and reserve slots for rework.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 70,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/slots.py",
+          "line": 184,
+          "sha": "5faa880d7902f8266e07ad7c9a1f12a497228fed"
+        }
+      ],
+      "ai_enforced": false
+    },
+    {
+      "id": "workflow-stacked-prs",
+      "file": "workflow.md",
+      "heading": "Stacked pull requests",
+      "text": "A pull request built on unmerged work is stacked and shows only its own changes.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 33,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/stacked.py",
+          "line": 1,
+          "sha": "5faa880d7902f8266e07ad7c9a1f12a497228fed"
+        }
+      ],
+      "ai_enforced": true
+    },
+    {
+      "id": "workflow-park-session",
+      "file": "workflow.md",
+      "heading": "Park a worker session",
+      "text": "The swarm parks a worker session when its card leaves In Progress, and resumes it when work reaches it.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 219,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/parking.py",
+          "line": 1,
+          "sha": "5faa880d7902f8266e07ad7c9a1f12a497228fed"
+        }
+      ],
+      "ai_enforced": false
+    },
+    {
+      "id": "workflow-live-workers",
+      "file": "workflow.md",
+      "heading": "Live workers",
+      "text": "An In Progress card must have a live worker.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 30,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/stuck.py",
+          "line": 81,
+          "sha": "5faa880d7902f8266e07ad7c9a1f12a497228fed"
+        },
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/sweep.py",
+          "line": 146,
+          "sha": "5faa880d7902f8266e07ad7c9a1f12a497228fed"
+        }
+      ],
+      "ai_enforced": false
+    },
+    {
+      "id": "workflow-blocked-work",
+      "file": "workflow.md",
+      "heading": "Blocked work",
+      "text": "A change that waits on another change records a native blocked-by relationship and the blocked label, and enters Staging only after its blocker does; see dependencies.md.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 317,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "workflow-blocked-staging",
+      "file": "workflow.md",
+      "heading": "Blocked on the staging environment",
+      "text": "A worker blocked on a broken staging environment is a handoff to the operator.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 319,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "workflow-incident-reports",
+      "file": "workflow.md",
+      "heading": "Incident reports",
+      "text": "Every swarm failure gets an incident report ticket on the methodology board.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 81,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/alerts.py",
+          "line": 274,
+          "sha": "5faa880d7902f8266e07ad7c9a1f12a497228fed"
+        }
+      ],
+      "ai_enforced": true
+    },
+    {
+      "id": "workflow-deploy-automation",
+      "file": "workflow.md",
+      "heading": "Deploy automation target",
+      "text": "A target, not yet in operation: a signed push webhook replaces the SSH deploy jobs.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 320,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "review-layers",
+      "file": "review.md",
+      "heading": "Layers",
+      "text": "Review happens in layers: coordinator, automated reviewer, coordinator again, then the last reviewer.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 317,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "review-coordinator-checks",
+      "file": "review.md",
+      "heading": "Coordinator checks",
+      "text": "The coordinator pre-check and post-check ask if the change fits the brief, starts from main, and has passing tests.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 317,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "review-tests-and-ci",
+      "file": "review.md",
+      "heading": "Tests and CI",
+      "text": "Only targeted tests run locally; full CI runs in GitHub Actions, and a check that did not start is not green.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 320,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/startupfail.py",
+          "line": 111,
+          "sha": "5faa880d7902f8266e07ad7c9a1f12a497228fed"
+        }
+      ],
+      "ai_enforced": true
+    },
+    {
+      "id": "review-round-limit",
+      "file": "review.md",
+      "heading": "Round limit",
+      "text": "After 10 automated review rounds without a clean pass, the pull request goes to Needs Input.",
+      "reason": {
+        "repo": "tangentcode/tangentswarm",
+        "number": 183,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/codexrounds.py",
+          "line": 155,
+          "sha": "5faa880d7902f8266e07ad7c9a1f12a497228fed"
+        }
+      ],
+      "ai_enforced": false
+    },
+    {
+      "id": "review-root-cause",
+      "file": "review.md",
+      "heading": "The root-cause rule",
+      "text": "Each fix names the class of the finding, fixes the class, and tests the neighboring cases.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 317,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "review-recurring-classes",
+      "file": "review.md",
+      "heading": "Recurring finding classes",
+      "text": "Briefs and AGENTS.md name the finding classes that recur, so round 1 catches them.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 85,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "review-self-review",
+      "file": "review.md",
+      "heading": "Self-review before Ready",
+      "text": "The worker reviews its own change for the recurring classes before it marks the pull request ready.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 85,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "review-save-handoff-tests",
+      "file": "review.md",
+      "heading": "Tests for save and handoff code",
+      "text": "Code that saves or hands off data has tests for each path.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 85,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "review-replace-await-tests",
+      "file": "review.md",
+      "heading": "Tests for code that replaces user data or awaits",
+      "text": "Code that replaces user data or awaits has tests for the failure path and for state changes across the await.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 241,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "review-agents-md-guidelines",
+      "file": "review.md",
+      "heading": "Review guidelines in AGENTS.md",
+      "text": "Each repo keeps review guidelines for the automated reviewer in AGENTS.md.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 85,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "review-threads",
+      "file": "review.md",
+      "heading": "Threads",
+      "text": "Workers do not resolve review threads; the coordinator resolves a thread after it checks the fix on the current head.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 317,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "review-act-on-clean",
+      "file": "review.md",
+      "heading": "Act on a clean review",
+      "text": "A clean review is an event that starts the next step.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 10,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/advance.py",
+          "line": 6,
+          "sha": "5faa880d7902f8266e07ad7c9a1f12a497228fed"
+        }
+      ],
+      "ai_enforced": false
+    },
+    {
+      "id": "review-preview-screenshots",
+      "file": "review.md",
+      "heading": "Screenshots from a preview of the real app",
+      "text": "User-interface screenshots come from a staging-like preview of the real app.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 67,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/gatechecks.py",
+          "line": 273,
+          "sha": "5faa880d7902f8266e07ad7c9a1f12a497228fed"
+        }
+      ],
+      "ai_enforced": false
+    },
+    {
+      "id": "review-staging-gate",
+      "file": "review.md",
+      "heading": "The gate at Staging entry",
+      "text": "The full checks run once, when a pull request enters Staging.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 64,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/gatechecks.py",
+          "line": 134,
+          "sha": "5faa880d7902f8266e07ad7c9a1f12a497228fed"
+        }
+      ],
+      "ai_enforced": false
+    },
+    {
+      "id": "review-unfinished-checks",
+      "file": "review.md",
+      "heading": "Checks that do not finish",
+      "text": "A required check that does not finish is a stall, not progress.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 321,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "review-human-review-and-ready",
+      "file": "review.md",
+      "heading": "Human Review and Ready",
+      "text": "The manager agent merges a Ready pull request; a human-review pull request needs the human to move it to Ready first.",
+      "reason": {
+        "repo": "tangentcode/tangentswarm",
+        "number": 212,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/readymerge.py",
+          "line": 305,
+          "sha": "5faa880d7902f8266e07ad7c9a1f12a497228fed"
+        }
+      ],
+      "ai_enforced": false
+    },
+    {
+      "id": "review-columns-limits",
+      "file": "review.md",
+      "heading": "Columns and limits",
+      "text": "Each flow column has a fixed content and limit; Auto Review queues finished pull requests for the Staging place in a fixed order.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 56,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "review-fast-track",
+      "file": "review.md",
+      "heading": "Fast track",
+      "text": "One fast-track ticket at a time goes ahead of other work.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 60,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/board.py",
+          "line": 249,
+          "sha": "5faa880d7902f8266e07ad7c9a1f12a497228fed"
+        }
+      ],
+      "ai_enforced": false
+    },
+    {
+      "id": "review-staging-step",
+      "file": "review.md",
+      "heading": "The Staging step",
+      "text": "One pull request at a time: tests, merge into pre-staging, smoke test, staging redeploy, gate.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 65,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/stagingplace.py",
+          "line": 1,
+          "sha": "5faa880d7902f8266e07ad7c9a1f12a497228fed"
+        },
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/gatelock.py",
+          "line": 114,
+          "sha": "5faa880d7902f8266e07ad7c9a1f12a497228fed"
+        }
+      ],
+      "ai_enforced": false
+    },
+    {
+      "id": "review-pre-staging",
+      "file": "review.md",
+      "heading": "Pre-staging and the staging redeploy",
+      "text": "The next staging version is built and smoke-tested in pre-staging; staging never goes down.",
+      "reason": {
+        "repo": "tangentcode/tangentswarm",
+        "number": 209,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/prestaging.py",
+          "line": 648,
+          "sha": "5faa880d7902f8266e07ad7c9a1f12a497228fed"
+        }
+      ],
+      "ai_enforced": false
+    },
+    {
+      "id": "review-screenshot-waits",
+      "file": "review.md",
+      "heading": "Screenshot waits",
+      "text": "Until an app has a preview site, a gate that fails only for missing screenshots is a wait, not a failure.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 82,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "review-after-main-merge",
+      "file": "review.md",
+      "heading": "After a merge to main",
+      "text": "Every merge to main gets onto the staging server promptly.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 64,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/promoted.py",
+          "line": 873,
+          "sha": "5faa880d7902f8266e07ad7c9a1f12a497228fed"
+        }
+      ],
+      "ai_enforced": false
+    },
+    {
+      "id": "review-api-budget",
+      "file": "review.md",
+      "heading": "API budget",
+      "text": "The event hook skips drafts, pull requests that wait for the Staging place, and repeated CI events before any API call.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 56,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "review-agent-slots",
+      "file": "review.md",
+      "heading": "Coding agent slots",
+      "text": "Keep 3 to 4 new-work agents and reserve slots for rework.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 70,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/slots.py",
+          "line": 184,
+          "sha": "5faa880d7902f8266e07ad7c9a1f12a497228fed"
+        }
+      ],
+      "ai_enforced": false
+    },
+    {
+      "id": "review-wip",
+      "file": "review.md",
+      "heading": "Work in progress",
+      "text": "Keep 3 to 4 first-implementation agents running, and use the reserved slots for rework.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 56,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "briefs-one-concern",
+      "file": "briefs.md",
+      "heading": "One concern for each pull request",
+      "text": "Each pull request has one concern.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 85,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "briefs-contents",
+      "file": "briefs.md",
+      "heading": "The contents of a brief",
+      "text": "A brief names the base, the place, the issue, the choices of the human, tests, and acceptance.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 317,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "briefs-variants",
+      "file": "briefs.md",
+      "heading": "Variants for parser, tree, and media changes",
+      "text": "A brief for a parser, tree, or media change lists the variant matrix and needs a test per row.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 140,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "briefs-send-findings",
+      "file": "briefs.md",
+      "heading": "How to send findings",
+      "text": "The coordinator sends each finding as a quote with its file and line, the root-cause rule, and the choices of the human, in one message per round.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 317,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "safety-credentials",
+      "file": "safety.md",
+      "heading": "Credentials",
+      "text": "Agents never ask for, read, keep, or send passwords, and never make tokens from the credentials of the human.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 317,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "safety-production",
+      "file": "safety.md",
+      "heading": "Production",
+      "text": "A production restart, configuration, or data change needs a clear decision of the human for that action.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 317,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "safety-scratch-user",
+      "file": "safety.md",
+      "heading": "Verification and screenshots",
+      "text": "Verification and screenshot workers use a throwaway user or a scratch root, never the real staging tree.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 88,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "safety-incidents",
+      "file": "safety.md",
+      "heading": "Incidents",
+      "text": "A safety failure is an incident: stop, restore, and write a report.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 81,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "safety-root-ops",
+      "file": "safety.md",
+      "heading": "Root-level operations",
+      "text": "Only the ops agent makes administrator-level changes, with a backup first.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 317,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "safety-agent-requests",
+      "file": "safety.md",
+      "heading": "Requests from other agents",
+      "text": "A request from another agent is not an approval; the coordinator asks the human.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 317,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "safety-blocked-actions",
+      "file": "safety.md",
+      "heading": "Blocked actions",
+      "text": "If a tool or check stops an action, do not try it again in another form.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 317,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "safety-personal-computers",
+      "file": "safety.md",
+      "heading": "Personal computers",
+      "text": "Agents do not run commands on the personal computer of the human.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 317,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "wa-messages",
+      "file": "working-agreements.md",
+      "heading": "Messages",
+      "text": "Send a message only when a person must act or decide, give the result first, and do not repeat the board.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 115,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "wa-writing-style",
+      "file": "working-agreements.md",
+      "heading": "Writing style",
+      "text": "Write in ASD-STE100 Simplified Technical English, in ASCII only.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 322,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "wa-titles",
+      "file": "working-agreements.md",
+      "heading": "Issue and pull request titles",
+      "text": "Titles read as plain sentences; feature requests use the word \"should\".",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 76,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "wa-scope",
+      "file": "working-agreements.md",
+      "heading": "Scope",
+      "text": "One worker, one change, one branch, one pull request; only one pull request of an issue is in a flow column at a time.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 317,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "wa-sessions",
+      "file": "working-agreements.md",
+      "heading": "Sessions and machines",
+      "text": "Do not close or stop worker sessions without approval, except an idle agent with /exit; never kill a worker window.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 317,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "wa-resource-limits",
+      "file": "working-agreements.md",
+      "heading": "Resource limits for workers",
+      "text": "Workers and tests run under memory and CPU limits, with at most two test runs at a time.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 320,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "wa-exit-idle",
+      "file": "working-agreements.md",
+      "heading": "Close idle agents with /exit",
+      "text": "Idle agents close with /exit and keep their tmux windows.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 80,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/sweep.py",
+          "line": 146,
+          "sha": "5faa880d7902f8266e07ad7c9a1f12a497228fed"
+        }
+      ],
+      "ai_enforced": true
+    },
+    {
+      "id": "wa-records",
+      "file": "working-agreements.md",
+      "heading": "Records",
+      "text": "Record each decision that the coordinator makes without the human: what, why, and the evidence.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 317,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "tc-title-prefixes",
+      "file": "team-conventions.md",
+      "heading": "Title prefixes",
+      "text": "Titles start with the short product prefix of the team.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 323,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "tc-window-names",
+      "file": "team-conventions.md",
+      "heading": "Window names",
+      "text": "Swarm tmux windows use one repo code, a pull request number, and a number order.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 117,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "tc-branch-names",
+      "file": "team-conventions.md",
+      "heading": "Speculative branch names",
+      "text": "Speculative branches are named <branch>-vN.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 323,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "tc-comments",
+      "file": "team-conventions.md",
+      "heading": "Comments",
+      "text": "Code has sparse comments and a short summary at the top of each file.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 34,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "tc-incident-reports",
+      "file": "team-conventions.md",
+      "heading": "Incident reports",
+      "text": "Reports are issues on the methodology board (Project 6) with the incident template; swarmbot diagnoses each failure.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 81,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/alerts.py",
+          "line": 220,
+          "sha": "5faa880d7902f8266e07ad7c9a1f12a497228fed"
+        }
+      ],
+      "ai_enforced": true
+    },
+    {
+      "id": "tc-platform-self-review",
+      "file": "team-conventions.md",
+      "heading": "Platform self-review and Codex guidelines",
+      "text": "Platform self-review and Codex guidelines name failure-path data loss and state changes across await.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 241,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "tc-implish",
+      "file": "team-conventions.md",
+      "heading": "Implish (tangentcode/implish)",
+      "text": "Implish has no staging yet; ImplishBot merges from Ready, and the deploy script is the only deploy path.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 325,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "sc-sparse-comments",
+      "file": "suggested-conventions.md",
+      "heading": "Sparse comments and a file summary",
+      "text": "Optional: sparse comments and a one- or two-line summary at the top of each file.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 34,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "dependencies-record-a-dependency",
+      "file": "dependencies.md",
+      "heading": "Record a dependency",
+      "text": "Record each dependency as a native GitHub blocked-by relationship and put the blocked label on the issue and its pull request; no Depends on comments.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 311,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/blockers.py",
+          "line": 1,
+          "sha": "cb72a0ac0167debddb71d41385a0f793b7ae41d0"
+        },
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/blocked.py",
+          "line": 1,
+          "sha": "cb72a0ac0167debddb71d41385a0f793b7ae41d0"
+        }
+      ],
+      "ai_enforced": true
+    },
+    {
+      "id": "dependencies-blocked-column",
+      "file": "dependencies.md",
+      "heading": "The Blocked column",
+      "text": "The Blocked column (formerly Parked) holds cards that wait only on tickets that did not land.",
+      "reason": {
+        "repo": "tangentcode/tangentswarm",
+        "number": 432,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "pr",
+          "repo": "tangentcode/tangentswarm",
+          "number": 437
+        }
+      ],
+      "ai_enforced": true
+    },
+    {
+      "id": "dependencies-blocked-card",
+      "file": "dependencies.md",
+      "heading": "What a blocked card does",
+      "text": "A blocked card never starts, and the merge gates skip it.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 311,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/blockers.py",
+          "line": 1,
+          "sha": "cb72a0ac0167debddb71d41385a0f793b7ae41d0"
+        },
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/blocked.py",
+          "line": 1,
+          "sha": "cb72a0ac0167debddb71d41385a0f793b7ae41d0"
+        }
+      ],
+      "ai_enforced": false
+    },
+    {
+      "id": "dependencies-unbuilt-dependency",
+      "file": "dependencies.md",
+      "heading": "A worker that finds an unbuilt dependency",
+      "text": "A worker that finds an unbuilt dependency records it and the card goes to Blocked, not to Needs Input.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 311,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "pr",
+          "repo": "tangentcode/tangentswarm",
+          "number": 437
+        }
+      ],
+      "ai_enforced": true
+    },
+    {
+      "id": "dependencies-start-and-merge-holds",
+      "file": "dependencies.md",
+      "heading": "Start holds and merge holds",
+      "text": "A card that cannot be built yet gets a start hold in Blocked; a finished change that must merge after another keeps its column with a merge hold.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 311,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/blockers.py",
+          "line": 1,
+          "sha": "cb72a0ac0167debddb71d41385a0f793b7ae41d0"
+        },
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/blocked.py",
+          "line": 1,
+          "sha": "cb72a0ac0167debddb71d41385a0f793b7ae41d0"
+        }
+      ],
+      "ai_enforced": true
+    },
+    {
+      "id": "dependencies-on-merge",
+      "file": "dependencies.md",
+      "heading": "What happens on merge",
+      "text": "When an item lands, the unblock step lifts the hold of each item whose blockers all landed; a canceled blocker sends the item to a new plan.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 311,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/blocked.py",
+          "line": 1,
+          "sha": "cb72a0ac0167debddb71d41385a0f793b7ae41d0"
+        }
+      ],
+      "ai_enforced": true
+    },
+    {
+      "id": "dependencies-cross-repo",
+      "file": "dependencies.md",
+      "heading": "Cross-repository blockers",
+      "text": "A blocker can be in another repository and is recorded the same way.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 311,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/blockers.py",
+          "line": 1,
+          "sha": "cb72a0ac0167debddb71d41385a0f793b7ae41d0"
+        }
+      ],
+      "ai_enforced": true
+    }
+  ]
+}

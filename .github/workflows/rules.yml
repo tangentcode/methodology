@@ -1,0 +1,22 @@
+# Fail a pull request when a methodology rule has no reason, has neither an
+# implementation nor the AI-enforced mark, or has a missing or stale note.
+# See "Rule links" in README.md. No network: the check reads only the repo.
+name: Rules
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the rule links
+        run: python3 scripts/rules.py check
+      - name: Test the rule check
+        run: python3 -m unittest discover -s scripts -p 'test_*.py' -v

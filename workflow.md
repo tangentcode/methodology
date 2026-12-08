@@ -12,6 +12,10 @@
 
 ## Milestones and labels
 
+<!-- rule:workflow-labels-milestones -->
+<div class="rule-note" id="rule-workflow-labels-milestones"><a class="rule-id" href="#rule-workflow-labels-milestones">workflow-labels-milestones</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/68" title="Reason">Reason #68</a> <a class="rule-impl octicon-code" href="https://github.com/tangentcode/tangentswarm/blob/5faa880d7902f8266e07ad7c9a1f12a497228fed/tangentswarm/labels.py#L115" title="Implementation">labels.py:115</a></div>
+<!-- /rule -->
+
 A pull request inherits the labels and the milestone of every issue that it fixes. Then a board filter can show the issues and the pull requests together, and the maintainer can find the pull request on the board.
 
 This rule is from 2026-11-14, 7:21 PM ET, with a label decision at 7:22-7:23 PM ET.
@@ -34,6 +38,10 @@ The `slow-track` label is the opposite of `fast-track`. It keeps low-priority wo
 
 ### Stop the line: the methodology board comes first
 
+<!-- rule:workflow-stop-the-line -->
+<div class="rule-note" id="rule-workflow-stop-the-line"><a class="rule-id" href="#rule-workflow-stop-the-line">workflow-stop-the-line</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/259" title="Reason">Reason #259</a> <a class="rule-impl octicon-code" href="https://github.com/tangentcode/tangentswarm/blob/5faa880d7902f8266e07ad7c9a1f12a497228fed/tangentswarm/board.py#L506" title="Implementation">board.py:506</a></div>
+<!-- /rule -->
+
 This rule is from 2026-12-07 (methodology issue #259).
 
 The swarm is a production line. When something goes wrong on the line, we stop the line and fix the process before we continue. A methodology ticket is a fix to the process. So the methodology board (Project 6) must have almost nothing open at any time.
@@ -51,6 +59,10 @@ When the swarm picks the next ticket across boards, it uses this order:
 - The rule changes only the order of work. It does not change the quality bar. A methodology ticket must pass every gate.
 
 ## Board columns
+
+<!-- rule:workflow-board-columns -->
+<div class="rule-note" id="rule-workflow-board-columns"><a class="rule-id" href="#rule-workflow-board-columns">workflow-board-columns</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/33" title="Reason">Reason #33</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
 
 | Column | Holds | Who moves the card in |
 |---|---|---|
@@ -94,6 +106,10 @@ Automation must act directly on these column-move events.
 Discuss is a side column. It is not a step in the loop. It holds issues that need careful thought or a conversation. They wait here so that simple Triage items move first. The coordinator does not start a worker for a Discuss item. It does not count a Discuss item as waiting on the human. The human writes comments on the issue. The agent then writes the issue body again to agree with the answers. This continues until the issue is ready for Backlog or Active. Agents do not move the card forward themselves. On a board that also has Inbox and Triage, Discuss is after Inbox and before Triage.
 
 ### Issues and pull requests on the board
+
+<!-- rule:workflow-issues-and-prs -->
+<div class="rule-note" id="rule-workflow-issues-and-prs"><a class="rule-id" href="#rule-workflow-issues-and-prs">workflow-issues-and-prs</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/319" title="Reason">Reason #319</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
 
 Each pull request card must have a Status. Set a new card to In Progress if the pull request is a draft or still gets pushes. If not, set it to Auto Review and request a review. Never leave the Status empty.
 
@@ -146,6 +162,10 @@ The net follows the pull request. It leaves out the Active column, which holds t
 
 ### The Staging place
 
+<!-- rule:workflow-staging-place -->
+<div class="rule-note" id="rule-workflow-staging-place"><a class="rule-id" href="#rule-workflow-staging-place">workflow-staging-place</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/tangentswarm/issues/211" title="Reason">Reason tangentswarm#211</a> <a class="rule-impl octicon-code" href="https://github.com/tangentcode/tangentswarm/blob/5faa880d7902f8266e07ad7c9a1f12a497228fed/tangentswarm/stagingplace.py#L1" title="Implementation">stagingplace.py:1</a></div>
+<!-- /rule -->
+
 <a id="the-ci-column"></a>
 
 This rule is from 2026-12-05, from the decisions of the maintainer at 2:54 PM and 3:02 PM ET. It replaces the CI column of 2026-12-04. The test rules of that column continue here.
@@ -169,6 +189,10 @@ The CI column of 2026-12-04 (7:19 PM ET, confirmed at 8:11 PM ET) is retired. A 
 
 ### The issue and its pull request are in the same repo
 
+<!-- rule:workflow-same-repo -->
+<div class="rule-note" id="rule-workflow-same-repo"><a class="rule-id" href="#rule-workflow-same-repo">workflow-same-repo</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/121" title="Reason">Reason #121</a> <a class="rule-impl octicon-code" href="https://github.com/tangentcode/tangentswarm/blob/5faa880d7902f8266e07ad7c9a1f12a497228fed/tangentswarm/p6launch.py#L361" title="Implementation">p6launch.py:361</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
+
 An issue and the pull request that fixes it must be in the same repo. A closing link across repos, such as `Fixes owner/repo#N`, does not close the issue in the way that the swarm expects. Example: tangentswarm #107 stayed open in Active after methodology #111 merged.
 
 If the work of an issue belongs in a different repo:
@@ -184,6 +208,10 @@ The swarm enforces this rule in two places:
 
 ### Move cards without a lost step
 
+<!-- rule:workflow-move-cards -->
+<div class="rule-note" id="rule-workflow-move-cards"><a class="rule-id" href="#rule-workflow-move-cards">workflow-move-cards</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/7" title="Reason">Reason #7</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
+
 When a card leaves In Progress, the swarm parks that pull request's worker session at once. See [Park a worker session](#park-a-worker-session).
 
 To go into Auto Review is one action: move the card, mark the pull request ready, request an automated review of the current head, and record the head that you sent for review. A card in Auto Review without a review request or a review on its current head is a stall. A card whose review of the current head is clean, with a post-check and a MinBot pass comment on that head, and that waits for the Staging place, is not a stall. Staging-place waits that last too long are a stall that the coordinator reports. A change that has used 10 Codex rounds without a clean pass does not go back to Auto Review. The coordinator moves the pull request to Needs Input. It does not start the post-check. See [Round limit](review.md#round-limit) and step 7 of the loop.
@@ -193,6 +221,10 @@ Sometimes the automation does not do a step because the worker is busy. Then it 
 A push after the head that the coordinator checked sends a Human Review or Ready card back to In Progress. The post-check of the coordinator names the commit that it checked. Thus it is easy to see an old pass.
 
 ## The human-review label: two checkpoints
+
+<!-- rule:workflow-human-review-label -->
+<div class="rule-note" id="rule-workflow-human-review-label"><a class="rule-id" href="#rule-workflow-human-review-label">workflow-human-review-label</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/324" title="Reason">Reason #324</a> <a class="rule-impl octicon-code" href="https://github.com/tangentcode/tangentswarm/blob/5faa880d7902f8266e07ad7c9a1f12a497228fed/tangentswarm/advance.py#L6" title="Implementation">advance.py:6</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
 
 <a id="the-human-review-label-two-checkpoints"></a>
 
@@ -211,6 +243,10 @@ The `human-review` label marks two human checkpoints. It is not only a flag for 
 The maintainer still decides who gets the label. Normally the manager agent of the board adds it to the issue at triage time, either because the maintainer told it to or, for a large pile of tickets, because the maintainer asked it to decide for itself. If the manager agent adds the label, it leaves the issue in Triage for the design review. The tools then copy the label from the issue onto the pull request, like `fast-track`.
 
 ## Triage
+
+<!-- rule:workflow-triage -->
+<div class="rule-note" id="rule-workflow-triage"><a class="rule-id" href="#rule-workflow-triage">workflow-triage</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/61" title="Reason">Reason #61</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
 
 Every board has a Triage column, including the board that tracks this methodology. New issues, complaints, proposals, and new rules go in Triage. Triage is also the holding area for tickets that are not yet worked out. A ticket that is not worked out yet stays here until it is. Nothing enters Backlog until the ticket is right. Any design-phase human review happens here. See [The human-review label: two checkpoints](#the-human-review-label-two-checkpoints).
 
@@ -248,6 +284,10 @@ Blocked items stay in Blocked until their last blocker lands. See [dependencies.
 
 ## The loop
 
+<!-- rule:workflow-the-loop -->
+<div class="rule-note" id="rule-workflow-the-loop"><a class="rule-id" href="#rule-workflow-the-loop">workflow-the-loop</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/317" title="Reason">Reason #317</a> <a class="rule-impl octicon-code" href="https://github.com/tangentcode/tangentswarm/blob/5faa880d7902f8266e07ad7c9a1f12a497228fed/tangentswarm/tick.py#L1" title="Implementation">tick.py:1</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
+
 1. An issue goes into Triage. If it has the `human-review` label, it stays there until the human reviews the design and moves it to Backlog. Otherwise the manager agent writes options, or approves it into Backlog. The human decides in a comment, or by a move of the issue to Active or to Backlog.
 2. The manager agent writes a brief, or it first asks questions on the issue in Triage. If the human moved the issue to Active, the coordinator starts a worker even when questions are still open. In that case the worker takes the default or recommended answer. The worker makes a branch from main, pushes a first commit, and stops.
 3. The coordinator opens a draft pull request from that branch against main, with a closing link. It assigns the issue on the Project 4 card or as the assignee, copies the labels and the milestone of the issue onto the pull request, and moves the issue card to Active, or keeps it there. The pull request card moves to In Progress. After the pull request is open, the issue is never in Active without a link. If the worker took a default answer, the pull request body states which default it took. Then the worker pushes code with tests to the pull request.
@@ -271,6 +311,10 @@ A Staging step (the merge into pre-staging, the smoke test, the staging redeploy
 
 ### New feature requests after a clean review
 
+<!-- rule:workflow-new-requests-new-pr -->
+<div class="rule-note" id="rule-workflow-new-requests-new-pr"><a class="rule-id" href="#rule-workflow-new-requests-new-pr">workflow-new-requests-new-pr</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/145" title="Reason">Reason #145</a> <a class="rule-impl octicon-code" href="https://github.com/tangentcode/tangentswarm/blob/5faa880d7902f8266e07ad7c9a1f12a497228fed/tangentswarm/gatechecks.py#L508" title="Implementation">gatechecks.py:508</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
+
 This rule is from 2026-11-30 ([issue #145](https://github.com/tangentcode/methodology/issues/145)). After Codex passes a pull request, do not add new features to it. A clean Codex review of a head is a pass. A new feature request that comes after the pass goes into a new pull request.
 
 On the pull request that passed, a worker can push only these changes:
@@ -287,11 +331,19 @@ The swarm tools must enforce the rule. When the tools relay a request to a worke
 
 ### Pull requests that do not target main
 
+<!-- rule:workflow-non-main-base -->
+<div class="rule-note" id="rule-workflow-non-main-base"><a class="rule-id" href="#rule-workflow-non-main-base">workflow-non-main-base</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/4" title="Reason">Reason #4</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
+
 The human can approve a change that targets another long-lived branch, such as a deploy tools branch. It follows the same loop. It skips only the steps that cannot apply. For a change that cannot go to staging, the check that its pull request names replaces the deploy conditions of the gate. An example is the test suite of the tools, run and recorded on the current head. "Can merge into main" becomes "can merge into its base". A skipped step never means that the loop stops. After a clean automated review, the coordinator still does its post-check. The pull request then waits for the Staging place. The coordinator runs the gate only in the Staging place.
 
 Each pull request card gets a status in the same action that adds it to the board. A later pass of the webhook or the `swarm-promoted` poll finds each open pull request whose card has no status. It also finds each pull request whose latest automated review of the current head is clean but has no post-check after it.
 
 ## Definition of ready
+
+<!-- rule:workflow-definition-of-ready -->
+<div class="rule-note" id="rule-workflow-definition-of-ready"><a class="rule-id" href="#rule-workflow-definition-of-ready">workflow-definition-of-ready</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/317" title="Reason">Reason #317</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
 
 An issue is ready for a worker when:
 
@@ -305,6 +357,10 @@ An issue is ready for a worker when:
 
 ## Definition of done
 
+<!-- rule:workflow-definition-of-done -->
+<div class="rule-note" id="rule-workflow-definition-of-done"><a class="rule-id" href="#rule-workflow-definition-of-done">workflow-definition-of-done</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/317" title="Reason">Reason #317</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
+
 A change is done when:
 
 - The manager agent merged it to main. For a pull request with the `human-review` label, the human first approved it by moving its card to Ready.
@@ -315,6 +371,10 @@ A change is done when:
 - No review threads are open.
 
 ## Staging-first review
+
+<!-- rule:workflow-staging-first -->
+<div class="rule-note" id="rule-workflow-staging-first"><a class="rule-id" href="#rule-workflow-staging-first">workflow-staging-first</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/tangentswarm/issues/191" title="Reason">Reason tangentswarm#191</a> <a class="rule-impl octicon-code" href="https://github.com/tangentcode/tangentswarm/blob/5faa880d7902f8266e07ad7c9a1f12a497228fed/tangentswarm/advance.py#L6" title="Implementation">advance.py:6</a></div>
+<!-- /rule -->
 
 <a id="just-in-time-review"></a>
 
@@ -353,6 +413,10 @@ These rules keep their force: the gate conditions, the preview check and its scr
 
 ### Next-version branches
 
+<!-- rule:workflow-next-version-branches -->
+<div class="rule-note" id="rule-workflow-next-version-branches"><a class="rule-id" href="#rule-workflow-next-version-branches">workflow-next-version-branches</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/tangentswarm/issues/191" title="Reason">Reason tangentswarm#191</a> <a class="rule-impl octicon-code" href="https://github.com/tangentcode/tangentswarm/blob/5faa880d7902f8266e07ad7c9a1f12a497228fed/tangentswarm/prestaging.py#L24" title="Implementation">prestaging.py:24</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
+
 <a id="next-version-branch"></a>
 
 If a pull request does not merge cleanly into pre-staging, with main, with every pull request in Human Review, and with every pull request in Ready, the card goes to In Progress. Its worker makes the next version branch, `<branch>-vN`, where N is the next unused number. The branch starts from the merged state, so it contains what it needs from the pull request that it conflicted with. The new head goes through the loop again. If the new branch contains commits of a pull request that is still open, it is a stacked pull request (see [Stacked pull requests](#stacked-pull-requests)). Never move the branch of a card that is already in Human Review or in Ready, except to re-update a Human Review pull request against a new main after a merge, so that it stays ready to merge cleanly.
@@ -361,9 +425,17 @@ A pull request is rejected when the human or the manager agent sends it back, or
 
 ### Slots for agents
 
+<!-- rule:workflow-agent-slots -->
+<div class="rule-note" id="rule-workflow-agent-slots"><a class="rule-id" href="#rule-workflow-agent-slots">workflow-agent-slots</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/70" title="Reason">Reason #70</a> <a class="rule-impl octicon-code" href="https://github.com/tangentcode/tangentswarm/blob/5faa880d7902f8266e07ad7c9a1f12a497228fed/tangentswarm/slots.py#L184" title="Implementation">slots.py:184</a></div>
+<!-- /rule -->
+
 Of the usual 5 to 8 running coding agents, 3 to 4 always do first implementations of Active issues. The other 2 to 3 slots are reserved for rework. See [Coding agent slots](review.md#coding-agent-slots). Finished work queues in Auto Review, and in Human Review while it waits on the human. In Progress holds first-implementation work and current rework.
 
 ### Stacked pull requests
+
+<!-- rule:workflow-stacked-prs -->
+<div class="rule-note" id="rule-workflow-stacked-prs"><a class="rule-id" href="#rule-workflow-stacked-prs">workflow-stacked-prs</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/33" title="Reason">Reason #33</a> <a class="rule-impl octicon-code" href="https://github.com/tangentcode/tangentswarm/blob/5faa880d7902f8266e07ad7c9a1f12a497228fed/tangentswarm/stacked.py#L1" title="Implementation">stacked.py:1</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
 
 A next-version branch can contain the changes of a pull request that is in Human Review or in Ready. When such a pull request goes to staging, and its head still contains the changes of another open pull request, it is a stacked pull request. Thus the new card has no conflicts to fix. Rules:
 
@@ -393,6 +465,10 @@ The same reset applies to each pull request in Human Review that included the re
 
 ## Park a worker session
 
+<!-- rule:workflow-park-session -->
+<div class="rule-note" id="rule-workflow-park-session"><a class="rule-id" href="#rule-workflow-park-session">workflow-park-session</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/219" title="Reason">Reason #219</a> <a class="rule-impl octicon-code" href="https://github.com/tangentcode/tangentswarm/blob/5faa880d7902f8266e07ad7c9a1f12a497228fed/tangentswarm/parking.py#L1" title="Implementation">parking.py:1</a></div>
+<!-- /rule -->
+
 <a id="park-a-worker-session"></a>
 
 This rule is from the maintainer, 2026-12-05, 9:24 PM ET. It builds on his rule from 9:00-9:01 PM ET the same evening: "if a Claude is idle, it should not be running. Every idle Claude should be paused." The details are in [tangentswarm #219](https://github.com/tangentcode/tangentswarm/issues/219#issuecomment-7449914224).
@@ -413,6 +489,10 @@ See [Close idle agents with /exit](working-agreements.md#close-idle-agents-with-
 
 ## Live workers
 
+<!-- rule:workflow-live-workers -->
+<div class="rule-note" id="rule-workflow-live-workers"><a class="rule-id" href="#rule-workflow-live-workers">workflow-live-workers</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/30" title="Reason">Reason #30</a> <a class="rule-impl octicon-code" href="https://github.com/tangentcode/tangentswarm/blob/5faa880d7902f8266e07ad7c9a1f12a497228fed/tangentswarm/stuck.py#L81" title="Implementation">stuck.py:81</a> <a class="rule-impl octicon-code" href="https://github.com/tangentcode/tangentswarm/blob/5faa880d7902f8266e07ad7c9a1f12a497228fed/tangentswarm/sweep.py#L146" title="Implementation">sweep.py:146</a></div>
+<!-- /rule -->
+
 A card in In Progress must have a live worker, or a parked worker session that can be resumed. A parked session that can be resumed counts as a live worker for stall and sanity checks. Only an In Progress pull request with no live process and no parked session is an orphan. See [Park a worker session](#park-a-worker-session).
 
 A pull request whose card has left In Progress is different: the swarm parks its worker session when the card moves. The tmux window, the shell, the saved session, the branch, and the worktree stay, so a reserved revival slot can start the agent again with feedback. Never kill the window or its processes to close an agent. A parked session does not count toward the Claude cap. See [Close idle agents with /exit](working-agreements.md#close-idle-agents-with-exit).
@@ -424,6 +504,10 @@ A pull request whose card has left In Progress is different: the swarm parks its
 - Each scan compares In Progress cards with live workers and parked sessions. A card with no live process and no parked session is an orphan, and it is a stall. A running agent that is idle while its card is still In Progress is also a stall: the scan nudges it, or parks it as a backup. The scan fixes it in the same run.
 
 ## Blocked work
+
+<!-- rule:workflow-blocked-work -->
+<div class="rule-note" id="rule-workflow-blocked-work"><a class="rule-id" href="#rule-workflow-blocked-work">workflow-blocked-work</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/317" title="Reason">Reason #317</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
 
 The full rules for dependencies are in [dependencies.md](dependencies.md). In short:
 
@@ -447,6 +531,10 @@ A block must point in one direction only. Sometimes a change cannot show its evi
 
 ### Blocked on the staging environment
 
+<!-- rule:workflow-blocked-staging -->
+<div class="rule-note" id="rule-workflow-blocked-staging"><a class="rule-id" href="#rule-workflow-blocked-staging">workflow-blocked-staging</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/319" title="Reason">Reason #319</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
+
 Sometimes a change is finished and reviewed, but staging itself has a fault that the worker cannot see into. For example, each file write gives a server error, but reads and other requests work, and the worker cannot read the server logs. The worker cannot take the necessary screenshots. Thus the change cannot pass the gate.
 
 The same rules apply to a fault on a preview site. Then the change cannot pass the preview check, and when the fault is fixed, the card goes back into the loop at step 8.
@@ -459,6 +547,10 @@ The same rules apply to a fault on a preview site. Then the change cannot pass t
 A staging fault also blocks all other changes that need screenshots on staging, and a preview fault blocks all other changes that wait for that preview site. Thus the coordinator reports the fault one time, names each change that waits on it, and continues all of them when the fault is fixed.
 
 ## Incident reports
+
+<!-- rule:workflow-incident-reports -->
+<div class="rule-note" id="rule-workflow-incident-reports"><a class="rule-id" href="#rule-workflow-incident-reports">workflow-incident-reports</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/81" title="Reason">Reason #81</a> <a class="rule-impl octicon-code" href="https://github.com/tangentcode/tangentswarm/blob/5faa880d7902f8266e07ad7c9a1f12a497228fed/tangentswarm/alerts.py#L274" title="Implementation">alerts.py:274</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
 
 This rule is from the human, 2026-11-15, 7:08 PM ET.
 
@@ -506,6 +598,10 @@ The title has the form `Incident <date> <time> ET: <what happened>`. Example: `I
 - When the fix is done and each prevention is a named issue or a decision of the human, the coordinator closes the report.
 
 ## Deploy automation target
+
+<!-- rule:workflow-deploy-automation -->
+<div class="rule-note" id="rule-workflow-deploy-automation"><a class="rule-id" href="#rule-workflow-deploy-automation">workflow-deploy-automation</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/320" title="Reason">Reason #320</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
 
 On 2026-11-07, the target is to replace the Actions SSH deploy jobs with a signed GitHub push webhook. This work is not finished. This section does not say that the listener operates now.
 

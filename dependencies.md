@@ -14,6 +14,10 @@ Every rule on this page tests whether each blocker landed, not whether it is ope
 
 ## Record a dependency
 
+<!-- rule:dependencies-record-a-dependency -->
+<div class="rule-note" id="rule-dependencies-record-a-dependency"><a class="rule-id" href="#rule-dependencies-record-a-dependency">dependencies-record-a-dependency</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/311" title="Reason">Reason #311</a> <a class="rule-impl octicon-code" href="https://github.com/tangentcode/tangentswarm/blob/cb72a0ac0167debddb71d41385a0f793b7ae41d0/tangentswarm/blockers.py#L1" title="Implementation">blockers.py:1</a> <a class="rule-impl octicon-code" href="https://github.com/tangentcode/tangentswarm/blob/cb72a0ac0167debddb71d41385a0f793b7ae41d0/tangentswarm/blocked.py#L1" title="Implementation">blocked.py:1</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
+
 Record each dependency in two places. Do both.
 
 1. **The native relationship.** On the blocked issue, use the GitHub "blocked by" relationship (Relationships, then "Mark as blocked by"). The API is `POST /repos/{owner}/{repo}/issues/{number}/dependencies/blocked_by` with the `issue_id` of the blocker. This relationship is the source of truth. A pull request uses the relationship of the issue that it closes. When the pull request itself is the blocker or the blocked item, put the relationship on the pull request too.
@@ -25,6 +29,10 @@ When a worker, the manager agent, or the coordinator finds a new dependency, tha
 
 ## The Blocked column
 
+<!-- rule:dependencies-blocked-column -->
+<div class="rule-note" id="rule-dependencies-blocked-column"><a class="rule-id" href="#rule-dependencies-blocked-column">dependencies-blocked-column</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/tangentswarm/issues/432" title="Reason">Reason tangentswarm#432</a> <a class="rule-impl octicon-git-merge" href="https://github.com/tangentcode/tangentswarm/pull/437" title="Implementation">tangentswarm#437</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
+
 The Blocked column holds the cards that wait only on tickets that did not land yet. It holds issues and pull requests. Each card in it has at least one open native blocker and the `blocked` label. A card with a dead blocker does not stay in Blocked: it goes to the replanning path.
 
 - A card that waits on a person goes to Needs Input or Triage, not to Blocked.
@@ -35,6 +43,10 @@ The Blocked column was formerly named Parked. The board option id did not change
 
 ## What a blocked card does
 
+<!-- rule:dependencies-blocked-card -->
+<div class="rule-note" id="rule-dependencies-blocked-card"><a class="rule-id" href="#rule-dependencies-blocked-card">dependencies-blocked-card</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/311" title="Reason">Reason #311</a> <a class="rule-impl octicon-code" href="https://github.com/tangentcode/tangentswarm/blob/cb72a0ac0167debddb71d41385a0f793b7ae41d0/tangentswarm/blockers.py#L1" title="Implementation">blockers.py:1</a> <a class="rule-impl octicon-code" href="https://github.com/tangentcode/tangentswarm/blob/cb72a0ac0167debddb71d41385a0f793b7ae41d0/tangentswarm/blocked.py#L1" title="Implementation">blocked.py:1</a></div>
+<!-- /rule -->
+
 A blocked card never starts. The fill and the pull that start workers skip each issue that has an unlanded native blocker, open or dead. They skip it also when the `blocked` label is missing, and also when its card is in Backlog or Active by mistake. No worker, no draft pull request, and no new-work slot goes to it.
 
 The merge gates skip a blocked card. The Staging pull does not take a pull request that has an unlanded blocker, except in the stacked case below. The manager agent does not merge a pull request to main until each of its blockers landed. The swarm does not run tests, build pre-staging, or deploy for a blocked card.
@@ -42,6 +54,10 @@ The merge gates skip a blocked card. The Staging pull does not take a pull reque
 A blocked card does not count as a stall. The periodic scan does not nudge it and does not report it as waiting on the human.
 
 ## A worker that finds an unbuilt dependency
+
+<!-- rule:dependencies-unbuilt-dependency -->
+<div class="rule-note" id="rule-dependencies-unbuilt-dependency"><a class="rule-id" href="#rule-dependencies-unbuilt-dependency">dependencies-unbuilt-dependency</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/311" title="Reason">Reason #311</a> <a class="rule-impl octicon-git-merge" href="https://github.com/tangentcode/tangentswarm/pull/437" title="Implementation">tangentswarm#437</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
 
 Sometimes a worker starts and then finds that its change needs code from a ticket that did not land yet. This is not a question for the human. Needs Input is only for real human decisions. The worker does this:
 
@@ -56,6 +72,10 @@ If the dependency has no ticket yet, the missing work is a new issue in Triage. 
 
 ## Start holds and merge holds
 
+<!-- rule:dependencies-start-and-merge-holds -->
+<div class="rule-note" id="rule-dependencies-start-and-merge-holds"><a class="rule-id" href="#rule-dependencies-start-and-merge-holds">dependencies-start-and-merge-holds</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/311" title="Reason">Reason #311</a> <a class="rule-impl octicon-code" href="https://github.com/tangentcode/tangentswarm/blob/cb72a0ac0167debddb71d41385a0f793b7ae41d0/tangentswarm/blockers.py#L1" title="Implementation">blockers.py:1</a> <a class="rule-impl octicon-code" href="https://github.com/tangentcode/tangentswarm/blob/cb72a0ac0167debddb71d41385a0f793b7ae41d0/tangentswarm/blocked.py#L1" title="Implementation">blocked.py:1</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
+
 There are two kinds of hold. The relationship and the label are the same for both. The difference is the place of the card, and what happens when the hold lifts.
 
 **Start hold.** The work cannot be built yet, because it needs code that did not land. The card is an issue with no pull request, or a draft pull request that stopped. The card is in the Blocked column. It never starts while the hold is on. When the hold lifts, an issue goes to Backlog and a pull request goes to In Progress. From there it goes through the normal flow.
@@ -65,6 +85,10 @@ There are two kinds of hold. The relationship and the label are the same for bot
 A worker that finds a dependency before its change is finished makes a start hold. A finished change that only must wait for its order makes a merge hold.
 
 ## What happens on merge
+
+<!-- rule:dependencies-on-merge -->
+<div class="rule-note" id="rule-dependencies-on-merge"><a class="rule-id" href="#rule-dependencies-on-merge">dependencies-on-merge</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/311" title="Reason">Reason #311</a> <a class="rule-impl octicon-code" href="https://github.com/tangentcode/tangentswarm/blob/cb72a0ac0167debddb71d41385a0f793b7ae41d0/tangentswarm/blocked.py#L1" title="Implementation">blocked.py:1</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
 
 When an issue or a pull request lands, the unblock step runs. The merge event or the close event starts it. A periodic sweep runs the same step as a backstop, for an event that was lost.
 
@@ -87,6 +111,10 @@ A dead blocker does not lift the hold. A blocker that closes as not planned, or 
 The unblock step and the scan act only on items that are held: items with the `blocked` label or in the Blocked column. An item on the replanning path has neither, so they do not touch it. The decision comes from a person: remove the dead relationship, link a new blocker (then the item is blocked again), or close the item. Only after that does the item go back into the normal flow.
 
 ## Cross-repository blockers
+
+<!-- rule:dependencies-cross-repo -->
+<div class="rule-note" id="rule-dependencies-cross-repo"><a class="rule-id" href="#rule-dependencies-cross-repo">dependencies-cross-repo</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/311" title="Reason">Reason #311</a> <a class="rule-impl octicon-code" href="https://github.com/tangentcode/tangentswarm/blob/cb72a0ac0167debddb71d41385a0f793b7ae41d0/tangentswarm/blockers.py#L1" title="Implementation">blockers.py:1</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
 
 A blocker can be in a different repository from the blocked item. For example, a product change waits on a swarm change, or a methodology rule waits on the tool that runs it.
 
