@@ -1,5 +1,179 @@
 {
   "repo": "tangentcode/methodology",
+  "pages": {
+    "README.md": {
+      "rules": false,
+      "why": "The home page summarizes the rule pages and links to them."
+    },
+    "adopting.md": {
+      "rules": false,
+      "why": "A setup guide for a new project; the rules it applies are on the rule pages."
+    },
+    "briefs.md": {
+      "rules": true
+    },
+    "changelog.md": {
+      "rules": false,
+      "why": "A generated list of changes."
+    },
+    "diagrams-src/README.md": {
+      "rules": false,
+      "why": "How to build the diagrams."
+    },
+    "docs/proposals/deterministic-swarm.md": {
+      "rules": false,
+      "why": "A proposal, not an adopted rule."
+    },
+    "glossary.md": {
+      "rules": false,
+      "why": "Definitions of terms, not rules."
+    },
+    "principles.md": {
+      "rules": true
+    },
+    "proposals/idle-claudes-and-slots.md": {
+      "rules": false,
+      "why": "A proposal, not an adopted rule."
+    },
+    "proposals/one-flow-every-board.md": {
+      "rules": false,
+      "why": "A proposal, not an adopted rule."
+    },
+    "proposals/stage-dependent-rules.md": {
+      "rules": false,
+      "why": "A proposal, not an adopted rule."
+    },
+    "proposals/staging-refill-incident.md": {
+      "rules": false,
+      "why": "A proposal, not an adopted rule."
+    },
+    "review.md": {
+      "rules": true
+    },
+    "roles.md": {
+      "rules": true
+    },
+    "rules.md": {
+      "rules": false,
+      "why": "The generated rule index."
+    },
+    "safety.md": {
+      "rules": true
+    },
+    "suggested-conventions.md": {
+      "rules": true
+    },
+    "team-conventions.md": {
+      "rules": true
+    },
+    "tooling.md": {
+      "rules": false,
+      "why": "It describes the tools that implement the rules; the rules link to that code."
+    },
+    "workflow.md": {
+      "rules": true
+    },
+    "working-agreements.md": {
+      "rules": true
+    }
+  },
+  "not_rules": [
+    {
+      "file": "briefs.md",
+      "heading": "Template",
+      "why": "The brief template; its sections are in a code fence."
+    },
+    {
+      "file": "review.md",
+      "heading": "Staging-first review flow",
+      "why": "An overview of the subsections below it, which are rules."
+    },
+    {
+      "file": "review.md",
+      "heading": "How to mark it",
+      "why": "Parts of the rule review-fast-track."
+    },
+    {
+      "file": "review.md",
+      "heading": "What the active ticket gets",
+      "why": "Parts of the rule review-fast-track."
+    },
+    {
+      "file": "review.md",
+      "heading": "What it may skip",
+      "why": "Parts of the rule review-fast-track."
+    },
+    {
+      "file": "review.md",
+      "heading": "Visibility",
+      "why": "Parts of the rule review-fast-track."
+    },
+    {
+      "file": "review.md",
+      "heading": "The cascade",
+      "why": "Part of the rule review-staging-step."
+    },
+    {
+      "file": "suggested-conventions.md",
+      "heading": "Rule",
+      "why": "Parts of the rule sc-sparse-comments."
+    },
+    {
+      "file": "suggested-conventions.md",
+      "heading": "Example",
+      "why": "Parts of the rule sc-sparse-comments."
+    },
+    {
+      "file": "suggested-conventions.md",
+      "heading": "Prompt for an agent",
+      "why": "Parts of the rule sc-sparse-comments."
+    },
+    {
+      "file": "suggested-conventions.md",
+      "heading": "How to adopt it",
+      "why": "Parts of the rule sc-sparse-comments."
+    },
+    {
+      "file": "workflow.md",
+      "heading": "Artifacts",
+      "why": "Definitions of the artifacts, not a rule."
+    },
+    {
+      "file": "workflow.md",
+      "heading": "The board as a Petri net",
+      "why": "A diagram of the board columns."
+    },
+    {
+      "file": "workflow.md",
+      "heading": "What this replaces",
+      "why": "History of the flow before staging-first review."
+    },
+    {
+      "file": "workflow.md",
+      "heading": "What is a failure",
+      "why": "Parts of the rule workflow-incident-reports."
+    },
+    {
+      "file": "workflow.md",
+      "heading": "Who opens the report",
+      "why": "Parts of the rule workflow-incident-reports."
+    },
+    {
+      "file": "workflow.md",
+      "heading": "Who diagnoses",
+      "why": "Parts of the rule workflow-incident-reports."
+    },
+    {
+      "file": "workflow.md",
+      "heading": "The contents of a report",
+      "why": "Parts of the rule workflow-incident-reports."
+    },
+    {
+      "file": "workflow.md",
+      "heading": "The card of a report",
+      "why": "Parts of the rule workflow-incident-reports."
+    }
+  ],
   "rules": [
     {
       "id": "principles-human-attention",
@@ -498,6 +672,27 @@
         }
       ],
       "ai_enforced": false
+    },
+    {
+      "id": "workflow-next-version-branches",
+      "file": "workflow.md",
+      "heading": "Next-version branches",
+      "text": "A pull request that does not merge cleanly into pre-staging gets a next-version branch <branch>-vN from the merged state.",
+      "reason": {
+        "repo": "tangentcode/tangentswarm",
+        "number": 191,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/prestaging.py",
+          "line": 24,
+          "sha": "5faa880d7902f8266e07ad7c9a1f12a497228fed"
+        }
+      ],
+      "ai_enforced": true
     },
     {
       "id": "workflow-agent-slots",
@@ -1104,6 +1299,19 @@
       "reason": {
         "repo": "tangentcode/methodology",
         "number": 140,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "briefs-send-findings",
+      "file": "briefs.md",
+      "heading": "How to send findings",
+      "text": "The coordinator sends each finding as a quote with its file and line, the root-cause rule, and the choices of the human, in one message per round.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 317,
         "state": "closed"
       },
       "implementation": [],

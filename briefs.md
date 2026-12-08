@@ -166,6 +166,10 @@ When you are finished, or when you wait on review, report the head commit and th
 
 ## How to send findings
 
+<!-- rule:briefs-send-findings -->
+<div class="rule-note" id="rule-briefs-send-findings"><a class="rule-id" href="#rule-briefs-send-findings">briefs-send-findings</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/317" title="Reason">Reason #317</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
+
 When the coordinator sends a review finding to a worker, the message includes:
 
 - The finding, as a quote, with its file and line.

@@ -413,6 +413,10 @@ These rules keep their force: the gate conditions, the preview check and its scr
 
 ### Next-version branches
 
+<!-- rule:workflow-next-version-branches -->
+<div class="rule-note" id="rule-workflow-next-version-branches"><a class="rule-id" href="#rule-workflow-next-version-branches">workflow-next-version-branches</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/tangentswarm/issues/191" title="Reason">Reason tangentswarm#191</a> <a class="rule-impl octicon-code" href="https://github.com/tangentcode/tangentswarm/blob/5faa880d7902f8266e07ad7c9a1f12a497228fed/tangentswarm/prestaging.py#L24" title="Implementation">prestaging.py:24</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
+
 <a id="next-version-branch"></a>
 
 If a pull request does not merge cleanly into pre-staging, with main, with every pull request in Human Review, and with every pull request in Ready, the card goes to In Progress. Its worker makes the next version branch, `<branch>-vN`, where N is the next unused number. The branch starts from the merged state, so it contains what it needs from the pull request that it conflicted with. The new head goes through the loop again. If the new branch contains commits of a pull request that is still open, it is a stacked pull request (see [Stacked pull requests](#stacked-pull-requests)). Never move the branch of a card that is already in Human Review or in Ready, except to re-update a Human Review pull request against a new main after a merge, so that it stays ready to merge cleanly.

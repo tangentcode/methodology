@@ -23,9 +23,17 @@ def rule(**over):
 class Site:
     """A scratch repo with rules.json, page.md, and rules.md."""
 
-    def __init__(self, rule_list, page="# Page\n\n## Rule A\n\nText of A.\n\n## Rule B\n\nText of B.\n"):
+    def __init__(self, rule_list, page="# Page\n\n## Rule A\n\nText of A.\n\n## Rule B\n\nText of B.\n",
+                 not_rules=None, pages=None):
         self.root = tempfile.mkdtemp()
-        self.write("rules.json", json.dumps({"repo": "o/meth", "rules": rule_list}))
+        if not_rules is None:
+            used = {r.get("heading") for r in rule_list}
+            not_rules = [{"file": "page.md", "heading": h, "why": "Not a rule."}
+                         for h in ("Rule A", "Rule B") if h not in used]
+        if pages is None:
+            pages = {"page.md": {"rules": True}, "rules.md": {"rules": False, "why": "The index."}}
+        self.write("rules.json", json.dumps({"repo": "o/meth", "pages": pages,
+                                             "not_rules": not_rules, "rules": rule_list}))
         self.write("page.md", page)
         self.write("rules.md", f"# Rules\n\n{rules.INDEX_START}\n{rules.INDEX_END}\n")
 
@@ -157,6 +165,72 @@ class RulesTest(unittest.TestCase):
     def test_unknown_page_fails(self):
         s = self.site([rule(file="gone.md")])
         self.assertTrue(any("does not exist" in e for e in rules.check(s.root)))
+
+    def test_new_heading_without_rule_fails(self):
+        """A new section on a rule page must be in rules.json or in not_rules."""
+        s = self.rendered([rule()])
+        s.write("page.md", s.read("page.md") + "\n## Rule C\n\nAgents must do C.\n")
+        self.assertTrue(any("heading 'Rule C' is not a rule" in e for e in rules.check(s.root)))
+        s.write("page.md", s.read("page.md").replace("## Rule C", "#### Rule C"))
+        self.assertTrue(any("heading 'Rule C' is not a rule" in e for e in rules.check(s.root)))
+
+    def test_heading_in_code_fence_is_not_a_section(self):
+        page = "# Page\n\n## Rule A\n\nA.\n\n```markdown\n## Rule A\n## Template part\n```\n\n## Rule B\n\nB.\n"
+        s = self.site([rule()], page=page)
+        self.assertEqual(rules.render(s.root), [])
+        self.assertEqual(rules.check(s.root), [])
+        out = s.read("page.md")
+        self.assertEqual(out.count("<!-- rule:page-a -->"), 1)
+        self.assertLess(out.index("<!-- rule:page-a -->"), out.index("```markdown"))
+
+    def test_unclassified_page_fails(self):
+        s = self.rendered([rule()])
+        s.write("new.md", "# New\n\n## Must do X\n")
+        os.makedirs(os.path.join(s.root, "sub"))
+        s.write("sub/deep.md", "# Deep\n")
+        errs = rules.check(s.root)
+        self.assertTrue(any(e.startswith("new.md: page is not in") for e in errs))
+        self.assertTrue(any(e.startswith(os.path.join("sub", "deep.md") + ": page is not in") for e in errs))
+
+    def test_hidden_and_underscore_folders_are_not_pages(self):
+        s = self.rendered([rule()])
+        for d in (".github", "_includes"):
+            os.makedirs(os.path.join(s.root, d))
+            s.write(f"{d}/x.md", "# X\n")
+        self.assertEqual(rules.check(s.root), [])
+
+    def test_listed_page_that_does_not_exist_fails(self):
+        pages = {"page.md": {"rules": True}, "rules.md": {"rules": False, "why": "x"},
+                 "gone.md": {"rules": False, "why": "x"}}
+        s = self.site([rule()], pages=pages)
+        self.assertEqual(rules.render(s.root), [])
+        self.assertTrue(any("gone.md does not exist" in e for e in rules.check(s.root)))
+
+    def test_page_without_rules_needs_why(self):
+        s = self.site([rule()], pages={"page.md": {"rules": True}, "rules.md": {"rules": False}})
+        self.assertTrue(any("needs a 'why'" in e for e in rules.check(s.root)))
+
+    def test_rule_on_page_without_rules_fails(self):
+        pages = {"page.md": {"rules": False, "why": "x"}, "rules.md": {"rules": False, "why": "x"}}
+        s = self.site([rule()], pages=pages, not_rules=[])
+        self.assertEqual(rules.render(s.root), [])
+        self.assertTrue(any("marked as a page without rules" in e for e in rules.check(s.root)))
+
+    def test_stale_not_rules_entry_fails(self):
+        nr = [{"file": "page.md", "heading": h, "why": "x"} for h in ("Rule B", "Gone")]
+        s = self.site([rule()], not_rules=nr)
+        self.assertEqual(rules.render(s.root), [])
+        self.assertTrue(any("has no heading 'Gone'" in e for e in rules.check(s.root)))
+
+    def test_not_rules_needs_why(self):
+        s = self.site([rule()], not_rules=[{"file": "page.md", "heading": "Rule B"}])
+        self.assertTrue(any("needs a file, a heading, and a why" in e for e in rules.check(s.root)))
+
+    def test_heading_both_rule_and_not_rule_fails(self):
+        nr = [{"file": "page.md", "heading": h, "why": "x"} for h in ("Rule A", "Rule B")]
+        s = self.site([rule()], not_rules=nr)
+        self.assertEqual(rules.render(s.root), [])
+        self.assertTrue(any("both a rule and in not_rules" in e for e in rules.check(s.root)))
 
     def test_repo_rules_pass(self):
         """The real rules.json and pages of this repo pass the check."""

@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Check and render the rule notes: every methodology rule links its reason and implementation.
 
-rules.json is the one source. Each rule has an id, the page and heading it belongs to,
+rules.json is the one source. Its 'pages' say which Markdown pages hold rules, and
+'not_rules' lists, with a reason, each section heading of a rule page that is not a rule
+(a template, a diagram, or a part of a larger rule). Each rule has an id, the page and heading it belongs to,
 one line of text, a reason (the issue that explains why the rule exists), a list of
 implementations (pull requests or code permalinks), and ai_enforced (true when an AI
 that reads the docs enforces the rule, and no code does all of it).
@@ -16,8 +18,10 @@ and rules.md holds a generated table of all rules.
 
 Usage:
   scripts/rules.py check     fail (exit 1) on a missing reason, a rule with neither an
-                             implementation nor ai_enforced, or a note that is missing,
-                             stale, or unknown. No network.
+                             implementation nor ai_enforced, a note that is missing,
+                             stale, or unknown, a page that rules.json does not classify,
+                             or a section heading of a rule page that is neither a rule
+                             nor in not_rules with a reason. No network.
   scripts/rules.py render    write the notes and the rules.md table from rules.json.
   scripts/rules.py states    update the open/closed state of each reason issue with gh
                              (network), then render.
@@ -110,6 +114,20 @@ def validate(data):
     errs = []
     if not REPO_RE.match(str(data.get("repo", ""))):
         errs.append("rules.json: 'repo' must be OWNER/NAME")
+    page_map = data.get("pages")
+    if not isinstance(page_map, dict):
+        errs.append("rules.json: 'pages' must map each page to {\"rules\": true} or "
+                    "{\"rules\": false, \"why\": ...}")
+        page_map = {}
+    for rel, info in page_map.items():
+        if not isinstance(info, dict) or not isinstance(info.get("rules"), bool):
+            errs.append(f"pages: {rel}: 'rules' must be true or false")
+        elif not info["rules"] and not str(info.get("why", "")).strip():
+            errs.append(f"pages: {rel}: a page without rules needs a 'why'")
+    for i, ex in enumerate(data.get("not_rules", [])):
+        if not isinstance(ex, dict) or not all(isinstance(ex.get(k), str) and ex[k].strip()
+                                               for k in ("file", "heading", "why")):
+            errs.append(f"not_rules #{i}: needs a file, a heading, and a why")
     seen = set()
     for i, rule in enumerate(data.get("rules", [])):
         rid = rule.get("id")
@@ -179,15 +197,44 @@ def heading_before(lines, i):
     return lines[j] if j >= 0 else ""
 
 
+HEADING_RE = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
+FENCE_RE = re.compile(r"^\s{0,3}(`{3,}|~{3,})")
+
+
 def is_heading(line, heading):
-    return re.match(r"^#{1,6} ", line) is not None and line.split(" ", 1)[1].strip() == heading
+    m = HEADING_RE.match(line)
+    return m is not None and m.group(2) == heading
+
+
+def headings(lines):
+    """[(line index, text)] of the section headings (level 2 to 6) of a page. A heading in a
+    code fence, such as a template, is not a section of the page."""
+    out, fence = [], None
+    for i, line in enumerate(lines):
+        f = FENCE_RE.match(line)
+        if f:
+            mark = f.group(1)
+            if fence is None:
+                fence = mark
+            elif mark[0] == fence[0] and len(mark) >= len(fence):
+                fence = None
+            continue
+        m = HEADING_RE.match(line) if fence is None else None
+        if m and len(m.group(1)) >= 2:
+            out.append((i, m.group(2)))
+    return out
+
+
+SKIP_DIRS = {"vendor", "node_modules"}
 
 
 def pages(root):
-    out = sorted(f for f in os.listdir(root) if f.endswith(".md"))
-    for sub, _, files in os.walk(os.path.join(root, "docs")):
-        out += sorted(os.path.relpath(os.path.join(sub, f), root) for f in files if f.endswith(".md"))
-    return out
+    """Every Markdown page of the repo, outside hidden, underscore, and vendor folders."""
+    out = []
+    for sub, dirs, files in os.walk(root):
+        dirs[:] = [d for d in dirs if not d.startswith((".", "_")) and d not in SKIP_DIRS]
+        out += [os.path.relpath(os.path.join(sub, f), root) for f in files if f.endswith(".md")]
+    return sorted(out)
 
 
 def read(root, rel):
@@ -225,12 +272,14 @@ def check(root=ROOT):
                             f"its heading '{rule['heading']}'")
             if lines[start:end + 1] != block(rule, home):
                 errs.append(f"{rel}:{start + 1}: rule note {rid} is stale; run scripts/rules.py render")
+    all_pages = pages(root)
     for rid, rule in by_id.items():
-        if rid not in placed and rule["file"] in pages(root):
+        if rid not in placed and rule["file"] in all_pages:
             errs.append(f"{rule['file']}: rule {rid} has no note under '{rule['heading']}'; "
                         "run scripts/rules.py render")
-        elif rule["file"] not in pages(root):
+        elif rule["file"] not in all_pages:
             errs.append(f"rule {rid}: page {rule['file']} does not exist")
+    errs += coverage(root, data)
     try:
         idx = read(root, INDEX)
         s, e = idx.index(INDEX_START), idx.index(INDEX_END)
@@ -238,6 +287,46 @@ def check(root=ROOT):
             errs.append(f"{INDEX}: the rule table is stale; run scripts/rules.py render")
     except (OSError, ValueError):
         errs.append(f"{INDEX}: needs the {INDEX_START} and {INDEX_END} markers")
+    return errs
+
+
+def coverage(root, data):
+    """Every page is classified, and every section heading of a rule page is a rule or is in
+    not_rules with a reason. Then a new rule cannot skip rules.json."""
+    errs = []
+    all_pages = pages(root)
+    page_map = data["pages"]
+    for rel in all_pages:
+        if rel not in page_map:
+            errs.append(f"{rel}: page is not in the 'pages' of rules.json; "
+                        "say if it holds rules")
+    for rel in page_map:
+        if rel not in all_pages:
+            errs.append(f"pages: {rel} does not exist")
+    rule_pages = {rel for rel, info in page_map.items() if info["rules"] and rel in all_pages}
+    rules_at = {}
+    for rule in data["rules"]:
+        rules_at.setdefault(rule["file"], set()).add(rule["heading"])
+        if rule["file"] in page_map and not page_map[rule["file"]]["rules"]:
+            errs.append(f"rule {rule['id']}: page {rule['file']} is marked as a page without rules")
+    skip_at = {}
+    for ex in data.get("not_rules", []):
+        skip_at.setdefault(ex["file"], set()).add(ex["heading"])
+        if ex["file"] not in rule_pages:
+            errs.append(f"not_rules: {ex['file']} is not a rule page")
+    for rel in sorted(rule_pages):
+        found = [h for _, h in headings(read(root, rel))]
+        rule_h, skip_h = rules_at.get(rel, set()), skip_at.get(rel, set())
+        for h in found:
+            if h in rule_h and h in skip_h:
+                errs.append(f"{rel}: heading '{h}' is both a rule and in not_rules")
+            elif h not in rule_h and h not in skip_h:
+                errs.append(f"{rel}: heading '{h}' is not a rule in rules.json and not in "
+                            "not_rules; add the rule with its reason, or say why it is not a rule")
+            if h in rule_h and found.count(h) > 1:
+                errs.append(f"{rel}: rule heading '{h}' is there {found.count(h)} times")
+        for h in sorted(skip_h - set(found)):
+            errs.append(f"not_rules: {rel} has no heading '{h}'")
     return errs
 
 
@@ -260,7 +349,7 @@ def render(root=ROOT):
             if start < len(lines) and not lines[start].strip() and start > 0 and not lines[start - 1].strip():
                 del lines[start]
         for rule in [r for r in data["rules"] if r["file"] == rel]:
-            at = [i for i, line in enumerate(lines) if is_heading(line, rule["heading"])]
+            at = [i for i, h in headings(lines) if h == rule["heading"]]
             if len(at) != 1:
                 errs.append(f"{rel}: heading '{rule['heading']}' of rule {rule['id']} "
                             f"is there {len(at)} times")

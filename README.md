@@ -79,7 +79,7 @@ python3 scripts/rules.py check    # the CI check, with no network
 python3 -m unittest discover -s scripts -p 'test_*.py'
 ```
 
-The check fails when a rule has no reason, when it has neither an implementation nor the AI-enforced mark, or when a note is missing, stale, or not under its heading. The "Rules" workflow runs it on each pull request. `scripts/rules.py states` updates the open or closed state of each reason issue from GitHub.
+The check fails when a rule has no reason, when it has neither an implementation nor the AI-enforced mark, or when a note is missing, stale, or not under its heading. It also fails when a section heading on a rule page is not in rules.json. Each Markdown page is in the `pages` of rules.json, as a page with rules or as a page without rules, with the reason. Each section heading of a rule page is a rule, or it is in `not_rules` with the reason, for example a template or a part of a larger rule. Then a new rule cannot skip the index. The "Rules" workflow runs it on each pull request. `scripts/rules.py states` updates the open or closed state of each reason issue from GitHub.
 
 ## How to adapt it
 
