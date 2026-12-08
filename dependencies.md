@@ -5,15 +5,19 @@ This page tells how to record that one ticket waits on another, what the swarm d
 ## Terms
 
 - **Blocker.** An issue or a pull request that must land first.
-- **Blocked item.** An issue or a pull request that waits on one or more open blockers.
-- **Land.** A blocker lands when its pull request merges to main, or when the blocker issue closes as completed. A blocker that closes as not planned does not land. Then the blocked item needs a new plan (see [When a blocker is canceled](#when-a-blocker-is-canceled)).
+- **Blocked item.** An issue or a pull request that has one or more unlanded blockers.
+- **Land.** A blocker lands when its pull request merges to main, or when the blocker issue closes as completed. Only a landed blocker frees the item.
+- **Unlanded blocker.** A blocker that did not land yet. It is open, or it is dead.
+- **Dead blocker.** A blocker that closed without landing: an issue closed as not planned, or a pull request closed without a merge. A dead blocker never frees the item. The item needs a new plan (see [When a blocker is canceled](#when-a-blocker-is-canceled)).
+
+Every rule on this page tests whether each blocker landed, not whether it is open. A closed blocker is not the same as a landed blocker.
 
 ## Record a dependency
 
 Record each dependency in two places. Do both.
 
 1. **The native relationship.** On the blocked issue, use the GitHub "blocked by" relationship (Relationships, then "Mark as blocked by"). The API is `POST /repos/{owner}/{repo}/issues/{number}/dependencies/blocked_by` with the `issue_id` of the blocker. This relationship is the source of truth. A pull request uses the relationship of the issue that it closes. When the pull request itself is the blocker or the blocked item, put the relationship on the pull request too.
-2. **The `blocked` label.** Put the `blocked` label on the blocked issue and on its pull request, if it has one. The label lets a person see the hold on the board. It is not the source of truth: automation skips an item with an open native blocker, also when the label is missing.
+2. **The `blocked` label.** Put the `blocked` label on the blocked issue and on its pull request, if it has one. The label lets a person see the hold on the board. It is not the source of truth: automation skips an item with an unlanded native blocker, also when the label is missing.
 
 Do not write "Depends on #N", "Needs #N", or "after #N" in a comment or in the body to record a dependency. Automation does not read those words. Prose can explain why the item waits, but the relationship records it. The older `Blocked by: owner/repo#N` lines are a fallback that automation still reads. Use them only when the native relationship cannot be set (see [Cross-repository blockers](#cross-repository-blockers)).
 
@@ -21,7 +25,7 @@ When a worker, the manager agent, or the coordinator finds a new dependency, tha
 
 ## The Blocked column
 
-The Blocked column holds the cards that wait only on tickets that did not land yet. It holds issues and pull requests. Each card in it has at least one open native blocker and the `blocked` label.
+The Blocked column holds the cards that wait only on tickets that did not land yet. It holds issues and pull requests. Each card in it has at least one open native blocker and the `blocked` label. A card with a dead blocker does not stay in Blocked: it goes to the replanning path.
 
 - A card that waits on a person goes to Needs Input or Triage, not to Blocked.
 - A card that waits on the environment, for example on missing configuration or a service that staging does not have, goes to Needs Input. See [Blocked work](workflow.md#blocked-work).
@@ -31,9 +35,9 @@ The Blocked column was formerly named Parked. The board option id did not change
 
 ## What a blocked card does
 
-A blocked card never starts. The fill and the pull that start workers skip each issue that has an open native blocker. They skip it also when the `blocked` label is missing, and also when its card is in Backlog or Active by mistake. No worker, no draft pull request, and no new-work slot goes to it.
+A blocked card never starts. The fill and the pull that start workers skip each issue that has an unlanded native blocker, open or dead. They skip it also when the `blocked` label is missing, and also when its card is in Backlog or Active by mistake. No worker, no draft pull request, and no new-work slot goes to it.
 
-The merge gates skip a blocked card. The Staging pull does not take a pull request that has an open blocker, except in the stacked case below. The manager agent does not merge a pull request to main while one of its blockers is open. The swarm does not run tests, build pre-staging, or deploy for a blocked card.
+The merge gates skip a blocked card. The Staging pull does not take a pull request that has an unlanded blocker, except in the stacked case below. The manager agent does not merge a pull request to main until each of its blockers landed. The swarm does not run tests, build pre-staging, or deploy for a blocked card.
 
 A blocked card does not count as a stall. The periodic scan does not nudge it and does not report it as waiting on the human.
 
@@ -65,15 +69,22 @@ A worker that finds a dependency before its change is finished makes a start hol
 When an issue or a pull request lands, the unblock step runs. The merge event or the close event starts it. A periodic sweep runs the same step as a backstop, for an event that was lost.
 
 1. **Find what the landed item unblocks.** Read the reverse relationship (`GET /repos/{owner}/{repo}/issues/{number}/dependencies/blocking`) of the merged pull request and of each issue that it closes. Also find the fallback `Blocked by:` lines that name them. Only these items are checked again.
-2. **Check each one for remaining blockers.** Read its native `blocked_by` list, in every repository, and its fallback lines. If one blocker is still open, nothing changes. The item stays blocked.
-3. **Lift the hold when none are left.** Remove the `blocked` label from the issue and from its pull request. Post one lift comment that names the blocker that landed last.
+2. **Check that each blocker landed.** Read its native `blocked_by` list, in every repository, and its fallback lines. For each blocker, check that it landed: a merged pull request, or an issue closed as completed. Do not count a closed blocker as landed. If one blocker is still open, nothing changes, and the item stays blocked. If one blocker is dead, do not lift the hold. Send the item to the replanning path in [When a blocker is canceled](#when-a-blocker-is-canceled).
+3. **Lift the hold only when every blocker landed.** Remove the `blocked` label from the issue and from its pull request. Post one lift comment that names the blocker that landed last.
 4. **Resume the normal flow.** A start hold moves from Blocked to Backlog (an issue with no pull request) or to In Progress (a pull request). A Backlog issue is then eligible for the pull, the same as any other Backlog issue. A pull request in In Progress resumes its parked worker session, and the coordinator rebases the branch on main first if that is necessary. A merge hold gets the final-check wake in its column.
 
-The step is idempotent. If it runs again for the same merge, it finds no new work. A card whose blockers all landed, but that still has the label or is still in Blocked, is a stall. The periodic scan fixes it in the same run.
+The step is idempotent. If it runs again for the same merge, it finds no new work. The result does not depend on the order of the events: a merge that is seen before the close of a dead blocker still finds the dead blocker in step 2. A card whose blockers all landed, but that still has the label or is still in Blocked, is a stall. The periodic scan fixes it in the same run. A card with a dead blocker is never lifted by the scan. If it is still held, the scan sends it to the replanning path.
 
 ### When a blocker is canceled
 
-A blocker that closes as not planned does not lift the hold. The blocked item needs a new plan, and that is a decision. The coordinator removes the dead relationship, writes a comment, and moves the issue to Triage, or the pull request to Needs Input, with the question.
+A dead blocker does not lift the hold. A blocker that closes as not planned, or a pull request that closes without a merge, is dead. The blocked item needs a new plan, and that is a decision for the human or the manager agent. The close event of the blocker, the unblock step, or the periodic scan starts the replanning path, whichever sees the dead blocker first. The path does this:
+
+1. It removes the `blocked` label from the item and from its pull request, so that the item is no longer held for automatic resumption.
+2. It keeps the dead relationship. Thus the fill and the pull still skip the item, and the unblock step and the scan cannot lift it.
+3. It writes one comment that names the dead blocker and asks for a new plan.
+4. It moves an issue to Triage, and a pull request to Needs Input as a draft.
+
+The unblock step and the scan act only on items that are held: items with the `blocked` label or in the Blocked column. An item on the replanning path has neither, so they do not touch it. The decision comes from a person: remove the dead relationship, link a new blocker (then the item is blocked again), or close the item. Only after that does the item go back into the normal flow.
 
 ## Cross-repository blockers
 
@@ -100,6 +111,6 @@ When #804 merges, the unblock step reads what #804 blocks and checks #806, #809,
 
 When #411 merges after that, the step checks #806 again. Now no blocker is open. The step removes the label, posts the lift comment, and moves #806 from Blocked to Backlog. The next pull starts a worker for it in the usual way.
 
-When the pull request for #806 merges, the step reads what #806 blocks: #807, #809, and #810. #809 and #810 have no open blocker left, so both lift and go to Backlog. #807 is checked too, and it stays blocked if it still has another open blocker.
+When the pull request for #806 merges, the step reads what #806 blocks: #807, #809, and #810. Every blocker of #809 and #810 has now landed, so both lift and go to Backlog. #807 is checked too, and it stays blocked if another of its blockers did not land.
 
 At no point does a card go to Needs Input, and at no point does a person move a card by hand.

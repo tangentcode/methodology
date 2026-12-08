@@ -195,7 +195,7 @@ Do these checks on the current head each time. A new push resets them. Run the g
 
 ### A. Pre-check, before the first automated review
 
-- [ ] The issue is approved: the manager agent moved it to Backlog, or the human decided it (with a Triage comment, a move to Active, a move to Backlog, or another approval). The issue has no open native blocker, or the change is finished and waits only in a merge hold. See [Start holds and merge holds](dependencies.md#start-holds-and-merge-holds).
+- [ ] The issue is approved: the manager agent moved it to Backlog, or the human decided it (with a Triage comment, a move to Active, a move to Backlog, or another approval). Every native blocker of the issue landed, or the change is finished and waits only in a merge hold. See [Start holds and merge holds](dependencies.md#start-holds-and-merge-holds).
 - [ ] The branch starts from main, and the base of the pull request is main.
 - [ ] The change does what the issue and the brief asked, and nothing more.
 - [ ] The change obeys each choice in the brief.
