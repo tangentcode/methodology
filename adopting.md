@@ -38,9 +38,9 @@ Make one board for the repository. Give it a single-select status field with the
 | Ready | The pull request is on the staging environment. The manager agent of the board reviews it there and merges it to main. A pull request without the `human-review` label comes here from Staging. A pull request with that label comes here when the human moves its card. At most one pull request without the label is in Staging or Ready at a time | ready pull request |
 | Done | The manager agent merged it to main | merged pull request |
 | Canceled | The pull request is closed and not merged | closed pull request |
-| Parked | The draft has real work, but we decided not to merge it yet. This is a hold for a card, not the same as [parking a worker session](workflow.md#park-a-worker-session) | draft pull request |
+| Blocked | The item waits only on other tickets that did not land yet. It has a native "blocked by" relationship and the `blocked` label. It never starts, and the merge gates skip it. This column was formerly named Parked. It is not the same as [parking a worker session](workflow.md#park-a-worker-session). See [dependencies.md](dependencies.md) | issue or draft pull request |
 
-The Staging column was formerly named Pending. The board option id did not change, so no card lost its status. Tools must match the option id, not the name. See [workflow.md](workflow.md#board-columns) for the full meaning of each column.
+The Staging column was formerly named Pending, and the Blocked column was formerly named Parked. The board option ids did not change, so no card lost its status. Tools must match the option id, not the name. See [workflow.md](workflow.md#board-columns) for the full meaning of each column.
 
 Every board has a Triage column, including the board that tracks this methodology. New open issues go in Triage. Triage is also the holding area for tickets that are not yet worked out. Nothing enters Backlog until the ticket is right. The manager agent triages issues that do not have the `human-review` label. An issue with that label stays there until the human reviews the design and moves it to Backlog. Bots must never move it out. An untagged issue stays there when it needs real input from the human, or when it is not yet worked out. A board can start with a smaller set of columns than the table above, but it must still have that Triage column. Finished pull requests that wait on the human stay in Human Review. Other finished pull requests that wait on a merge stay in Ready. Draft pull requests that wait on an answer stay in Needs Input. See [The human-review label: two checkpoints](workflow.md#the-human-review-label-two-checkpoints).
 
@@ -63,8 +63,7 @@ These labels are still in use:
 |---|---|
 | `approved` | The manager agent or the human approved the issue. Workers start only on approved issues. A move to Backlog by the manager agent, or a move to Active, counts as approval. |
 | `work2` | The issue stays in Inbox, even when it has a linked pull request. That pull request still moves through the flow columns, but it does not count toward the Active total. |
-| `parked` | The human stopped the work for now. Do not touch it until he says otherwise. This label is a hold for a card, not a parked worker session. |
-| `blocked` | The item waits on another change or a decision. Name the blocker in a comment. |
+| `blocked` | The item waits on another ticket that did not land. Also set the native "blocked by" relationship to each blocker. The relationship is the source of truth. Put the label on the issue and on its pull request. An item that waits on a decision goes to Triage or Needs Input instead. See [dependencies.md](dependencies.md). |
 | `ui` | The change has an effect that a person can see (UI, rendered images, or video). It needs screenshots or frames. |
 | `needs-decision` | The coordinator asked the human a question and waits for the answer. |
 | `follow-up` | An issue from a review finding or a neighboring case that must be a separate change. |
@@ -127,7 +126,7 @@ For each review finding: the root cause, the neighboring cases, and the tests.
 <command>: <passed>/<total>
 
 ## Blocked on
-<other change, or "nothing">
+<other change, also set as a native "blocked by" relationship, or "nothing">
 
 ## Where to see it
 <the place on staging, the steps to get there, and the staging commit that contains this head>
@@ -196,7 +195,7 @@ Do these checks on the current head each time. A new push resets them. Run the g
 
 ### A. Pre-check, before the first automated review
 
-- [ ] The issue is approved: the manager agent moved it to Backlog, or the human decided it (with a Triage comment, a move to Active, a move to Backlog, or another approval). The issue is not parked.
+- [ ] The issue is approved: the manager agent moved it to Backlog, or the human decided it (with a Triage comment, a move to Active, a move to Backlog, or another approval). The issue has no open native blocker, or the change is finished and waits only in a merge hold. See [Start holds and merge holds](dependencies.md#start-holds-and-merge-holds).
 - [ ] The branch starts from main, and the base of the pull request is main.
 - [ ] The change does what the issue and the brief asked, and nothing more.
 - [ ] The change obeys each choice in the brief.

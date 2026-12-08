@@ -36,7 +36,7 @@ See [roles.md](roles.md).
 Work starts as an issue in Triage. If the issue has the `human-review` label, it stays there until the human reviews the design and moves it to Backlog. Otherwise the manager agent triages it, or writes options when the human must decide. The human decides in a comment, or by a move of the issue to Active or to Backlog. A move to Active, with no comment, is sufficient approval to start the worker. If that issue has open questions, the worker takes the default or recommended answer and states it in the pull request body. The manager agent asks questions on the issue, or it writes a brief and moves the card to Backlog. The coordinator starts a worker agent. The worker makes the branch and pushes a first commit. The coordinator opens a draft pull request against main, with a closing link to the issue. It assigns the issue to the swarm and moves the issue card to Active, or keeps it there. Then the worker continues and pushes tests with the code. The coordinator checks the change. Then the automated reviewer reviews it, for a maximum number of rounds. The worker fixes each finding at its root cause. When the change is clean, the coordinator checks it again. If a person can see the change, the swarm deploys it on a preview site of the real app, checks it there, and takes the screenshots there. Then the pull request waits for the Staging place. One pull request at a time, the swarm runs its tests, merges it into pre-staging, smoke-tests the result, redeploys staging fast, and runs the gate. A pull request with the `human-review` label then goes to Human Review, where the human tests it on staging and approves it by moving its card to Ready. Every other pull request goes straight to Ready. In Ready, the manager agent of the board reviews the change on staging and merges it to main.
 
 
-See [workflow.md](workflow.md) for the board and the full loop. See [review.md](review.md) for review rounds.
+See [workflow.md](workflow.md) for the board and the full loop. See [dependencies.md](dependencies.md) for work that waits on other tickets. See [review.md](review.md) for review rounds.
 
 ## Documents
 
@@ -47,6 +47,7 @@ For a new project, start with [adopting.md](adopting.md).
 | [principles.md](principles.md) | General principles. The first is to optimize for human attention |
 | [roles.md](roles.md) | Who does what, and what each role must not do |
 | [workflow.md](workflow.md) | Triage, the two human-review checkpoints, board columns, the loop, the definitions of ready and done, and incident reports |
+| [dependencies.md](dependencies.md) | How to record that one ticket waits on another, the Blocked column, start holds and merge holds, and the unblock step on merge |
 | [review.md](review.md) | Review layers, the round limit, the root-cause rule, the gate at Staging entry, and Human Review and Ready |
 | [tooling.md](tooling.md) | The coordinator tools that run the loop: events, the tick, the gate commands, the lock, and the API budget |
 | [briefs.md](briefs.md) | The contents of a brief (the manager agent writes it), with a template |

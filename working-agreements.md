@@ -50,7 +50,7 @@ Team-specific title prefixes are in [team-conventions.md](team-conventions.md).
 - One worker, one change, one branch, one pull request. A change is a full issue or a named part of one. You can divide an issue into many pull requests. Each pull request links its issue with `Fixes` or `Part of`. Only one of those pull requests is in a flow column at a time. If a follow-up must run at the same time as the first change, for example to supply evidence, make the follow-up a separate issue.
 - A worker can find and show a real defect near its change. Then it fixes the defect in the same change, with a regression test. The coordinator does not ask the human whether to fix a defect that the worker showed.
 - Ideas that are not related to the change become new issues in Triage. The manager agent triages them there, except an issue with the `human-review` label, which stays in Triage until the human reviews the design and moves it to Backlog. When the issue needs a decision of the human, the human decides in a comment or by a move to Active or to Backlog, before a worker starts. See [The human-review label: two checkpoints](workflow.md#the-human-review-label-two-checkpoints).
-- Items that the human put in the Parked column stay there until he says otherwise. That column is a hold for a card. It is not the same as parking a worker session. See [Park a worker session](workflow.md#park-a-worker-session).
+- A card that waits only on other tickets goes to the Blocked column, with a native "blocked by" relationship and the `blocked` label. It does not go to Needs Input. It stays in Blocked until its last blocker lands. The Blocked column is not the same as parking a worker session. See [dependencies.md](dependencies.md) and [Park a worker session](workflow.md#park-a-worker-session).
 
 ## Sessions and machines
 
@@ -75,7 +75,7 @@ This rule is from the maintainer, 2026-11-15 4:40 AM ET: "Idle agents should be 
 - A parked worker session does not count toward the Claude cap. Only a live agent process counts. For stall and sanity checks, a parked session that can be resumed counts as a live worker. Only an In Progress pull request with no live process and no parked session is an orphan.
 - Resume the agent later in the same window: `claude --resume <session>`, or `claude --continue` when the session identifier is not known. Resume it before any relay, and before or when the card moves back to In Progress.
 
-We also call this step "parking a worker session". A parked worker session is an agent that exited with `/exit` and that has its window, its saved session, and its worktree. This is not the Parked column or the `parked` label, which were holds for cards. That kind of card parking is retired.
+We also call this step "parking a worker session". A parked worker session is an agent that exited with `/exit` and that has its window, its saved session, and its worktree. This is not the Blocked column, which was formerly named Parked, and it is not the retired `parked` label.
 
 Send `/exit` only when these three conditions are true:
 
@@ -89,7 +89,7 @@ An agent that writes, tests, or waits at a permission prompt is not idle. Do not
 
 Before you close an agent, record it in a registry. Keep these items: the saved session identifier, the window, the worktree, the branch, the pull request, the last pushed head, the idle time, and the resume command. Resume is one command. It starts the saved session again in the same window and worktree, inside the limit. The start tool must not start a new session by mistake.
 
-Automation resumes a parked worker session before it relays anything to the worker, and before or when the card moves back to In Progress. Examples of a relay are review findings, more changes, conflicts, or a comment that needs an action. If the Claude cap is full or memory is low, the resume waits in a queue until there is space. When you park a worker session, you do not put its card in the Parked column, and you do not cancel its issue.
+Automation resumes a parked worker session before it relays anything to the worker, and before or when the card moves back to In Progress. Examples of a relay are review findings, more changes, conflicts, or a comment that needs an action. If the Claude cap is full or memory is low, the resume waits in a queue until there is space. When you park a worker session, you do not put its card in the Blocked column, and you do not cancel its issue.
 
 ## Records
 
