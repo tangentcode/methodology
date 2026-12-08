@@ -14,7 +14,7 @@ Before you set up anything, agree on these items with the human. Write the answe
 - [ ] Workers end each turn with one status line that a scan can read. The line tells one of these: finished and waiting for review, waiting on the human for a named item, or continuing. A worker that waits on the human for one part tells which other parts can go to review now.
 - [ ] The maximum number of review rounds. It is ten, unless the human says otherwise.
 - [ ] Who the ops agent is, for root-level changes.
-- [ ] Who the manager agent is for this board (product decisions, Triage, briefs, and the review and merge of Ready pull requests).
+- [ ] Who the manager agent is for this board (product decisions, Triage, briefs, and the review and merge of Ready pull requests). Then set up its hooks, config, and scripts with [board-manager-setup.md](board-manager-setup.md).
 - [ ] Which test commands are "the full suite" for each component.
 
 Edit [team-conventions.md](team-conventions.md) so that it records the names and coding customs of this team, not those of the original team.

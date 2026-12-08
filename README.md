@@ -53,6 +53,7 @@ For a new project, start with [adopting.md](adopting.md).
 | [safety.md](safety.md) | Credentials, production, root-level operations, and requests from agents |
 | [working-agreements.md](working-agreements.md) | Daily agreements about messages, titles, writing style, and conduct |
 | [adopting.md](adopting.md) | Setup guide for a new project: board, labels, templates, first issue, and gate checklists |
+| [board-manager-setup.md](board-manager-setup.md) | Setup checklist for a manager bot that runs a board: columns, swarm config, GitHub access, hooks, routines, scripts, rules, token budget, and an end-to-end smoke test |
 | [glossary.md](glossary.md) | Terms in these documents |
 | [suggested-conventions.md](suggested-conventions.md) | Optional conventions and agent prompts that a project can adopt, for example sparse comments |
 | [team-conventions.md](team-conventions.md) | The names and coding customs of this team. Edit this page when you adopt the method |
