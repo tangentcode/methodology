@@ -146,7 +146,7 @@ A hook is a webhook routine of the manager bot: a URL that the bot's host runs w
   | Event | When | Body |
   |---|---|---|
   | `needs-input` | A worker asked a question that only a person can answer | the repository, the pull request, the question, and the time |
-  | `exception` | A check failed in a way that needs judgment: a merge refused for a reason that is not a wait, a `hold_merge` repository, or a launch or cleanup step that failed | the repository, the pull request, the head, and the reasons |
+  | `exception` | A check failed in a way that needs judgment: a merge refused for a reason that is not a wait (see the outcome table of [the merge pass](#6-scripts-the-manager-relies-on)), a `hold_merge` repository, or a launch or cleanup step that failed | the repository, the pull request, the head, and the reasons |
   | blocker lifted | Every blocker of a `blocked` item closed, so the item can get its final check and merge | the repository and the number |
 
   Events that do **not** go to the manager hook: `done` reports and Ready entries. A plain script handles those: the merge pass in [Scripts](#6-scripts-the-manager-relies-on). It uses no AI tokens. A Ready card that the merge pass cannot merge becomes an `exception`.
@@ -209,11 +209,18 @@ A script does each mechanical step. A script is fast, repeatable, and costs no A
   3. The required CI passed on that head. A skipped or canceled run does not count.
   4. The pull request merges cleanly with the current main.
   5. The body names the issues it closes.
-  6. It does not have the `blocked` label, and its repository is not in `hold_merge`.
-  7. It is not stacked on unmerged work. A stacked pull request names its base in a banner, and its head contains the commits of the base. If the banner names an open base, or the head contains the commits of another open pull request in Human Review or Ready, it waits in Ready until the base merged to main.
-  8. A check of the final review that a script cannot do, such as the `## Variants` rows of a parser, tree, or media change, goes to the manager agent as an `exception` before the merge.
+  6. It does not have the `blocked` label.
+  7. Its repository is not in `hold_merge`.
+  8. It is not stacked on unmerged work. A stacked pull request names its base in a banner, and its head contains the commits of the base. If the banner names an open base, or the head contains the commits of another open pull request in Human Review or Ready, it waits in Ready until the base merged to main.
+  9. A check of the final review that a script cannot do, such as the `## Variants` rows of a parser, tree, or media change, goes to the manager agent as an `exception` before the merge.
 
-  When every check passes, it merges with a merge commit pinned to that head, moves the cards to Done, and rechecks the other Ready pull requests against the new main. A pull request that fails one of checks 2 to 7 stays in Ready with the reason in the log and on the card. A failure that is not a wait becomes an `exception`.
+  When every check passes, it merges with a merge commit pinned to that head, moves the cards to Done, and rechecks the other Ready pull requests against the new main. Each failed check has one outcome, and the reason goes in the log and on the card:
+
+  | Outcome | Checks | Hook |
+  |---|---|---|
+  | Wait in Ready | Required CI still runs (3), the `blocked` label (6), an open stacked base (8) | None. The pass tries again later. A lifted `blocked` hold sends the blocker-lifted wake |
+  | Back to In Progress | A changed head (1), a conflict with main (4) | None. The coordinator relays the reason to the worker |
+  | `exception` | A review that is not clean or an open thread (2), failed CI (3), no closing link (5), a `hold_merge` repository (7), a judgment check (9) | The manager hook, once per pull request and head |
   - Why: a merge after a clean review is mechanical. An AI turn for each merge costs tokens and is slower. The manager agent gets only the failures that need judgment.
   - Verify: the [smoke test](#9-verify-the-board-end-to-end) merges the test pull request with no manager hook call. For the stacked check, put a test base pull request in Human Review and a pull request stacked on it in Ready. The merge pass must not merge the stacked one. After the base merges, it may. For the head check, push a new commit to a test pull request in Ready, and let its review and CI pass. The merge pass must not merge it, and the card goes to In Progress.
   - If missing: each merge costs a bot turn, and merges stop when the bot is out of tokens. A merge pass with no stacked check merges the changes of a base that the human did not approve yet, because the stacked head contains them and merges cleanly with main. A merge pass that checks only the reviewed head merges a head that never passed staging, and that the human never saw. In the original team, platform merges stopped while this script was not yet in place. See [tangentswarm #414](https://github.com/tangentcode/tangentswarm/issues/414).
@@ -278,7 +285,8 @@ Do this smoke test on each new board, and again after each change to the hooks. 
   7. The worker session is parked or closed, and its worktree is removed.
 - [ ] **Each hook fires once.**
   - Make the test worker ask one question with its needs-input tool. The manager hook fires once with `needs-input`. Answer it on the pull request. The worker resumes once.
-  - Make one check fail on purpose, for example add the `blocked` label before the merge pass. The manager hook fires once with `exception`. Remove the label.
+  - Make one exception check fail on purpose: remove the closing link from the body of a test pull request before it enters Ready. The manager hook fires once with `exception`, and there is no merge. Put the link back.
+  - Make one wait check fail: add the `blocked` label to a test pull request in Ready, with a comment that names a test blocker. The merge pass does not merge it, and the manager hook does not fire. Close the blocker. The manager hook fires once with the blocker-lifted wake, and the merge pass merges it.
   - Make a CI run fail on a watched scratch branch. The CI routine fires once.
   - Push a new commit to a test pull request while it is in Ready. The merge pass does not merge it, and the card goes to In Progress.
   - Put a second test pull request, stacked on the first, in Ready while the first is still in Human Review. The merge pass does not merge it, and no hook fires for the wait. Approve the first, and the merge pass merges both in order.
