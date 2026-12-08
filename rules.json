@@ -9,6 +9,10 @@
       "rules": false,
       "why": "A setup guide for a new project; the rules it applies are on the rule pages."
     },
+    "board-manager-setup.md": {
+      "rules": false,
+      "why": "A setup checklist for the manager bot of a board; the rules it lists link to the rule pages."
+    },
     "briefs.md": {
       "rules": true
     },
