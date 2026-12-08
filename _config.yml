@@ -38,6 +38,7 @@ nav:
   - { file: adopting.md, label: Adopting }
   - { file: board-manager-setup.md, label: Board manager setup }
   - { file: glossary.md, label: Glossary }
+  - { file: rules.md, label: Rules }
   - { file: suggested-conventions.md, label: Suggested conventions }
   - { file: team-conventions.md, label: Team conventions }
   - { file: changelog.md, label: Changelog }

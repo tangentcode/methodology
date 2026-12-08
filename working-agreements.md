@@ -2,6 +2,10 @@
 
 ## Messages
 
+<!-- rule:wa-messages -->
+<div class="rule-note" id="rule-wa-messages"><a class="rule-id" href="#rule-wa-messages">wa-messages</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/115" title="Reason">Reason #115</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
+
 - Send a message only when a person must act or decide. Do not send acknowledgements. Do not repeat a report.
 - Do not send a status update that only repeats the board. The human works from the board. See [All bots](roles.md#all-bots).
 - Give the result first. Put the details after it.
@@ -11,6 +15,10 @@
 
 ## Writing style
 
+<!-- rule:wa-writing-style -->
+<div class="rule-note" id="rule-wa-writing-style"><a class="rule-id" href="#rule-wa-writing-style">wa-writing-style</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/322" title="Reason">Reason #322</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
+
 Use this style in all chats, issues, pull request descriptions, commit messages, briefs, and documents:
 
 - Follow ASD-STE100 (Simplified Technical English).
@@ -18,6 +26,10 @@ Use this style in all chats, issues, pull request descriptions, commit messages,
 - Use ASCII characters only. Do not use emojis, Unicode symbols, smart quotes, or long dashes. Use a straight quote (' or ") and a hyphen (-).
 
 ## Issue and pull request titles
+
+<!-- rule:wa-titles -->
+<div class="rule-note" id="rule-wa-titles"><a class="rule-id" href="#rule-wa-titles">wa-titles</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/76" title="Reason">Reason #76</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
 
 A feature request title says what the thing should do. Example: "PTW mouse back button should undo the last annotation while dictating".
 
@@ -47,12 +59,20 @@ Team-specific title prefixes are in [team-conventions.md](team-conventions.md).
 
 ## Scope
 
+<!-- rule:wa-scope -->
+<div class="rule-note" id="rule-wa-scope"><a class="rule-id" href="#rule-wa-scope">wa-scope</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/317" title="Reason">Reason #317</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
+
 - One worker, one change, one branch, one pull request. A change is a full issue or a named part of one. You can divide an issue into many pull requests. Each pull request links its issue with `Fixes` or `Part of`. Only one of those pull requests is in a flow column at a time. If a follow-up must run at the same time as the first change, for example to supply evidence, make the follow-up a separate issue.
 - A worker can find and show a real defect near its change. Then it fixes the defect in the same change, with a regression test. The coordinator does not ask the human whether to fix a defect that the worker showed.
 - Ideas that are not related to the change become new issues in Triage. The manager agent triages them there, except an issue with the `human-review` label, which stays in Triage until the human reviews the design and moves it to Backlog. When the issue needs a decision of the human, the human decides in a comment or by a move to Active or to Backlog, before a worker starts. See [The human-review label: two checkpoints](workflow.md#the-human-review-label-two-checkpoints).
 - A card that waits only on other tickets goes to the Blocked column, with a native "blocked by" relationship and the `blocked` label. It does not go to Needs Input. It stays in Blocked until its last blocker lands. The Blocked column is not the same as parking a worker session. See [dependencies.md](dependencies.md) and [Park a worker session](workflow.md#park-a-worker-session).
 
 ## Sessions and machines
+
+<!-- rule:wa-sessions -->
+<div class="rule-note" id="rule-wa-sessions"><a class="rule-id" href="#rule-wa-sessions">wa-sessions</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/317" title="Reason">Reason #317</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
 
 - Do not close or stop worker sessions without the approval of the maintainer. The only exception is an idle agent: close it with `/exit`, as "Close idle agents with /exit" below tells. Never kill a worker window or its processes.
 - Keep temporary files in the directory of the worker, not in a shared temporary directory.
@@ -61,11 +81,19 @@ Team-specific title prefixes are in [team-conventions.md](team-conventions.md).
 
 ### Resource limits for workers
 
+<!-- rule:wa-resource-limits -->
+<div class="rule-note" id="rule-wa-resource-limits"><a class="rule-id" href="#rule-wa-resource-limits">wa-resource-limits</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/320" title="Reason">Reason #320</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
+
 Each worker agent and each test run on the shared build machine starts inside its own cgroup slice. The slice has a limit for memory and CPU. The start tools apply the limit automatically. Apply the limit to the command inside the terminal pane, not to the terminal client. A limit on the client only does not apply to the process that the terminal server starts.
 
 There is no fixed maximum number of workers. Look at the free resources before you start more workers. When you report a resource problem, give numbers: memory use and limit of the slice, swap use, available memory, CPU use, and system load. Local tests also use the two-slot throttle and the targeted-test rules in [review.md](review.md).
 
 ### Close idle agents with /exit
+
+<!-- rule:wa-exit-idle -->
+<div class="rule-note" id="rule-wa-exit-idle"><a class="rule-id" href="#rule-wa-exit-idle">wa-exit-idle</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/80" title="Reason">Reason #80</a> <a class="rule-impl octicon-code" href="https://github.com/tangentcode/tangentswarm/blob/5faa880d7902f8266e07ad7c9a1f12a497228fed/tangentswarm/sweep.py#L146" title="Implementation">sweep.py:146</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
 
 This rule is from the maintainer, 2026-11-15 4:40 AM ET: "Idle agents should be closed with /exit ... We can always resume them. (Close the agent not the tmux window)". It replaces the earlier rule that stopped idle workers only when memory was low. On 2026-12-05, 9:24 PM ET, the maintainer made the board event the step that parks the session: when the card leaves In Progress, the swarm parks the worker session at once. A 5-minute idle timer is only a backup. See [Park a worker session](workflow.md#park-a-worker-session).
 
@@ -92,6 +120,10 @@ Before you close an agent, record it in a registry. Keep these items: the saved 
 Automation resumes a parked worker session before it relays anything to the worker, and before or when the card moves back to In Progress. Examples of a relay are review findings, more changes, conflicts, or a comment that needs an action. If the Claude cap is full or memory is low, the resume waits in a queue until there is space. When you park a worker session, you do not put its card in the Blocked column, and you do not cancel its issue.
 
 ## Records
+
+<!-- rule:wa-records -->
+<div class="rule-note" id="rule-wa-records"><a class="rule-id" href="#rule-wa-records">wa-records</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/317" title="Reason">Reason #317</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
 
 - Record each decision that the coordinator makes without the human: what, why, and the evidence. The human must be able to audit a run that had no supervision.
 - Report times in the time zone of the human.

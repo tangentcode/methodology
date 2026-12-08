@@ -2,6 +2,10 @@
 
 ## Human owner
 
+<!-- rule:roles-human-owner -->
+<div class="rule-note" id="rule-roles-human-owner"><a class="rule-id" href="#rule-roles-human-owner">roles-human-owner</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/317" title="Reason">Reason #317</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
+
 The human owner is the only person who can approve a change in Human Review (by moving its card to Ready), deploy to production, and decide a question about product direction, spending money, or a security trade-off. The human also reviews the design of each issue with the `human-review` label while it is in Triage. The manager agent triages and approves the other new work.
 
 - Reviews the design of each issue with the `human-review` label while it is in Triage, and moves it to Backlog when the design is right. May also remove the label then, so the implementation does not stop in Human Review. See [The human-review label: two checkpoints](workflow.md#the-human-review-label-two-checkpoints).
@@ -13,6 +17,10 @@ The human owner is the only person who can approve a change in Human Review (by 
 - Signs in to services himself and types his own passwords.
 
 ## Manager agent
+
+<!-- rule:roles-manager-agent -->
+<div class="rule-note" id="rule-roles-manager-agent"><a class="rule-id" href="#rule-roles-manager-agent">roles-manager-agent</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/tangentswarm/issues/191" title="Reason">Reason tangentswarm#191</a> <a class="rule-impl octicon-code" href="https://github.com/tangentcode/tangentswarm/blob/5faa880d7902f8266e07ad7c9a1f12a497228fed/tangentswarm/readymerge.py#L305" title="Implementation">readymerge.py:305</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
 
 The manager agent is the AI agent assigned to run one board or product. This role was previously called owner bot. It owns the product decisions for its board. It does not write the product code. Each board has one manager agent. For example, MethBot is the manager agent for the methodology board (Project 6), and minbot is the manager agent for the platform board. A later board, such as a Bex board or an Implish board, also has one manager agent.
 
@@ -31,6 +39,10 @@ On Project 6 (the methodology and tangentswarm boards), the manager agent is Met
 To give a board to a new manager agent, follow the checklist in [board-manager-setup.md](board-manager-setup.md). It lists the hooks, config, scripts, and rules that the manager agent needs.
 
 ## Coordinator bot
+
+<!-- rule:roles-coordinator -->
+<div class="rule-note" id="rule-roles-coordinator"><a class="rule-id" href="#rule-roles-coordinator">roles-coordinator</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/317" title="Reason">Reason #317</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
 
 The coordinator runs the pull request loop and keeps the board correct. It does not write the product code. It does not make product choices. Product choices belong to the manager agent.
 
@@ -60,6 +72,10 @@ The coordinator must not merge to main, deploy to production, commit or push cod
 
 ## Worker agents
 
+<!-- rule:roles-workers -->
+<div class="rule-note" id="rule-roles-workers"><a class="rule-id" href="#rule-roles-workers">roles-workers</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/317" title="Reason">Reason #317</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
+
 A worker agent is a coding agent in a terminal session. Each worker owns exactly one change.
 
 - Works in its own checkout, on a branch from the latest main.
@@ -73,12 +89,24 @@ A worker must not merge, deploy, change the staging branch, change running servi
 
 ## Automated reviewer
 
+<!-- rule:roles-automated-reviewer -->
+<div class="rule-note" id="rule-roles-automated-reviewer"><a class="rule-id" href="#rule-roles-automated-reviewer">roles-automated-reviewer</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/317" title="Reason">Reason #317</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
+
 The automated reviewer reads a pull request when the coordinator asks. It writes findings with a priority. In this method, P1 is a defect that you must fix. P2 is a defect that you must fix before the pull request goes to staging. Lower priorities are advice only.
 
 ## Ops agent
 
+<!-- rule:roles-ops-agent -->
+<div class="rule-note" id="rule-roles-ops-agent"><a class="rule-id" href="#rule-roles-ops-agent">roles-ops-agent</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/317" title="Reason">Reason #317</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
+
 One agent makes root-level changes on shared machines. Examples are system services, web server configuration, and other changes that need administrator rights. Other agents ask the ops agent. They do not increase their own access.
 
 ## All bots
+
+<!-- rule:roles-all-bots -->
+<div class="rule-note" id="rule-roles-all-bots"><a class="rule-id" href="#rule-roles-all-bots">roles-all-bots</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/114" title="Reason">Reason #114</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
 
 The human works from the board. A bot must not send a status message or a long report that only repeats what the board already shows: the column of a card, a card move, a pull request that is open, in review, on staging, or merged, or a list of the cards in a column. The human can see these on the board. A message to the human must add something that the board does not show, such as a decision that the human must make, a failure that the human must act on, or a result that is not on the board. Then keep it short and link the card. This rule applies to the manager agent, the coordinator bot, and the worker agents.

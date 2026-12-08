@@ -58,7 +58,28 @@ For a new project, start with [adopting.md](adopting.md).
 | [glossary.md](glossary.md) | Terms in these documents |
 | [suggested-conventions.md](suggested-conventions.md) | Optional conventions and agent prompts that a project can adopt, for example sparse comments |
 | [team-conventions.md](team-conventions.md) | The names and coding customs of this team. Edit this page when you adopt the method |
+| [rules.md](rules.md) | Every rule with its id, its reason, its implementation, and the AI-enforced mark. The source is [rules.json](rules.json) |
 | [changelog.md](changelog.md) | Every change to these documents, newest first, with a link to its pull request |
+
+## Rule links
+
+Each rule of the method says why it exists and where it is implemented. Then another agent can understand the method and run it without the original team.
+
+- **Stable id and anchor.** Each rule has an id such as `review-round-limit`. Its anchor is `#rule-<id>` on its page, for example [review.md#rule-review-round-limit](review.md#rule-review-round-limit).
+- **Reason.** Each rule links the issue that tells why the rule exists, with the GitHub issue icon (open or closed) and its number. When no issue was found, a record issue gives the decision and its date, or says that the origin cannot be found.
+- **Implementation.** A rule links the pull request that implemented it (merge icon), or a permalink to the file and line in tangentswarm that enforces it (code icon).
+- **AI-enforced.** A rule that no code enforces in full has the AI-enforced badge: an AI that reads these documents enforces it. Each of these rules is a candidate for a plain script.
+- **Index.** [rules.json](rules.json) is the source and the machine-readable index: the id, page, heading, one-line text, reason, implementation, and `ai_enforced` of each rule. An agent can load it directly. [rules.md](rules.md) shows the same data as a table.
+
+The notes under the headings and the table in rules.md are generated. Do not edit them by hand. To add or change a rule, edit rules.json, then run these commands:
+
+```sh
+python3 scripts/rules.py render   # write the notes and the rules.md table
+python3 scripts/rules.py check    # the CI check, with no network
+python3 -m unittest discover -s scripts -p 'test_*.py'
+```
+
+The check fails when a rule has no reason, when it has neither an implementation nor the AI-enforced mark, or when a note is missing, stale, or not under its heading. The "Rules" workflow runs it on each pull request. `scripts/rules.py states` updates the open or closed state of each reason issue from GitHub.
 
 ## How to adapt it
 

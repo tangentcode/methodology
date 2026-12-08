@@ -4,9 +4,17 @@ A brief is the written instruction of the manager agent to one worker agent for 
 
 ## One concern for each pull request
 
+<!-- rule:briefs-one-concern -->
+<div class="rule-note" id="rule-briefs-one-concern"><a class="rule-id" href="#rule-briefs-one-concern">briefs-one-concern</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/85" title="Reason">Reason #85</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
+
 A brief asks for one concern. If an issue holds a batch of unrelated changes, split it into separate issues before the worker starts. A large pull request gets its findings over many review rounds (see [Recurring finding classes](review.md#recurring-finding-classes)).
 
 ## The contents of a brief
+
+<!-- rule:briefs-contents -->
+<div class="rule-note" id="rule-briefs-contents"><a class="rule-id" href="#rule-briefs-contents">briefs-contents</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/317" title="Reason">Reason #317</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
 
 - **Base.** The branch name. The branch starts from the latest main, and the pull request targets main. The worker makes and pushes a first commit, and then stops. The coordinator opens the draft pull request, with a closing link to the issue, before the worker continues.
 - **Where.** The files and modules that the change touches. Also any nearby code that the worker must not use again or change.
@@ -22,6 +30,10 @@ A brief asks for one concern. If an issue holds a batch of unrelated changes, sp
 - **Reports.** What to report, and when.
 
 ## Variants for parser, tree, and media changes
+
+<!-- rule:briefs-variants -->
+<div class="rule-note" id="rule-briefs-variants"><a class="rule-id" href="#rule-briefs-variants">briefs-variants</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/140" title="Reason">Reason #140</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
 
 This rule records [methodology #140](https://github.com/tangentcode/methodology/issues/140). In the week of 2026-11-16 to 2026-11-23, most Codex findings on parser, tree, and media changes were structural variants that the spec did not name. The logic for the main case was correct. The spec gave only the flat case, so the first round tested only the flat case. Examples: nested spoken lines and grandchildren, groups and transforms in paths, multi-subpath paths, the order of sibling nodes, outer clips where all channels are silent, surrogate pairs and bad escapes, and nested fences and blockquotes in Markdown.
 
