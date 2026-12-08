@@ -20,6 +20,9 @@
       "rules": false,
       "why": "A generated list of changes."
     },
+    "dependencies.md": {
+      "rules": true
+    },
     "diagrams-src/README.md": {
       "rules": false,
       "why": "How to build the diagrams."
@@ -176,6 +179,21 @@
       "file": "workflow.md",
       "heading": "The card of a report",
       "why": "Parts of the rule workflow-incident-reports."
+    },
+    {
+      "file": "dependencies.md",
+      "heading": "Terms",
+      "why": "Definitions of terms, not rules."
+    },
+    {
+      "file": "dependencies.md",
+      "heading": "When a blocker is canceled",
+      "why": "A part of the rule What happens on merge."
+    },
+    {
+      "file": "dependencies.md",
+      "heading": "Example: the gs-phaser chain",
+      "why": "An example of the rules above it."
     }
   ],
   "rules": [
@@ -793,7 +811,7 @@
       "id": "workflow-blocked-work",
       "file": "workflow.md",
       "heading": "Blocked work",
-      "text": "A change that waits on another change enters Staging only after its blocker does, and its body names each blocker as Blocked by #N.",
+      "text": "A change that waits on another change records a native blocked-by relationship and the blocked label, and enters Staging only after its blocker does; see dependencies.md.",
       "reason": {
         "repo": "tangentcode/methodology",
         "number": 317,
@@ -1647,6 +1665,170 @@
         "state": "closed"
       },
       "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "dependencies-record-a-dependency",
+      "file": "dependencies.md",
+      "heading": "Record a dependency",
+      "text": "Record each dependency as a native GitHub blocked-by relationship and put the blocked label on the issue and its pull request; no Depends on comments.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 311,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/blockers.py",
+          "line": 1,
+          "sha": "cb72a0ac0167debddb71d41385a0f793b7ae41d0"
+        },
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/blocked.py",
+          "line": 1,
+          "sha": "cb72a0ac0167debddb71d41385a0f793b7ae41d0"
+        }
+      ],
+      "ai_enforced": true
+    },
+    {
+      "id": "dependencies-blocked-column",
+      "file": "dependencies.md",
+      "heading": "The Blocked column",
+      "text": "The Blocked column (formerly Parked) holds cards that wait only on tickets that did not land.",
+      "reason": {
+        "repo": "tangentcode/tangentswarm",
+        "number": 432,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "pr",
+          "repo": "tangentcode/tangentswarm",
+          "number": 437
+        }
+      ],
+      "ai_enforced": true
+    },
+    {
+      "id": "dependencies-blocked-card",
+      "file": "dependencies.md",
+      "heading": "What a blocked card does",
+      "text": "A blocked card never starts, and the merge gates skip it.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 311,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/blockers.py",
+          "line": 1,
+          "sha": "cb72a0ac0167debddb71d41385a0f793b7ae41d0"
+        },
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/blocked.py",
+          "line": 1,
+          "sha": "cb72a0ac0167debddb71d41385a0f793b7ae41d0"
+        }
+      ],
+      "ai_enforced": false
+    },
+    {
+      "id": "dependencies-unbuilt-dependency",
+      "file": "dependencies.md",
+      "heading": "A worker that finds an unbuilt dependency",
+      "text": "A worker that finds an unbuilt dependency records it and the card goes to Blocked, not to Needs Input.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 311,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "pr",
+          "repo": "tangentcode/tangentswarm",
+          "number": 437
+        }
+      ],
+      "ai_enforced": true
+    },
+    {
+      "id": "dependencies-start-and-merge-holds",
+      "file": "dependencies.md",
+      "heading": "Start holds and merge holds",
+      "text": "A card that cannot be built yet gets a start hold in Blocked; a finished change that must merge after another keeps its column with a merge hold.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 311,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/blockers.py",
+          "line": 1,
+          "sha": "cb72a0ac0167debddb71d41385a0f793b7ae41d0"
+        },
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/blocked.py",
+          "line": 1,
+          "sha": "cb72a0ac0167debddb71d41385a0f793b7ae41d0"
+        }
+      ],
+      "ai_enforced": true
+    },
+    {
+      "id": "dependencies-on-merge",
+      "file": "dependencies.md",
+      "heading": "What happens on merge",
+      "text": "When an item lands, the unblock step lifts the hold of each item whose blockers all landed; a canceled blocker sends the item to a new plan.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 311,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/blocked.py",
+          "line": 1,
+          "sha": "cb72a0ac0167debddb71d41385a0f793b7ae41d0"
+        }
+      ],
+      "ai_enforced": true
+    },
+    {
+      "id": "dependencies-cross-repo",
+      "file": "dependencies.md",
+      "heading": "Cross-repository blockers",
+      "text": "A blocker can be in another repository and is recorded the same way.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 311,
+        "state": "closed"
+      },
+      "implementation": [
+        {
+          "kind": "code",
+          "repo": "tangentcode/tangentswarm",
+          "path": "tangentswarm/blockers.py",
+          "line": 1,
+          "sha": "cb72a0ac0167debddb71d41385a0f793b7ae41d0"
+        }
+      ],
       "ai_enforced": true
     }
   ]
