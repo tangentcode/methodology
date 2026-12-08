@@ -28,6 +28,8 @@ The manager agent may review a pull request in Ready and merge it to main. For a
 
 On Project 6 (the methodology and tangentswarm boards), the manager agent is MethBot. The tools also wake it for four kinds of event: `done`, `needs-input`, `exception`, and `pull`. See [Who the tools wake](tooling.md#who-the-tools-wake).
 
+To give a board to a new manager agent, follow the checklist in [board-manager-setup.md](board-manager-setup.md). It lists the hooks, config, scripts, and rules that the manager agent needs.
+
 ## Coordinator bot
 
 The coordinator runs the pull request loop and keeps the board correct. It does not write the product code. It does not make product choices. Product choices belong to the manager agent.

@@ -35,6 +35,7 @@ nav:
   - { file: safety.md, label: Safety }
   - { file: working-agreements.md, label: Working agreements }
   - { file: adopting.md, label: Adopting }
+  - { file: board-manager-setup.md, label: Board manager setup }
   - { file: glossary.md, label: Glossary }
   - { file: suggested-conventions.md, label: Suggested conventions }
   - { file: team-conventions.md, label: Team conventions }
