@@ -29,6 +29,7 @@ nav:
   - { file: principles.md, label: Principles }
   - { file: roles.md, label: Roles }
   - { file: workflow.md, label: Workflow }
+  - { file: dependencies.md, label: Dependencies }
   - { file: review.md, label: Review }
   - { file: tooling.md, label: Tooling }
   - { file: briefs.md, label: Briefs }

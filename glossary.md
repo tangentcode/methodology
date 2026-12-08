@@ -6,6 +6,10 @@
 
 **Backlog.** The column for issues that have an approved plan and that no pull request has started yet. Issues set the scope. Pull requests move the work through the other columns.
 
+**Blocked.** The column, formerly named Parked, for issues and pull requests that wait only on other tickets that did not land yet. Each card in it has a native "blocked by" relationship to each blocker and the `blocked` label. A blocked card never starts, and the merge gates skip it. When its last blocker lands, the unblock step removes the label and moves the card to Backlog (an issue) or to In Progress (a pull request). The old meaning of Parked ("we decided not to merge it yet") is retired. This is not a parked worker session. See [dependencies.md](dependencies.md).
+
+**Blocked by.** The native GitHub relationship from a blocked issue or pull request to each of its blockers. It is the source of truth for dependencies. "Depends on" comments do not count. See [Record a dependency](dependencies.md#record-a-dependency).
+
 **Board.** The project tracker. It has one card for each issue or pull request, in columns.
 
 **Brief.** The written instructions of the manager agent to a worker for one change. A change is a full issue or a named part of one.
@@ -53,6 +57,8 @@
 
 **Manager agent.** The AI agent assigned to run one board or product. This role was previously called owner bot. It owns the product decisions for its board. It triages the board: it approves issues that do not have the `human-review` label into Backlog, merges duplicates, and closes issues that are not worth doing, without asking the human. It must not move a `human-review` issue out of Triage. It also writes briefs and questions on Triage issues that need a decision of the human. It also reviews pull requests in Ready on staging and merges them to main. The swarm wakes it with a plain HTTP call when a card enters Ready. Each board has one manager agent. For example, MethBot is the manager agent for the methodology board (Project 6), and minbot is the manager agent for the platform board. This is not the coordinator bot, which runs the pull request loop and must not merge to main.
 
+**Merge hold.** A hold on a finished pull request that must not merge before another change lands. The pull request keeps its column, it does not enter Staging until its blockers are in Staging, Human Review, or Ready, or have merged, and it does not merge to main until its blockers merged. See [Start holds and merge holds](dependencies.md#start-holds-and-merge-holds).
+
 **Mockup.** A picture or sketch in a Triage issue that shows how the change should look or work. Whoever writes the issue adds it, whenever that is possible. The usual form is a heading, a PNG or a mermaid or text sketch, and a short caption that starts "Mockup, not staging." See [Triage](workflow.md#triage).
 
 **Needs Input.** The column for draft pull requests where a human must answer a question from the worker or the coordinator.
@@ -65,7 +71,9 @@
 
 **Owner bot.** The former name of the manager agent. See [Manager agent](#manager-agent).
 
-**Parked worker** or **parked worker session.** A worker agent that was closed with `/exit` so that only its terminal session remains. The usual trigger is the board event: the card of its pull request leaves In Progress. A 5-minute idle timer is only a backup. Its tmux window, shell, saved session, branch, and worktree stay. It does not count toward the Claude cap. For stall and sanity checks, a parked session that can be resumed counts as a live worker. Only an In Progress pull request with no live process and no parked session is an orphan. The swarm resumes it before it relays anything to the worker, and before or when the card moves back to In Progress, in the same window with `claude --resume <session>` or `claude --continue`. Nobody kills the window or its processes to park a worker session. See [Park a worker session](workflow.md#park-a-worker-session). This is not the Parked column or the `parked` label, which were holds for cards that we decided not to merge yet. That kind of card parking is retired.
+**Parked.** The former name of the Blocked column. Its old meaning, a hold on a draft that we decided not to merge yet, is retired. See [The Blocked column](dependencies.md#the-blocked-column).
+
+**Parked worker** or **parked worker session.** A worker agent that was closed with `/exit` so that only its terminal session remains. The usual trigger is the board event: the card of its pull request leaves In Progress. A 5-minute idle timer is only a backup. Its tmux window, shell, saved session, branch, and worktree stay. It does not count toward the Claude cap. For stall and sanity checks, a parked session that can be resumed counts as a live worker. Only an In Progress pull request with no live process and no parked session is an orphan. The swarm resumes it before it relays anything to the worker, and before or when the card moves back to In Progress, in the same window with `claude --resume <session>` or `claude --continue`. Nobody kills the window or its processes to park a worker session. See [Park a worker session](workflow.md#park-a-worker-session). This is not the Blocked column, which was formerly named Parked, and it is not the retired `parked` label.
 
 **Pending.** The former name of the Staging column. The board option id did not change when the column was renamed. Cards kept their status. Tools must match the option id, not the name. See [Staging](#staging).
 
@@ -91,11 +99,15 @@
 
 **Staging environment.** A test environment that the staging branch feeds. The staging branch is an integration branch. It is never merged into main. It must always reflect current main plus the pull requests in Human Review and in Ready, and the pull request in the Staging column. Every merge to main, including a merge by the manager agent from Ready, must get onto this server promptly. It is never taken down for a build: the swarm builds the next version in pre-staging and then redeploys fast. Thus the commit that the staging environment serves is usually a merge that contains the head of a pull request, not the head itself.
 
+**Start hold.** A hold on work that cannot be built yet, because it needs a ticket that did not land. The card is in the Blocked column and never starts. When the hold lifts, an issue goes to Backlog and a pull request goes to In Progress. See [Start holds and merge holds](dependencies.md#start-holds-and-merge-holds).
+
 **Stop the line.** The rule that tickets on the methodology board (Project 6) are picked before the tickets of every other board. The cross-board order is: methodology tickets, then fast-track tickets on other boards, then regular tickets on other boards. A methodology ticket is not labeled `fast-track` automatically. Within the methodology board, the usual pick order applies. See [Stop the line: the methodology board comes first](workflow.md#stop-the-line-the-methodology-board-comes-first).
 
 **Swarm assignment.** An issue is assigned to the swarm when it is on the Project 4 card or has the swarm assignee. The `swarm` label is retired. Do not add it. An issue in Active must be assigned in this way. It must also have exactly one open linked pull request in a flow column, and it must not have the `work2` label.
 
 **Triage.** The column where new open issues arrive, and the holding area for tickets that are not yet worked out. Nothing enters Backlog until the ticket is right. The manager agent of the board triages issues that do not have the `human-review` label: it moves each sensible issue to Backlog, merges duplicates, and closes issues that are not worth doing. An issue with the `human-review` label stays in Triage until the human reviews the design and moves it to Backlog. Bots must never move that issue out. An untagged issue also stays in Triage when it needs real input from the human (product direction, spending money, or a security trade-off), and then it carries a one-line question. It also stays when it is not yet worked out. The human decides in a comment, or by a move of the issue to Active or to Backlog. Every board has this column, including the board that tracks this methodology. Finished pull requests that wait on the human stay in Human Review. Other finished pull requests that wait on a merge stay in Ready. Draft pull requests that wait on an answer stay in Needs Input. See [The human-review label: two checkpoints](workflow.md#the-human-review-label-two-checkpoints).
+
+**Unblock step.** The swarm step that runs when an item lands. It finds what the item blocks, checks that every other blocker of each of those landed, and lifts the hold only then. A blocker that closed without landing does not count. It sends the item to the replanning path. See [What happens on merge](dependencies.md#what-happens-on-merge).
 
 **Variant list.** The `## Variants` section of a parser, tree, or media issue and of its brief. The manager agent fills it in at Triage, with one row for each variant class: nested or grouped, many, empty and edge, Unicode and bad input, and undo and redo. The worker adds a test for each row that applies, and the manager agent checks the list in Ready. See [Variants for parser, tree, and media changes](briefs.md#variants-for-parser-tree-and-media-changes).
 
