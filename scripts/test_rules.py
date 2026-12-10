@@ -2,6 +2,7 @@
 import json
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -231,6 +232,67 @@ class RulesTest(unittest.TestCase):
         s = self.site([rule()], not_rules=nr)
         self.assertEqual(rules.render(s.root), [])
         self.assertTrue(any("both a rule and in not_rules" in e for e in rules.check(s.root)))
+
+    def test_table_has_blank_lines_around_it(self):
+        """kramdown reads a table that touches the marker comments as a paragraph (#355)."""
+        s = self.rendered([rule()])
+        idx = s.read("rules.md").split("\n")
+        start, end = idx.index(rules.INDEX_START), idx.index(rules.INDEX_END)
+        self.assertEqual(idx[start + 1], "")
+        self.assertTrue(idx[start + 2].startswith("| Id |"))
+        self.assertEqual(idx[end - 1], "")
+        self.assertTrue(idx[end - 2].startswith("| [page-a]"))
+        self.assertEqual(rules.check(s.root), [])
+        self.assertEqual(rules.render(s.root), [])
+        self.assertEqual(s.read("rules.md").split("\n"), idx)
+
+    def test_table_without_blank_lines_fails(self):
+        s = self.rendered([rule()])
+        s.write("rules.md", s.read("rules.md").replace(rules.INDEX_START + "\n\n", rules.INDEX_START + "\n"))
+        self.assertTrue(any("rule table is stale" in e for e in rules.check(s.root)))
+        s = self.rendered([rule()])
+        s.write("rules.md", s.read("rules.md").replace("\n\n" + rules.INDEX_END, "\n" + rules.INDEX_END))
+        self.assertTrue(any("rule table is stale" in e for e in rules.check(s.root)))
+
+    def test_stale_table_fails(self):
+        s = self.rendered([rule()])
+        s.write("rules.md", s.read("rules.md").replace("Do A.", "Do Z."))
+        self.assertTrue(any("rule table is stale" in e for e in rules.check(s.root)))
+
+    def test_angle_brackets_in_rule_text_are_text(self):
+        """A bare <branch> is an HTML tag to kramdown; the table writes it as an entity, and
+        keeps a code span as it is."""
+        self.assertEqual(rules.md_cell("Use <branch>-vN."), "Use &lt;branch&gt;-vN.")
+        self.assertEqual(rules.md_cell("Use `<branch>-vN` or <x>."), "Use `<branch>-vN` or &lt;x&gt;.")
+        self.assertEqual(rules.md_cell("a | b `c|d`"), "a \\| b `c\\|d`")
+        s = self.rendered([rule(text="Name it <branch>-vN.")])
+        self.assertIn("| Name it &lt;branch&gt;-vN. |", s.read("rules.md"))
+        self.assertEqual(rules.check(s.root), [])
+
+    def test_repo_table_rows_have_no_bare_tags(self):
+        """Each row of the real rules.md table is outside any HTML tag: no '<' outside a code span."""
+        idx = rules.read(rules.ROOT, rules.INDEX)
+        start, end = idx.index(rules.INDEX_START), idx.index(rules.INDEX_END)
+        self.assertEqual(idx[start + 1], "")
+        self.assertEqual(idx[end - 1], "")
+        for row in idx[start + 2:end - 1]:
+            self.assertNotIn("<", rules.CODE_SPAN_RE.sub("", row), row)
+
+    @unittest.skipUnless(shutil.which("ruby") and subprocess.run(
+        ["ruby", "-rkramdown", "-rkramdown-parser-gfm", "-e", ""], capture_output=True).returncode == 0,
+        "needs ruby with the kramdown and kramdown-parser-gfm gems")
+    def test_repo_table_renders_as_html_table(self):
+        """Render rules.md with kramdown GFM, as the github-pages build does."""
+        html = subprocess.run(
+            ["ruby", "-rkramdown", "-rkramdown-parser-gfm", "-e",
+             'print Kramdown::Document.new(STDIN.read, input: "GFM").to_html'],
+            input="\n".join(rules.read(rules.ROOT, rules.INDEX)), capture_output=True, text=True,
+            check=True).stdout
+        n = len(rules.load()["rules"])
+        self.assertEqual(html.count("<table"), 1)
+        self.assertEqual(html.count("<tr>"), n + 1)
+        self.assertNotIn("](http", html)
+        self.assertNotIn("</branch>", html)
 
     def test_repo_rules_pass(self):
         """The real rules.json and pages of this repo pass the check."""

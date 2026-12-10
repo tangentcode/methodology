@@ -88,13 +88,27 @@ def block(rule, home):
     return [f"<!-- rule:{rule['id']} -->", note(rule, home), CLOSE]
 
 
+CODE_SPAN_RE = re.compile(r"(`+)(.+?)\1")
+
+
 def md_cell(text):
-    return text.replace("|", "\\|")
+    """One table cell of Markdown. A '|' is escaped. A '<' or '>' outside a code span is
+    written as an entity: kramdown reads a bare '<branch>' as an HTML tag, and then the
+    links after it in the table stay raw Markdown."""
+    out, pos = [], 0
+    for m in CODE_SPAN_RE.finditer(text):
+        out.append(text[pos:m.start()].replace("<", "&lt;").replace(">", "&gt;"))
+        out.append(m.group(0))
+        pos = m.end()
+    out.append(text[pos:].replace("<", "&lt;").replace(">", "&gt;"))
+    return "".join(out).replace("|", "\\|")
 
 
 def index_lines(data):
+    """The rules.md table, with one blank line before and after it. kramdown reads a table
+    that touches the marker comments as a paragraph of pipes."""
     home = data["repo"]
-    out = ["| Id | Rule | Reason | Implementation | AI-enforced |", "|---|---|---|---|---|"]
+    out = ["", "| Id | Rule | Reason | Implementation | AI-enforced |", "|---|---|---|---|---|"]
     for rule in data["rules"]:
         r = rule["reason"]
         page = rule["file"]
@@ -106,7 +120,7 @@ def index_lines(data):
             impls or "-",
             "yes" if rule.get("ai_enforced") else "no",
         ]) + " |")
-    return out
+    return out + [""]
 
 
 def validate(data):

@@ -699,7 +699,7 @@
       "id": "workflow-next-version-branches",
       "file": "workflow.md",
       "heading": "Next-version branches",
-      "text": "A pull request that does not merge cleanly into pre-staging gets a next-version branch <branch>-vN from the merged state.",
+      "text": "A pull request that does not merge cleanly into pre-staging gets a next-version branch `<branch>-vN` from the merged state.",
       "reason": {
         "repo": "tangentcode/tangentswarm",
         "number": 191,
@@ -1585,7 +1585,7 @@
       "id": "tc-branch-names",
       "file": "team-conventions.md",
       "heading": "Speculative branch names",
-      "text": "Speculative branches are named <branch>-vN.",
+      "text": "Speculative branches are named `<branch>-vN`.",
       "reason": {
         "repo": "tangentcode/methodology",
         "number": 323,
