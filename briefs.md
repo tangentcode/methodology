@@ -156,6 +156,7 @@ change", or the places that you checked and fixed.
 - Keep temporary files in your own working directory, not in a shared temporary directory.
 - Workers that do verification or screenshots must use a throwaway user or a scratch root. They must never write, change, or delete files in the real staging tree of the human.
 - If a person can see the change: local screenshots, such as from a Vite harness, help you while you work. They are not review evidence. The review screenshots come from the preview check of the real app before the Staging place (see review.md, Screenshots from a preview of the real app).
+- To attach an image to an issue, a pull request body, or a comment with no browser, use the GitHub attachment upload or the swarm-shots branch (see tooling.md, Attach an image with no browser). Never use a relative file name or an outside image host.
 - <rule for secrets, if the change touches credentials>
 - Write issues, pull request bodies, commit messages, and replies in ASD-STE100 style, in ASCII only (see working-agreements.md, Writing style).
 - Run only the targeted tests for the files that you changed. Report the number of tests that pass.

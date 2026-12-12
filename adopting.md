@@ -135,6 +135,8 @@ For each review finding: the root cause, the neighboring cases, and the tests.
 <screenshots or frames from the preview site of the real app (never an isolated component page) for each item that a person can see, with a side-by-side view for generated media that has a reference, or "nothing visible changed">
 ```
 
+An agent with no browser attaches each screenshot as [Attach an image with no browser](tooling.md#attach-an-image-with-no-browser) tells. The gate accepts only the two URL forms on that page.
+
 Add an incident report template to the repository of the board that tracks this method. Each failure of the swarm gets one report. See [Incident reports](workflow.md#incident-reports). The title has the form `Incident <date> <time> ET: <what happened>`.
 
 ```markdown
