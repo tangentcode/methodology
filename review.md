@@ -184,6 +184,7 @@ The screenshots of a change that a person can see come from a staging-like previ
 - **What does not count.** A screenshot of an isolated component page, such as a local Vite harness or a story page, is never review evidence. Local screenshots are fine during In Progress, to help the worker. They do not satisfy the gate.
 - **Which head.** The preview runs on the head that enters the queue for the Staging place. A later merge from main or from the staging branch does not need new screenshots. A new code push sends the pull request back through the review, and then through the preview check again.
 - **Until the preview site exists.** Until an app has its preview site and the swarm runs the preview check for it, the screenshots of a change in that app come from the staging site, when the Staging step deploys the change. They must show the real app. An isolated component page still does not count.
+- **How to attach the image.** An image in the pull request description is an absolute `https` URL that GitHub shows. An agent with no browser uploads the image as a GitHub attachment, or pushes it to the `swarm-shots` branch. The gate accepts only these two forms. See [Attach an image with no browser](tooling.md#attach-an-image-with-no-browser).
 
 
 ## The gate at Staging entry

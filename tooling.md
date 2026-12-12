@@ -92,6 +92,51 @@ If the API quota is exhausted, the tools read the reset time and wait for that t
 
 Tools match board columns by option id, not by name. A rename of a column does not change the id, so no card loses its status. Staging keeps the option id that Pending had. See [Board states that the tools use](#board-states-that-the-tools-use).
 
+## Attach an image with no browser
+
+An agent can put an image into an issue, a pull request body, or a comment with no browser. There are two methods. The gate at Staging entry accepts only the URLs that these two methods give (see [hr-gate](#hr-gate)). It fails a relative file name such as `![x](shot.png)`, and it fails a URL from an outside image host.
+
+### Preferred: the GitHub attachment upload
+
+Upload the file to GitHub with `curl` and the token of `gh`. This is the same upload that GitHub does when a person drags an image into a comment box.
+
+```sh
+ID=$(gh api repos/<owner>/<repo> --jq .id)
+URL=$(curl -s -X POST "https://uploads.github.com/user-attachments/assets?name=shot.png&content_type=image/png&repository_id=$ID" \
+  -H "Authorization: Bearer $(gh auth token)" -H "Content-Type: image/png" --data-binary @shot.png | jq -r .url)
+```
+
+- The result is a URL of the form `https://github.com/user-attachments/assets/<uuid>`. Put it in the text as `![alt text](URL)`.
+- If the file is not a PNG, change the name and the content type in the two places.
+- On a private repository, only a signed-in reader who has access to the repository can see the image.
+- The image is not in the git history. The human owner does not want screenshots to fill the repository, so use this method first.
+- If `URL` is empty or `null`, the upload failed. Run the `curl` command without `jq` and read the error. Do not put an empty link in the text.
+
+### Also accepted: the swarm-shots branch
+
+Push the image to the `swarm-shots` branch of the repository of the pull request. Use git plumbing commands with a temporary index. Then the working tree, the index, and the current branch do not change.
+
+```sh
+git fetch origin swarm-shots
+BLOB=$(git hash-object -w shot.png)
+export GIT_INDEX_FILE=$(mktemp -u)
+git read-tree FETCH_HEAD
+git update-index --add --cacheinfo 100644,$BLOB,pr-<number>/shot.png
+COMMIT=$(git commit-tree $(git write-tree) -p FETCH_HEAD -m "Add a screenshot for pull request <number>")
+rm -f "$GIT_INDEX_FILE"; unset GIT_INDEX_FILE
+git push origin $COMMIT:refs/heads/swarm-shots
+```
+
+- Put the image in the text as `![alt text](https://github.com/<owner>/<repo>/blob/swarm-shots/pr-<number>/shot.png?raw=true)`.
+- The gate also checks that the file is on the `swarm-shots` branch. Push before you edit the text.
+- If the repository has no `swarm-shots` branch yet, do not run `git fetch` and `git read-tree`, and do not give `-p FETCH_HEAD`. The push then makes the branch.
+- If the push fails because another agent pushed first, run the commands again from `git fetch`. Do not force the push.
+- Do not merge `swarm-shots` into another branch. It holds only images.
+
+### In the AGENTS.md of a repository
+
+The `AGENTS.md` of each repository links to this section. It does not repeat the commands. Then there is one place to correct.
+
 ## The tools
 
 The descriptions of the commands below are the state before the staging-first flow of 2026-12-05. They name Final Review, the two-slot Human Review, and the cheap check, which the rules no longer have. The tickets in [Board states that the tools use](#board-states-that-the-tools-use) bring the commands into line with the rules. Where a description and a rule differ, the rule wins.
