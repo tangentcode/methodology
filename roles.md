@@ -84,6 +84,7 @@ A worker agent is a coding agent in a terminal session. Each worker owns exactly
 - Fixes each finding at its root cause. Names the neighboring cases that the fix covers.
 - Reports its head commit and the number of tests that pass, when it is finished or waits on review.
 - Puts each question at the end of its turn. Tells who the question is for. Tells which option it recommends and why. Then the coordinator can answer in one line.
+- Does not ask a question when its change waits on a ticket that did not land, or on a problem outside its scope that is a separate ticket. It sets the native "blocked by" relationship and the `blocked` label, and it reports done with the blocker named. The card goes to Blocked, not to Needs Input. See [A worker that finds an unbuilt dependency](dependencies.md#a-worker-that-finds-an-unbuilt-dependency).
 
 A worker must not merge, deploy, change the staging branch, change running services, change the checkouts of other workers, or resolve review threads.
 

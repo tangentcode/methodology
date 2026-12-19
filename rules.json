@@ -1746,7 +1746,7 @@
       "id": "dependencies-unbuilt-dependency",
       "file": "dependencies.md",
       "heading": "A worker that finds an unbuilt dependency",
-      "text": "A worker that finds an unbuilt dependency records it and the card goes to Blocked, not to Needs Input.",
+      "text": "A worker that finds an unbuilt dependency records it and reports done, without a question. The card goes to Blocked, not to Needs Input.",
       "reason": {
         "repo": "tangentcode/methodology",
         "number": 311,
