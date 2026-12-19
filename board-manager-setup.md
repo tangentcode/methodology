@@ -50,8 +50,8 @@ The examples come from the original team. In that team, MethBot is the manager a
   - Verify: put a draft pull request with no worker in each of the three columns. Run the idle sweep in dry-run mode (for example `swarm-sweep`). It must not list them.
   - If missing: in the original team, the idle sweep started workers on six platform pull requests in Deferred. The workers pushed and stopped again and again, and the pane watcher filed one incident for each. See [tangentswarm #404](https://github.com/tangentcode/tangentswarm/issues/404).
 
-- [ ] **Labels.** Each repository on the board has the labels `human-review`, `fast-track`, `slow-track`, `parked`, and `blocked`.
-  - Why: the tools read these labels to route and to hold work. `human-review` sends a pull request to Human Review after Staging. `fast-track` puts a ticket first in each queue. `slow-track` keeps a ticket in Backlog until the token reset window. `parked` holds a card. `blocked` holds a merge until a named blocker lands. See [Make labels](adopting.md#3-make-labels).
+- [ ] **Labels.** Each repository on the board has the labels `human-review`, `fast-track`, `slow-track`, `parked`, `blocked`, and `tracking`.
+  - Why: the tools read these labels to route and to hold work. `human-review` sends a pull request to Human Review after Staging. `fast-track` puts a ticket first in each queue. `slow-track` keeps a ticket in Backlog until the token reset window. `parked` holds a card. `blocked` holds a merge until a named blocker lands. `tracking` marks an umbrella issue, which never gets a worker or a pull request. See [Make labels](adopting.md#3-make-labels).
   - Verify: `gh label list -R OWNER/REPO` on each repository of the board.
   - If missing: a person cannot mark a ticket, or a bot invents a label with a different spelling that no tool reads.
 

@@ -594,6 +594,19 @@
       "ai_enforced": true
     },
     {
+      "id": "workflow-umbrella-issues",
+      "file": "workflow.md",
+      "heading": "Umbrella and tracking issues",
+      "text": "An umbrella issue, with the tracking label or open native sub-issues, only tracks child tickets and never gets a worker, a brief, or a pull request.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 401,
+        "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
       "id": "workflow-the-loop",
       "file": "workflow.md",
       "heading": "The loop",
