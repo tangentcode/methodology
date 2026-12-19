@@ -597,11 +597,11 @@
       "id": "workflow-umbrella-issues",
       "file": "workflow.md",
       "heading": "Umbrella and tracking issues",
-      "text": "An umbrella issue, with the tracking label or open native sub-issues, only tracks child tickets and never gets a worker, a brief, or a pull request.",
+      "text": "Every issue on the board must ask for a concrete change: do not file umbrella or tracking issues, and close one that gets onto the board.",
       "reason": {
         "repo": "tangentcode/methodology",
-        "number": 401,
-        "state": "closed"
+        "number": 410,
+        "state": "open"
       },
       "implementation": [],
       "ai_enforced": true

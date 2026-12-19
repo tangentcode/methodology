@@ -55,7 +55,7 @@ Board settings:
 
 ## 3. Make labels
 
-Use few labels. The maintainer expects the `fast-track` label and the `human-review` label. The `MinBot-passed` and `swarm` labels are retired. Bots must not invent labels. They may copy an inherited label, such as `fast-track` or `human-review`, from an issue onto its pull request. They must not add `MinBot-passed` or `swarm`. Swarm assignment comes from the Project 4 card or the assignee. The gate checks a MinBot pass comment on the exact head, not a label.
+Use few labels. The maintainer expects the `fast-track` label and the `human-review` label. The `MinBot-passed`, `swarm`, and `tracking` labels are retired. Do not file umbrella or tracking issues: see [Umbrella and tracking issues](workflow.md#umbrella-and-tracking-issues). Bots must not invent labels. They may copy an inherited label, such as `fast-track` or `human-review`, from an issue onto its pull request. They must not add `MinBot-passed` or `swarm`. Swarm assignment comes from the Project 4 card or the assignee. The gate checks a MinBot pass comment on the exact head, not a label.
 
 These labels are still in use:
 
@@ -64,7 +64,6 @@ These labels are still in use:
 | `approved` | The manager agent or the human approved the issue. Workers start only on approved issues. A move to Backlog by the manager agent, or a move to Active, counts as approval. |
 | `work2` | The issue stays in Inbox, even when it has a linked pull request. That pull request still moves through the flow columns, but it does not count toward the Active total. |
 | `blocked` | The item waits on another ticket that did not land. Also set the native "blocked by" relationship to each blocker. The relationship is the source of truth. Put the label on the issue and on its pull request. An item that waits on a decision goes to Triage or Needs Input instead. See [dependencies.md](dependencies.md). |
-| `tracking` | The issue is an umbrella that only tracks child tickets. Also link each child as a native sub-issue. No worker and no pull request goes to it, and no pull request has a closing link to it. See [Umbrella and tracking issues](workflow.md#umbrella-and-tracking-issues). |
 | `ui` | The change has an effect that a person can see (UI, rendered images, or video). It needs screenshots or frames. |
 | `needs-decision` | The coordinator asked the human a question and waits for the answer. |
 | `follow-up` | An issue from a review finding or a neighboring case that must be a separate change. |
