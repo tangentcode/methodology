@@ -282,6 +282,23 @@ If the human moves the issue to Active while questions are still open, the worke
 
 Blocked items stay in Blocked until their last blocker lands. See [dependencies.md](dependencies.md). Product choices belong to the manager agent. The coordinator does not make product choices.
 
+### Umbrella and tracking issues
+
+<!-- rule:workflow-umbrella-issues -->
+<div class="rule-note" id="rule-workflow-umbrella-issues"><a class="rule-id" href="#rule-workflow-umbrella-issues">workflow-umbrella-issues</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/401" title="Reason">Reason #401</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
+
+An umbrella issue only tracks other tickets. It has no change of its own, so it never gets a worker or a pull request ([methodology #401](https://github.com/tangentcode/methodology/issues/401)). An example is [platform #836](https://github.com/tangentcode/platform/issues/836), the umbrella of the TS backend port, with 23 child tickets. It got a worker and the pull request [platform #1099](https://github.com/tangentcode/platform/pull/1099). That pull request had nothing to change. The worker asked in Needs Input, and the pull request was closed with no merge.
+
+An issue is an umbrella when it has the `tracking` label, or when it has open native sub-issues.
+
+- **Mark it.** The manager agent marks each umbrella at triage time. It adds the `tracking` label and links each child as a native sub-issue (Relationships, then "Add sub-issue"). The person who writes an umbrella can mark it the same way. If an umbrella also has work of its own, that work goes into a new child issue. The umbrella keeps only the list of children.
+- **Its card.** The umbrella card can stay in Backlog as a record. It never goes to Active, In Progress, or any other flow column.
+- **No worker.** The fill and the pull that start workers skip each umbrella, in every column. No worker, no brief, no draft pull request, and no new-work slot goes to it. The manager agent does not write a brief for it.
+- **No closing link.** A pull request never has a closing link to an umbrella. Each pull request closes one child. It can name the umbrella with `Part of #N`.
+- **Close it.** When each child is closed, the manager agent closes the umbrella as completed, or as not planned when no child landed.
+- **A worker that gets an umbrella by mistake.** The worker does not change code and does not call `needs_input`. It adds the `tracking` label to the issue, writes one comment on the pull request that says the issue is an umbrella, and reports done. The coordinator closes the pull request with no merge and keeps the issue open. The card of the issue goes back to Backlog.
+
 ## The loop
 
 <!-- rule:workflow-the-loop -->
@@ -349,6 +366,7 @@ An issue is ready for a worker when:
 
 - The issue is approved. The manager agent moved it to Backlog, or the human decided what to build in a Triage comment, or moved the issue to Active or to Backlog.
 - It gives the goal, the approach, and what is out of scope.
+- It is not an umbrella. An issue with the `tracking` label or with open native sub-issues only tracks other tickets, and it never gets a worker. See [Umbrella and tracking issues](#umbrella-and-tracking-issues).
 - It has acceptance criteria that a person can check.
 - For a parser, tree, or media change, it has a `## Variants` list with a row for each variant class. See [Variants for parser, tree, and media changes](briefs.md#variants-for-parser-tree-and-media-changes).
 - It has the choices of the human in it, when the human made any. For an issue that the manager agent approved, it states that the manager agent approved it.
