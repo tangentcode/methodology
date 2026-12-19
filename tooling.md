@@ -1,6 +1,6 @@
 # Tooling
 
-This page describes the tools that run the workflow on the coordinator host. The rules for the loop and the gate at Staging entry live in [workflow.md](workflow.md) and [review.md](review.md). The text of the method lives in this repository. The tools live in the swarm tools repository. Local settings and credentials stay outside every public repository.
+This page describes the tools that run the workflow on the coordinator host. The rules for the loop and the gate at Staging entry live in [workflow.md](workflow.md) and [review.md](review.md). The text of the method lives in this repository. The tools live in the [swarm tools repository](https://github.com/tangentcode/tangentswarm). Local settings and credentials stay outside every public repository.
 
 ## Board states that the tools use
 
