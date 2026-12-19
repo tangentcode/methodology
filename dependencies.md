@@ -59,7 +59,7 @@ A blocked card does not count as a stall. The periodic scan does not nudge it an
 <div class="rule-note" id="rule-dependencies-unbuilt-dependency"><a class="rule-id" href="#rule-dependencies-unbuilt-dependency">dependencies-unbuilt-dependency</a> <a class="rule-reason octicon-issue-closed" href="https://github.com/tangentcode/methodology/issues/311" title="Reason">Reason #311</a> <a class="rule-impl octicon-git-merge" href="https://github.com/tangentcode/tangentswarm/pull/437" title="Implementation">tangentswarm#437</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
 <!-- /rule -->
 
-Sometimes a worker starts and then finds that its change needs code from a ticket that did not land yet. This is not a question for the human. Needs Input is only for real human decisions. The worker does this:
+Sometimes a worker starts and then finds that its change needs code from a ticket that did not land yet. This is not a question for the human. Needs Input is only for real human decisions. The worker does not call `needs_input`, does not ask how to continue, and does not ask in its pane ([methodology #399](https://github.com/tangentcode/methodology/issues/399)). The card goes straight to Blocked, with no stop in Needs Input. The worker does this:
 
 1. It sets the native "blocked by" relationship from its issue to the blocker, and it adds the `blocked` label to the issue and to the pull request.
 2. It commits and pushes the work that it has, if that work is useful. It does not build a copy of the missing code to go around the block.
@@ -69,6 +69,15 @@ Sometimes a worker starts and then finds that its change needs code from a ticke
 If the worker cannot set the relationship, it names the blocker in its report, and the coordinator sets the relationship and the label.
 
 If the dependency has no ticket yet, the missing work is a new issue in Triage. The worker files it only when its brief allows that. Otherwise the coordinator files it. Then the relationship points to that new issue.
+
+The same applies when the change cannot pass because of a problem that it did not cause and that is outside its scope. An example is a test failure that comes from a defect in the existing test harness. The fix of that problem is a separate ticket, and that ticket is the blocker. The worker names the problem and the failing tests in its report. It does not fix the problem in its own pull request, and it does not ask the human what to do.
+
+Examples from the platform board ([methodology #399](https://github.com/tangentcode/methodology/issues/399)):
+
+- [platform #1054](https://github.com/tangentcode/platform/issues/1054) (pull request [#1072](https://github.com/tangentcode/platform/pull/1072)) waits on [platform #1053](https://github.com/tangentcode/platform/issues/1053) (pull request [#1058](https://github.com/tangentcode/platform/pull/1058)). Its card goes to Blocked, not to Needs Input.
+- [platform #1064](https://github.com/tangentcode/platform/issues/1064) (pull request [#1081](https://github.com/tangentcode/platform/pull/1081)) had test failures that came from an existing test-harness problem. That problem is now [platform #1142](https://github.com/tangentcode/platform/issues/1142), and #1142 is the blocker. The card goes to Blocked, not to Needs Input.
+
+A worker calls `needs_input` only when a person must decide something: product direction, spending money, a security trade-off, or a missing item from the environment, such as configuration or a credential. A ticket that did not land is never such a question.
 
 ## Start holds and merge holds
 
