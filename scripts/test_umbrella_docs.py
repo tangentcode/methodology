@@ -1,6 +1,6 @@
-"""An umbrella or tracking issue never gets a worker or a pull request.
+"""Do not file umbrella or tracking issues: every issue on the board asks for a change.
 
-methodology #401. No network.
+methodology #401 and #410. No network.
 """
 import json
 import os
@@ -29,36 +29,44 @@ class UmbrellaRuleTest(unittest.TestCase):
     def setUp(self):
         self.text = section('workflow.md', HEADING, '### ')
 
+    def test_every_issue_asks_for_a_change(self):
+        self.assertIn('Every issue on the board must ask for a concrete change.', self.text)
+        self.assertIn('Do not file umbrella or tracking issues', self.text)
+
     def test_definition(self):
         self.assertIn('only tracks other tickets', self.text)
-        self.assertIn('the `tracking` label, or when it has open native sub-issues', self.text)
 
-    def test_no_worker_and_no_pull_request(self):
-        self.assertIn('never gets a worker or a pull request', self.text)
-        self.assertIn('skip each umbrella, in every column', self.text)
+    def test_tracking_label_is_retired(self):
+        self.assertIn('The `tracking` label is retired.', self.text)
+        self.assertNotIn('adds the `tracking` label', self.text)
+        self.assertNotIn('can stay in Backlog', self.text)
+
+    def test_group_work_another_way(self):
+        self.assertIn('use a milestone, a label, or a plan document', self.text)
+
+    def test_split_into_actionable_issues(self):
+        self.assertIn('write one issue for each concrete change', self.text)
+        self.assertIn('native "blocked by" relationships', self.text)
+        self.assertIn('](dependencies.md)', self.text)
+
+    def test_close_an_umbrella_on_the_board(self):
+        self.assertIn('does not keep an umbrella open in Backlog', self.text)
+        self.assertIn('closes the umbrella as not planned', self.text)
         self.assertIn('does not write a brief for it', self.text)
 
-    def test_card_never_in_a_flow_column(self):
-        self.assertIn('never goes to Active, In Progress', self.text)
-
-    def test_no_closing_link(self):
+    def test_no_worker_and_no_pull_request(self):
+        self.assertIn('never gets a worker, a brief, or a pull request', self.text)
         self.assertIn('never has a closing link to an umbrella', self.text)
-        self.assertIn('`Part of #N`', self.text)
-
-    def test_own_work_becomes_a_child(self):
-        self.assertIn('work of its own, that work goes into a new child issue', self.text)
-
-    def test_closing_the_umbrella(self):
-        self.assertIn('When each child is closed, the manager agent closes the umbrella', self.text)
 
     def test_worker_that_gets_one_by_mistake(self):
         self.assertIn('does not call `needs_input`', self.text)
-        self.assertIn('closes the pull request with no merge and keeps the issue open', self.text)
+        self.assertIn('closes the pull request with no merge', self.text)
 
-    def test_example_from_the_issue(self):
-        self.assertIn('methodology/issues/401', self.text)
-        self.assertIn('tangentcode/platform/issues/836', self.text)
-        self.assertIn('tangentcode/platform/pull/1099', self.text)
+    def test_example_from_the_issues(self):
+        for link in ('methodology/issues/410', 'methodology/issues/401',
+                     'tangentcode/platform/issues/836', 'tangentcode/platform/pull/1099',
+                     'tangentcode/platform/pull/1150'):
+            self.assertIn(link, self.text)
 
     def test_section_stops_before_the_loop(self):
         self.assertNotIn('\n## The loop', self.text)
@@ -67,26 +75,35 @@ class UmbrellaRuleTest(unittest.TestCase):
 class UmbrellaLinksTest(unittest.TestCase):
     def test_definition_of_ready(self):
         text = section('workflow.md', 'Definition of ready')
-        self.assertIn('It is not an umbrella.', text)
+        self.assertIn('It asks for a concrete change. It is not an umbrella', text)
         self.assertIn('](#umbrella-and-tracking-issues)', text)
+        self.assertNotIn('`tracking` label', text)
 
     def test_manager_role(self):
         text = section('roles.md', 'Manager agent')
-        self.assertIn('Marks each umbrella issue at triage time', text)
+        self.assertIn('Does not file umbrella or tracking issues', text)
+        self.assertIn('closes the umbrella', text)
+        self.assertNotIn('`tracking` label', text)
         self.assertIn('](%s)' % ANCHOR, text)
 
     def test_worker_role(self):
         text = section('roles.md', 'Worker agents')
         self.assertIn('its issue is an umbrella', text)
+        self.assertNotIn('`tracking` label', text)
         self.assertIn('](%s)' % ANCHOR, text)
 
-    def test_label_is_listed(self):
-        self.assertIn('| `tracking` |', section('adopting.md', '3. Make labels'))
-        self.assertIn('`blocked`, and `tracking`.', read('board-manager-setup.md'))
+    def test_label_is_not_listed(self):
+        labels = section('adopting.md', '3. Make labels')
+        self.assertNotIn('| `tracking` |', labels)
+        self.assertIn('`tracking` labels are retired', labels)
+        setup = read('board-manager-setup.md')
+        self.assertIn('`parked`, and `blocked`.', setup)
+        self.assertNotIn('`tracking` marks an umbrella', setup)
 
     def test_glossary(self):
         text = read('glossary.md')
         self.assertIn('**Umbrella issue** or **tracking issue.**', text)
+        self.assertIn('Do not file one', text)
         self.assertIn('](%s)' % ANCHOR, text)
 
     def test_rule_index(self):
@@ -94,7 +111,8 @@ class UmbrellaLinksTest(unittest.TestCase):
             rules = {r['id']: r for r in json.load(f)['rules']}
         r = rules['workflow-umbrella-issues']
         self.assertEqual((r['file'], r['heading']), ('workflow.md', HEADING))
-        self.assertEqual(r['reason']['number'], 401)
+        self.assertEqual(r['reason']['number'], 410)
+        self.assertIn('do not file umbrella or tracking issues', r['text'])
         self.assertTrue(r['ai_enforced'])
         self.assertIn('workflow-umbrella-issues', read('rules.md'))
 
