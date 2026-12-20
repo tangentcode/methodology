@@ -1658,7 +1658,7 @@
       "id": "tc-implish",
       "file": "team-conventions.md",
       "heading": "Implish (tangentcode/implish)",
-      "text": "Implish has no staging yet; ImplishBot merges from Ready, and the deploy script is the only deploy path.",
+      "text": "Implish has no staging yet; ImplishBot merges from Ready, and a merge to main deploys implish.org through the local swarm deploy, the only deploy path.",
       "reason": {
         "repo": "tangentcode/methodology",
         "number": 325,

@@ -16,6 +16,7 @@ Before you set up anything, agree on these items with the human. Write the answe
 - [ ] Who the ops agent is, for root-level changes.
 - [ ] Who the manager agent is for this board (product decisions, Triage, briefs, and the review and merge of Ready pull requests). Then set up its hooks, config, and scripts with [board-manager-setup.md](board-manager-setup.md).
 - [ ] Which test commands are "the full suite" for each component.
+- [ ] The deploy trigger. Does production deploy when a pull request merges to main, or only when the human asks? To deploy on merge, use a swarm-triggered local deploy, not a GitHub Actions deploy workflow. See [Swarm-triggered local deploys](tooling.md#swarm-triggered-local-deploys).
 
 Edit [team-conventions.md](team-conventions.md) so that it records the names and coding customs of this team, not those of the original team.
 
