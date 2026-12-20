@@ -88,6 +88,41 @@ Comments that must come from a human still go out as the human account. The usua
 
 If the API quota is exhausted, the tools read the reset time and wait for that time. They do not fail in the middle of a run.
 
+## Swarm-triggered local deploys
+
+A repository can deploy on its own host after each merge into main. The swarm starts a plain local systemd unit on the coordinator host. No GitHub Actions workflow runs, so the deploy costs no Actions credits. No model is called, so it costs no AI tokens. Use this path instead of a GitHub Actions deploy workflow. The code is [tangentswarm #689](https://github.com/tangentcode/tangentswarm/issues/689).
+
+### How a repository opts in
+
+A repository opts in with one entry in the `[deploy_on_merge]` table of the swarm config (`config.toml`). A repository with no entry starts nothing. This is the default.
+
+```toml
+[deploy_on_merge]
+"OWNER/REPO" = { unit = "REPO-deploy.service", scope = "user" }
+```
+
+- `unit` (required): the systemd unit to start.
+- `scope`: `user` (the default) runs `systemctl --user start --no-block UNIT`. `system` runs `sudo -n /usr/bin/systemctl start --no-block UNIT`. A `system` unit needs a narrow sudoers line for exactly that command.
+- `branch` (default `main`): the branch whose merges deploy. A merge into another branch is ignored.
+- `remote` (default `https://github.com/OWNER/REPO.git`): the remote that the reconcile pass reads with `git ls-remote`.
+- `deploy_sha` (optional): the path of the `.deploy-sha` file that the host serves.
+
+The repository does not need to be on a board, but its webhook must reach swarm-webhook. The long-running services read the config only when they start, so restart them after a change. `swarm-repo-deploy config` shows the entries that the swarm parsed.
+
+### The merge trigger
+
+1. swarm-webhook gets a merged pull request into the configured branch. It starts the unit with `--no-block`.
+2. A sha that was started for the repository is not started again. A merge event that is older (`merged_at`) than the newest started merge of the repository is ignored.
+3. A failed start records no success, so the next event or the next pass tries again.
+4. A start is only queued, so it stays pending until its outcome is confirmed. With `deploy_sha`, the host must serve the sha. With no `deploy_sha`, `systemctl show` must say that the last run of the unit began after the start and has `Result=success`. A failed run is started again, at most `SWARM_REPO_DEPLOY_TRIES` (default 3) times for one head. Then one `gave-up` row is logged, and the repository waits for a new head.
+5. swarm-promoted runs a reconcile pass every `SWARM_DEPLOY_PASS_EVERY` seconds. It reads the branch head with `git ls-remote`, and it starts the unit for a head that was never started. With `deploy_sha`, it starts the unit while the served sha is not the head. So a missed webhook still deploys.
+
+One lock serializes the read, the start, and the write of the state. The state is `repo-deploy.json` and the log is `repo-deploy.log`, in the deploy state dir, keyed by owner/repo and sha. `swarm-repo-deploy log` shows the last rows.
+
+### The host unit contract
+
+The unit must be idempotent. The swarm can start it twice for one head, for example from the webhook and from the reconcile pass. The unit compares its `.deploy-sha` with `origin/<branch>`. If they are the same, it does nothing. If not, it builds, swaps an atomic symlink, and then writes the new `.deploy-sha`. The unit exits with a status other than 0 when the deploy failed, so the swarm tries again.
+
 ## Board option ids
 
 Tools match board columns by option id, not by name. A rename of a column does not change the id, so no card loses its status. Staging keeps the option id that Pending had. See [Board states that the tools use](#board-states-that-the-tools-use).

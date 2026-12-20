@@ -111,6 +111,18 @@ The swarm reads one private config file on the coordinator host. In the original
   - Verify: a done report on such a repository gets an exception with the reason `hold_merge`, and no merge.
   - If missing: a tool merges and deploys a change that the human did not approve.
 
+- [ ] **Local deploys on merge, or none.** For each repository that deploys when main changes, one entry in `[deploy_on_merge]` names its systemd unit on the coordinator host. A repository that does not deploy on merge has no entry. Do not add a GitHub Actions deploy workflow. See [Swarm-triggered local deploys](tooling.md#swarm-triggered-local-deploys).
+  - Why: the swarm starts the unit after each merge, and its reconcile pass catches a missed webhook. A local unit costs no Actions credits and no AI tokens.
+  - Verify: `swarm-repo-deploy config` shows the entry. Merge a test change. `swarm-repo-deploy log` shows a start for the merged sha, and the host serves that sha.
+  - If missing: main and the deployed site drift apart. Or a bot adds a GitHub Actions deploy workflow that costs credits and holds a deploy credential in GitHub.
+
+  Example (the unit name is an example):
+
+  ```toml
+  [deploy_on_merge]
+  "tangentcode/implish" = { unit = "deploy-hook-reconcile.service", scope = "system" }
+  ```
+
 ## 3. GitHub access
 
 - [ ] **A GitHub App installation.** Install a GitHub App for the swarm on the organization or user that owns the board and the repositories. Give it these permissions: organization Projects read and write, Issues read and write, Pull requests read and write, Contents read and write (a merge writes to the branch), and Checks and Actions read (to read CI results).
@@ -232,6 +244,11 @@ A script does each mechanical step. A script is fast, repeatable, and costs no A
 
   Example: `~/bin/swarm-flow-live-deploy SHA` puts the swarm daemon on the merged commit under the shared lock and restarts only that service.
 
+- [ ] **The host deploy unit of each repository.** For a repository with a `[deploy_on_merge]` entry, a systemd unit on the coordinator host that deploys the head of the branch. See [The host unit contract](tooling.md#the-host-unit-contract).
+  - Why: the swarm only starts the unit. It can start it twice for one head, from the webhook and from the reconcile pass. So the unit must be idempotent: it compares its `.deploy-sha` with `origin/<branch>`, and it does nothing when they are the same. Otherwise it builds, swaps an atomic symlink, and writes the new `.deploy-sha`.
+  - Verify: start the unit two times with no new commit. The second run changes nothing. Make the build fail on a test branch. The unit exits with a status other than 0, and the site still serves the old sha.
+  - If missing: a second start rebuilds for nothing or serves a half-built site. A failed deploy that exits 0 is recorded as a success, and nothing tries again.
+
 - [ ] **Park and resume.** Commands that park an idle worker session and resume it in its own window and worktree.
   - Why: a parked session uses no memory and no tokens, but keeps its context. The manager agent or the swarm resumes it when the card comes back to In Progress. See [Park a worker session](workflow.md#park-a-worker-session).
   - Verify: park a test worker, then resume it with a message. It continues with its old context.
@@ -247,6 +264,7 @@ Put these rules in the manager bot's standing prompt or its memory. A rule that 
 - [ ] **Dedupe.** Before approval, search for an open issue that asks for the same thing. Merge the two into one issue, and close the other as a duplicate with a link.
 - [ ] **Incidents.** Each incident report is closed against a cause ticket: a ticket that fixes the class of failure, not the one case. Link the cause ticket in the close comment. See [Incident reports](workflow.md#incident-reports).
 - [ ] **Park idle workers.** A worker whose card left In Progress, with its work pushed, is parked, not left open. See [Park a worker session](workflow.md#park-a-worker-session).
+- [ ] **Deploys are local swarm deploys.** A repository that deploys when main changes deploys through its `[deploy_on_merge]` unit. Never add a GitHub Actions deploy workflow, and never deploy by hand after a merge. If a merge did not deploy, read `swarm-repo-deploy log` before you act. See [Swarm-triggered local deploys](tooling.md#swarm-triggered-local-deploys).
 - [ ] **Report merges.** After a merge, report it once, in one line, where the human reads: the pull request, what it changed, and the deploy state if there is one. Do not send acknowledgements. See [working-agreements.md](working-agreements.md).
 
 For each rule:
