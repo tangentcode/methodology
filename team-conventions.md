@@ -92,6 +92,26 @@ This rule records [methodology #241](https://github.com/tangentcode/methodology/
   - "Mode or session state you set (scripted dictation, transcript maps) must be cleared on every exit path, including errors."
 - **Briefs.** A brief for a platform change that touches `AttachClipCmd`, `LineAudio`, `PiperPlugin`, `VideoStreams`, replay code (for example `replay.rs`), or dictation code repeats these three lines in its self-review checklist. It also lists the three tests in [Tests for code that replaces user data or awaits](review.md#tests-for-code-that-replaces-user-data-or-awaits).
 
+## Platform port parity
+
+<!-- rule:tc-platform-port-parity -->
+<div class="rule-note" id="rule-tc-platform-port-parity"><a class="rule-id" href="#rule-tc-platform-port-parity">tc-platform-port-parity</a> <a class="rule-reason octicon-issue-opened" href="https://github.com/tangentcode/methodology/issues/421" title="Reason">Reason #421</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
+
+This rule records [methodology #421](https://github.com/tangentcode/methodology/issues/421). It names the platform paths for each item of the [Port parity checklist](briefs.md#port-parity-checklist). It applies to each ticket that ports a Python blueprint or route to the TypeScript backend in `api/ts`.
+
+- **AGENTS.md.** The platform AGENTS.md has a "Port parity checklist" section with these items. Then Codex checks them in round 1.
+- **Briefs.** The brief of each such ticket has a `## Port parity` section with these items. The worker names each item in the pull request body.
+
+1. **Working directory.** `tcode-server.py` changes into `app/<APP>` at start. Resolve relative paths (`FS_ROOT`, static directories, media) from that app directory.
+2. **Settings.** Read settings from the merged app environment (`app/<APP>/.env` and `.env.local`), not only from `process.env`.
+3. **Scopes of nested calls.** Keep the scope of each nested call the same as in the Python route, including legacy keys. For example, a nested `/fs` PUT needs `files:write`.
+4. **Runtime and libraries.** Work on the minimum Node version in `.nvmrc`. Keep SQLite behavior the same as Python `sqlite3`: 64-bit integers above 2^53, the busy timeout, double-quoted strings, and column names for empty results.
+5. **Operating-system cleanup.** Child processes stop when the worker stops, as in Python.
+6. **Retirement and launchers.** The Python loader skips each retired blueprint, also when an old `BLUEPRINTS` environment still lists it. Update each development launcher that starts the backend, for example `dkr`.
+7. **Deleted tests.** Port each test of the retired Python module, or write why each one is dropped. Never delete coverage.
+8. **One test for each item.** Add one test for each item that applies. Start the backend with the documented launch, `APP=mn node api/ts/start.mjs`, from the checkout root.
+
 ## Implish (tangentcode/implish)
 
 <!-- rule:tc-implish -->

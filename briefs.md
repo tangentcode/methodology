@@ -22,6 +22,7 @@ A brief asks for one concern. If an issue holds a batch of unrelated changes, sp
 - **The issue.** The full text of the issue, copied into the brief. Then the brief is complete without other documents.
 - **The choices of the human.** Each choice from the Triage comment of the human, if there is one (an issue that the manager agent approved without a comment has none; say that the manager agent approved it), and from all later answers. If the human moved the issue to Active with no comment, write the default or recommended answer for each open question. Write them in the first time. Do not let a review round find them.
 - **Variants.** For a change to a parser, a tree, or media code, the variant list from the issue. See [Variants for parser, tree, and media changes](#variants-for-parser-tree-and-media-changes).
+- **Port parity.** For a change that ports a module, route, or service to another language or runtime, the port parity checklist. See [Port parity checklist](#port-parity-checklist).
 - **Tests.** The cases that the worker must test. If the change touches save code or handoff code, include an edit made while a save is pending, and a side effect that fails. If the change replaces or deletes user data, captures state before an `await`, or sets a mode or session state, include the tests in [Tests for code that replaces user data or awaits](review.md#tests-for-code-that-replaces-user-data-or-awaits). If the change touches a file that the team lists for these classes, write these tests in the brief, and do not delete them.
 - **Acceptance.** How the human will check the result.
 - **The root-cause rule.** Always include it.
@@ -56,6 +57,31 @@ The manager agent adds a row for each other variant of the feature that it knows
 The worker adds at least one test for each row that applies before it marks the pull request ready. In the pull request body, it writes one line for each row: the test that covers it, or "does not apply" with the reason. A row without a test or a reason is not addressed.
 
 The manager agent checks this list before it approves the change in Ready. If a row is not addressed, it sends the change back to In Progress with the missing rows. See [Human Review and Ready](review.md#human-review-and-ready).
+
+## Port parity checklist
+
+<!-- rule:briefs-port-parity -->
+<div class="rule-note" id="rule-briefs-port-parity"><a class="rule-id" href="#rule-briefs-port-parity">briefs-port-parity</a> <a class="rule-reason octicon-issue-opened" href="https://github.com/tangentcode/methodology/issues/421" title="Reason">Reason #421</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
+
+This rule records [methodology #421](https://github.com/tangentcode/methodology/issues/421). In the week of 2026-12-14 to 2026-12-21, the pull requests that ported backend routes from one language to another took the most review rounds. Many findings were the same kind of gap: the new code replied with the same bytes as the old code on the happy path, but it acted differently in the surroundings of the route. Tests that replay recorded replies of the old code do not find these gaps, and the automated reviewer did not find all of them in round 1.
+
+A change is a port when it moves a module, route, or service from one language or runtime to another, and the old code stops serving it.
+
+For each port, the brief has a `## Port parity` section with these items. The team page names the paths, files, and versions of each item for its own stack (see [Platform port parity](team-conventions.md#platform-port-parity)).
+
+1. **Working directory.** Relative paths, such as file roots, static directories, and media, resolve from the same directory as in the old code, also when the old server changed its directory at start.
+2. **Settings.** The port reads its settings from the same merged sources as the old code, such as each environment file of the app, and not only from the process environment.
+3. **Scopes of nested calls.** Each nested call keeps the scope and the authorization of the old route, including legacy keys.
+4. **Runtime and libraries.** The port works on the minimum supported runtime version. The database driver acts as the old driver did: integer size, busy timeout, quoting, and column names for empty results.
+5. **Operating-system cleanup.** Cleanup that the old code got from the operating system stays. For example, child processes stop when the worker stops.
+6. **Retirement and launchers.** The old loader skips each retired module, also when an old configuration still lists it. Each development launcher that starts the backend starts the new code.
+7. **Deleted tests.** Port each test of the retired module, or write why each one is dropped. Never delete coverage.
+8. **One test for each item.** Add at least one test for each item that applies. Start the service with the documented launch command in the test.
+
+The worker adds the tests before it marks the pull request ready. In the pull request body, it writes one line for each item: the test that covers it, or "does not apply" with the reason. An item without a test or a reason is not addressed.
+
+The manager agent checks this list before it approves the change in Ready. If an item is not addressed, it sends the change back to In Progress with the missing items.
 
 ## Template
 
@@ -100,6 +126,21 @@ section for other changes.)
 Add at least one test for each row that applies, before you mark the pull
 request ready. In the pull request body, write one line for each row: the
 test that covers it, or "does not apply" and the reason.
+
+## Port parity
+(For a change that ports a module, route, or service to another language or
+runtime. Use the names of the team page. Delete this section for other changes.)
+1. Working directory: relative paths resolve as in the old code.
+2. Settings: read from the same merged sources as the old code.
+3. Scopes of nested calls: the same as the old route, including legacy keys.
+4. Runtime and libraries: minimum supported runtime; database driver acts as before.
+5. Operating-system cleanup: child processes stop when the worker stops.
+6. Retirement and launchers: the old loader skips the retired module; each
+   development launcher starts the new code.
+7. Deleted tests: port each test of the retired module, or write why it is dropped.
+8. One test for each item that applies, with the documented launch command.
+In the pull request body, write one line for each item: the test that covers
+it, or "does not apply" and the reason.
 
 ## Tests
 - <case>
