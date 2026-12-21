@@ -81,6 +81,8 @@
 
 **Pending.** The former name of the Staging column. The board option id did not change when the column was renamed. Cards kept their status. Tools must match the option id, not the name. See [Staging](#staging).
 
+**Port parity checklist.** The `## Port parity` section of the brief for a change that ports a module, route, or service to another language or runtime. It has one item for each place where a port can act differently from the old code: working directory, settings, scopes of nested calls, runtime and libraries, operating-system cleanup, retirement and launchers, and deleted tests. The worker adds a test or writes a reason for each item, and the manager agent checks the list in Ready. See [Port parity checklist](briefs.md#port-parity-checklist).
+
 **Pre-staging.** A separate checkout of the staging branch, on its own port on the build host. The swarm builds and smoke-tests the next staging there: main, plus every pull request in Human Review and in Ready, plus the pull request in the Staging place. Only a pre-staging that passed is deployed to the staging environment, as a fast swap. See [Pre-staging and the staging redeploy](review.md#pre-staging-and-the-staging-redeploy).
 
 **Preview site.** A staging-like site of the real app, separate from the staging environment. It mirrors the staging branch and has its own data. Before a pull request that a person can see enters the Staging place, the swarm deploys it there, one pull request at a time, checks that the feature works, and takes the screenshots for Human Review or Ready. Then the site resets to the staging branch. See [Screenshots from a preview of the real app](review.md#screenshots-from-a-preview-of-the-real-app).

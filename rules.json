@@ -1353,6 +1353,19 @@
       "ai_enforced": true
     },
     {
+      "id": "briefs-port-parity",
+      "file": "briefs.md",
+      "heading": "Port parity checklist",
+      "text": "A brief for a port to another language or runtime lists the port parity checklist and needs a test or a reason for each item.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 421,
+        "state": "open"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
       "id": "briefs-send-findings",
       "file": "briefs.md",
       "heading": "How to send findings",
@@ -1676,6 +1689,19 @@
         "repo": "tangentcode/methodology",
         "number": 241,
         "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "tc-platform-port-parity",
+      "file": "team-conventions.md",
+      "heading": "Platform port parity",
+      "text": "A port of a Python blueprint to api/ts checks the platform port parity items in AGENTS.md, the brief, and the pull request body.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 421,
+        "state": "open"
       },
       "implementation": [],
       "ai_enforced": true
