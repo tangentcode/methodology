@@ -607,6 +607,19 @@
       "ai_enforced": true
     },
     {
+      "id": "workflow-story-tickets",
+      "file": "workflow.md",
+      "heading": "Story tickets and headline-driven design",
+      "text": "A user-facing ticket has the story label; its author writes the announcement and mockup first, and the announcement is published with a real screenshot when the change reaches production, after the human confirms the post.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 79,
+        "state": "open"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
       "id": "workflow-the-loop",
       "file": "workflow.md",
       "heading": "The loop",
@@ -1577,6 +1590,19 @@
         "repo": "tangentcode/methodology",
         "number": 323,
         "state": "closed"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
+      "id": "tc-announcements",
+      "file": "team-conventions.md",
+      "heading": "Announcements",
+      "text": "Our announcements live in Minneron, backed by their own GitHub repository, and Minneron publishes them as pages on a website.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 79,
+        "state": "open"
       },
       "implementation": [],
       "ai_enforced": true

@@ -23,6 +23,18 @@ Our team also uses short product prefixes in titles. We do not write the full pr
 
 Put the prefix at the start of the title when the work is about that product. Use `mn/avo:` when the work is about the two products. Example: a search box that should filter Recent items in Minavo and Minneron has the title `mn/avo: a search box should filter Recent items`.
 
+## Announcements
+
+<!-- rule:tc-announcements -->
+<div class="rule-note" id="rule-tc-announcements"><a class="rule-id" href="#rule-tc-announcements">tc-announcements</a> <a class="rule-reason octicon-issue-opened" href="https://github.com/tangentcode/methodology/issues/79" title="Reason">Reason #79</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
+
+The general rule is in [Story tickets and headline-driven design](workflow.md#story-tickets-and-headline-driven-design). Our team uses these names:
+
+- Announcements live in Minneron. Their own GitHub repository backs them. They are not issues on a board.
+- Minneron publishes the announcements as pages on a website: the feed or blog of what is new. That website and its publishing path are not built yet. A separate ticket tracks them.
+- A post on X or on the blog goes out through the usual draft-and-confirm path. The human confirms each post.
+
 ## Window names
 
 <!-- rule:tc-window-names -->

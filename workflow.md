@@ -5,6 +5,7 @@
 - **Issue.** Gives one goal, the approach, and the acceptance criteria. Work starts as an issue in Triage. The manager agent triages issues that do not have the `human-review` label. An issue with that label stays in Triage until the human reviews the design and moves it to Backlog. The human also decides what to build in a comment on a Triage issue, or by a move of the issue to Active or to Backlog. A feature request title says what the thing should do, and uses "should". A plain present-tense title is a bug report. Each issue has a type: Feature, Bug, or Task. See [working-agreements.md](working-agreements.md). When that is possible, the issue includes a mockup of how the change should look or work. See [Triage](#triage).
 - **Brief.** The instructions of the manager agent to one worker for one change. A change is a full issue or a named part of one. See [briefs.md](briefs.md).
 - **Pull request.** One for each change of a worker. Its branch starts from main, and it targets main. It starts as a draft. An issue usually becomes one pull request. But you can divide a large issue into many pull requests. Each one has its own worker and branch, and each one names the part of the issue that it covers. Only one of those pull requests is in a flow column at a time. If a follow-up must run at the same time as the first change, for example to supply evidence, make the follow-up a separate issue. A partial pull request refers to the issue without a closing keyword, for example `Part of #N`. Only the pull request that completes the acceptance criteria of the issue uses a closing keyword, such as `Fixes #N`. Thus a merge of a partial change does not close the issue too early. A Dependabot pull request needs no closing link. The author decides (`dependabot[bot]`). Every other step is the normal flow. The title completes the sentence "Merging this pull request will ..." and starts with a verb in the imperative.
+- **Announcement.** The customer-facing text and picture of one story ticket. The author of the issue writes it before the work starts, and it is published when the change reaches production. See [Story tickets and headline-driven design](#story-tickets-and-headline-driven-design).
 - **Board.** One card for each issue or pull request. The column tells what occurs next.
 - **Staging branch.** An integration branch that collects changes for tests on the staging environment. It is never merged into main.
 - **Pre-staging.** A separate checkout of the staging branch, on its own port on the build host. The swarm builds and smoke-tests the next staging there. Only a pre-staging that passed is deployed to the staging environment. See [Pre-staging and the staging redeploy](review.md#pre-staging-and-the-staging-redeploy).
@@ -26,7 +27,7 @@ This rule is from 2026-11-14, 7:21 PM ET, with a label decision at 7:22-7:23 PM 
 - If one pull request fixes more than one issue, it receives every inherited label from each of those issues. Only one of those issues is in Active. The others stay in Backlog until the pull request merges.
 - The swarm tools copy the labels and the milestone when the pull request opens, and again when the issue or the pull request is edited. A sweep backfills existing pull requests that are missing them.
 
-The maintainer expects the `fast-track` label and the `human-review` label. The `human-review` label marks two human checkpoints: design in Triage, and implementation in Human Review. See [The human-review label: two checkpoints](#the-human-review-label-two-checkpoints). The tools copy it from the issue onto the pull request, like `fast-track`. Most tickets do not have it. Those go through staging straight to Ready. The `MinBot-passed` and `swarm` labels are retired. Bots must not invent labels. They may copy an inherited label, such as `fast-track` or `human-review`, from an issue onto its pull request. They must not add `MinBot-passed` or `swarm`. Swarm assignment comes from the Project 4 card or the assignee, not from a label. A state is a column, not a label: there is no `run-ci` label, because whether a pull request is in its test run is shown by the Staging column. The gate checks a MinBot pass comment on the exact head, not a `MinBot-passed` label. The `merge-ready` and `pre-merging` labels are retired with the pre-merging of Ready pull requests (see [Staging-first review](#staging-first-review)). See [The gate at Staging entry](review.md#the-gate-at-staging-entry).
+The maintainer expects the `fast-track` label, the `human-review` label, and the `story` label. The `story` label marks a user-facing ticket that gets an announcement. See [Story tickets and headline-driven design](#story-tickets-and-headline-driven-design). The `human-review` label marks two human checkpoints: design in Triage, and implementation in Human Review. See [The human-review label: two checkpoints](#the-human-review-label-two-checkpoints). The tools copy it from the issue onto the pull request, like `fast-track`. Most tickets do not have it. Those go through staging straight to Ready. The `MinBot-passed` and `swarm` labels are retired. Bots must not invent labels. They may copy an inherited label, such as `fast-track` or `human-review`, from an issue onto its pull request. They must not add `MinBot-passed` or `swarm`. Swarm assignment comes from the Project 4 card or the assignee, not from a label. A state is a column, not a label: there is no `run-ci` label, because whether a pull request is in its test run is shown by the Staging column. The gate checks a MinBot pass comment on the exact head, not a `MinBot-passed` label. The `merge-ready` and `pre-merging` labels are retired with the pre-merging of Ready pull requests (see [Staging-first review](#staging-first-review)). See [The gate at Staging entry](review.md#the-gate-at-staging-entry).
 
 The `slow-track` label is the opposite of `fast-track`. It keeps low-priority work in reserve, so the swarm does not spend the maintainer's tokens on it during the week. An example is a port of working code to another language, with no new features. The tools copy it from the issue onto the pull request, like `fast-track`.
 
@@ -297,6 +298,35 @@ Before this change, [methodology #401](https://github.com/tangentcode/methodolog
 - **Close an umbrella that gets onto the board.** The manager agent does not keep an umbrella open in Backlog or in any other column, and does not write a brief for it. It moves each real piece of work into its own actionable issue, puts the list of tickets in a milestone, a label, or a plan, and closes the umbrella as not planned.
 - **No worker and no pull request.** An umbrella never gets a worker, a brief, or a pull request. A pull request never has a closing link to an umbrella.
 - **A worker that gets an umbrella by mistake.** The worker does not change code and does not call `needs_input`. It writes one comment on the pull request that says the issue is an umbrella, and reports done. The coordinator closes the pull request with no merge, and the manager agent closes the umbrella as above.
+
+### Story tickets and headline-driven design
+
+<!-- rule:workflow-story-tickets -->
+<div class="rule-note" id="rule-workflow-story-tickets"><a class="rule-id" href="#rule-workflow-story-tickets">workflow-story-tickets</a> <a class="rule-reason octicon-issue-opened" href="https://github.com/tangentcode/methodology/issues/79" title="Reason">Reason #79</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
+
+This rule is from 2026-11-15, and the human started it on 2026-12-20 ([methodology #79](https://github.com/tangentcode/methodology/issues/79)).
+
+We use headline-driven design, also called press-release-driven design. Write the customer story first. Before we build a user-facing feature, we write what the customer will see: the benefit in plain words, and a mockup of the screenshot. Then what we ship has value for the end user, and each feature gives one announcement when it reaches production.
+
+- **Story tickets.** Not every ticket is user-facing. A ticket with value that a user can see is a story ticket. It has the `story` label. The issue author or the manager agent adds the label at triage. Only a story ticket gets an announcement. The tools copy the label from the issue onto the pull request, like every other label. See [Milestones and labels](#milestones-and-labels).
+- **Three documents.** A story ticket has three documents that go together:
+  1. The issue: the discussion and the design, with the mockup. See [Triage](#triage).
+  2. The announcement: the customer-facing text and the picture that we will publish.
+  3. The pull request: the implementation.
+- **The author writes the announcement first.** The author of the issue writes the announcement when the issue is written, before a worker starts. It has a headline, one or two sentences about the benefit in plain words, and the mockup. The author follows the style guide of the team. An editor bot can make the text better. The issue links its announcement.
+- **Where the announcement lives.** Announcements are not issues. They live in the announcement home of the team, which publishes them to a feed or a blog. Anybody can see what is new at any time. [team-conventions.md](team-conventions.md#announcements) names our announcement home.
+- **On release.** When the change of a story ticket reaches production, the swarm replaces the mockup in the announcement with a real screenshot of the preview site or the production site. See [Screenshots from a preview of the real app](review.md#screenshots-from-a-preview-of-the-real-app). Then the announcement is ready to publish.
+- **The human confirms each post.** An announcement is published only through the usual draft-and-confirm path: an agent writes the draft, and the human confirms it before it goes out. An agent does not post on its own.
+- **Other tickets.** A ticket without the `story` label needs no announcement. A bug fix, a refactor, or a change to the tools is usually not a story ticket.
+
+Example of an announcement, written before the work starts:
+
+```
+New: Undo with the back button
+[mockup: outline view, back arrow highlighted, toast "Undid: moved 'Intro'"]
+Pressing Back now undoes your last outline change, so you can explore freely.
+```
 
 ## The loop
 
