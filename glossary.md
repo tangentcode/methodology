@@ -2,6 +2,8 @@
 
 **Active.** The column for open issue cards that are assigned to the swarm. Each one does not have the `work2` label, and each one has exactly one open linked pull request in a flow column (In Progress, Auto Review, Needs Input, Staging, Human Review, or Ready). The number of cards in Active equals the number of pull requests in those flow columns that belong to issues without the `work2` label. A pull request of a `work2` issue still moves through the flow columns, but it does not count in that total. A pull request in a flow column belongs to exactly one Active issue. If one pull request fixes more than one issue, only one of those issues is in Active. An Active issue has only one pull request in a flow column at a time. If a follow-up must run at the same time as the first change, make the follow-up a separate issue. A move of an issue to this column, with no comment, is sufficient approval to start its worker.
 
+**Announcement.** The customer-facing text and picture of one story ticket: a headline, the benefit in plain words, and a mockup. The author of the issue writes it before the work starts. When the change reaches production, the mockup is replaced with a real screenshot, and the human confirms the post. Announcements live outside the board, in the announcement home of the team. See [Story tickets and headline-driven design](workflow.md#story-tickets-and-headline-driven-design).
+
 **Automated reviewer.** A code review service. It reads a pull request and writes findings with priorities.
 
 **Backlog.** The column for issues that have an approved plan and that no pull request has started yet. Issues set the scope. Pull requests move the work through the other columns.
@@ -36,6 +38,8 @@
 
 
 **Head.** The latest commit on the branch of a pull request. Checks apply only to the current head.
+
+**Headline-driven design.** Also called press-release-driven design. Write the customer story of a user-facing feature first: the announcement, with the benefit in plain words and a mockup. Then build the feature. See [Story tickets and headline-driven design](workflow.md#story-tickets-and-headline-driven-design).
 
 **Human owner.** The person who reviews the design of each `human-review` issue in Triage and moves it to Backlog, decides the Triage issues that need real input (product direction, spending money, or a security trade-off), tests the changes in Human Review on staging, approves them by moving their cards to Ready, and deploys to production. The human does not merge to main. See [The human-review label: two checkpoints](workflow.md#the-human-review-label-two-checkpoints).
 
@@ -102,6 +106,8 @@
 **Start hold.** A hold on work that cannot be built yet, because it needs a ticket that did not land. The card is in the Blocked column and never starts. When the hold lifts, an issue goes to Backlog and a pull request goes to In Progress. See [Start holds and merge holds](dependencies.md#start-holds-and-merge-holds).
 
 **Stop the line.** The rule that tickets on the methodology board (Project 6) are picked before the tickets of every other board. The cross-board order is: methodology tickets, then fast-track tickets on other boards, then regular tickets on other boards. A methodology ticket is not labeled `fast-track` automatically. Within the methodology board, the usual pick order applies. See [Stop the line: the methodology board comes first](workflow.md#stop-the-line-the-methodology-board-comes-first).
+
+**Story ticket.** A ticket with value that a user can see. It has the `story` label, and only a story ticket gets an announcement. See [Story tickets and headline-driven design](workflow.md#story-tickets-and-headline-driven-design).
 
 **Swarm assignment.** An issue is assigned to the swarm when it is on the Project 4 card or has the swarm assignee. The `swarm` label is retired. Do not add it. An issue in Active must be assigned in this way. It must also have exactly one open linked pull request in a flow column, and it must not have the `work2` label.
 

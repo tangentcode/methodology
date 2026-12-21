@@ -46,7 +46,7 @@ For a new project, start with [adopting.md](adopting.md).
 |---|---|
 | [principles.md](principles.md) | General principles. The first is to optimize for human attention |
 | [roles.md](roles.md) | Who does what, and what each role must not do |
-| [workflow.md](workflow.md) | Triage, the two human-review checkpoints, board columns, the loop, the definitions of ready and done, and incident reports |
+| [workflow.md](workflow.md) | Triage, the two human-review checkpoints, story tickets and announcements, board columns, the loop, the definitions of ready and done, and incident reports |
 | [dependencies.md](dependencies.md) | How to record that one ticket waits on another, the Blocked column, start holds and merge holds, and the unblock step on merge |
 | [review.md](review.md) | Review layers, the round limit, the root-cause rule, the gate at Staging entry, and Human Review and Ready |
 | [tooling.md](tooling.md) | The coordinator tools that run the loop: events, the tick, the gate commands, the lock, and the API budget |
