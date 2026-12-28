@@ -119,7 +119,7 @@
 
 **Unblock step.** The swarm step that runs when an item lands. It finds what the item blocks, checks that every other blocker of each of those landed, and lifts the hold only then. A blocker that closed without landing does not count. It sends the item to the replanning path. See [What happens on merge](dependencies.md#what-happens-on-merge).
 
-**Variant list.** The `## Variants` section of a parser, tree, or media issue and of its brief. The manager agent fills it in at Triage, with one row for each variant class: nested or grouped, many, empty and edge, Unicode and bad input, and undo and redo. The worker adds a test for each row that applies, and the manager agent checks the list in Ready. See [Variants for parser, tree, and media changes](briefs.md#variants-for-parser-tree-and-media-changes).
+**Variant list.** The `## Variants` section of a parser, tree, or media issue and of its brief. The manager agent fills it in at Triage, with one row for each variant class: nested or grouped, many, empty and edge, Unicode and bad input, undo and redo, and edit sequences. The worker adds a test for each row that applies, and the manager agent checks the list in Ready. See [Variants for parser, tree, and media changes](briefs.md#variants-for-parser-tree-and-media-changes).
 
 **work2.** A label that keeps an issue in Inbox, even when the issue has a linked pull request. The pull request of a `work2` issue still moves through the flow columns in the usual way, but it does not move the issue out of Inbox and it does not count in the Active total.
 
