@@ -51,10 +51,13 @@ For each such issue, the manager agent fills in a `## Variants` list at Triage, 
 3. **Empty and edge.** An empty input, a single item, all items silent or hidden, the first and the last item.
 4. **Unicode and bad input.** Surrogate pairs, wide characters, bad escapes, input that is cut short, malformed input.
 5. **Undo and redo.** The change can be undone and done again, and the state after undo is the state before the change.
+6. **Edit sequences.** For a change to timeline, outline, or media editing. Apply each edit that the change adds, then each other edit that touches the same line, clip, or stream (cut, restore, split, join, delete a stream, undo and redo), in both orders. The state after the sequence must match the state from the same edits done in one step, including hidden or cut-out parts and linked video.
+
+Row 6 records [methodology #430](https://github.com/tangentcode/methodology/issues/430). In the week of 2026-12-21 to 2026-12-28, late Codex rounds on timeline and outline editing found the same kind of gap: one edit was right on its own, but the state that it left was wrong after a later, different edit. Examples: a cut and then a split lost the metadata of the removed video stream, and a cut, a deleted camera stream, and then a split lost the exclusion of that stream in the split half.
 
 The manager agent adds a row for each other variant of the feature that it knows. The brief copies the list into its `## Variants` section.
 
-The worker adds at least one test for each row that applies before it marks the pull request ready. In the pull request body, it writes one line for each row: the test that covers it, or "does not apply" with the reason. A row without a test or a reason is not addressed.
+The worker adds at least one test for each row that applies before it marks the pull request ready. In the pull request body, it writes one line for each row: the test that covers it, or "does not apply" with the reason. For the edit sequences row, it adds a test for each sequence that applies, and names each sequence with its test. A row without a test or a reason is not addressed.
 
 The manager agent checks this list before it approves the change in Ready. If a row is not addressed, it sends the change back to In Progress with the missing rows. See [Human Review and Ready](review.md#human-review-and-ready).
 
@@ -123,9 +126,15 @@ section for other changes.)
 3. Empty and edge (empty, one item, all silent or hidden): <case, or "does not apply" and why>
 4. Unicode and bad input (surrogate pairs, bad escapes, cut-short input): <case, or "does not apply" and why>
 5. Undo and redo: <case, or "does not apply" and why>
+6. Edit sequences (timeline, outline, or media editing: each new edit with each
+   other edit of the same line, clip, or stream (cut, restore, split, join, delete
+   a stream, undo and redo), in both orders; the state matches the same edits done
+   in one step, with hidden or cut-out parts and linked video): <each sequence, or
+   "does not apply" and why>
 Add at least one test for each row that applies, before you mark the pull
 request ready. In the pull request body, write one line for each row: the
-test that covers it, or "does not apply" and the reason.
+test that covers it, or "does not apply" and the reason. For row 6, add a test
+for each sequence that applies, and name each sequence with its test.
 
 ## Port parity
 (For a change that ports a module, route, or service to another language or
