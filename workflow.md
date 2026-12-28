@@ -68,19 +68,19 @@ When the swarm picks the next ticket across boards, it uses this order:
 | Column | Holds | Who moves the card in |
 |---|---|---|
 | Inbox | Items that are out of the flow for now. After launch, new tickets from customers. A sandboxed agent reviews each ticket, does the steps to see the problem (if there is a problem), and suggests what to do. Issues with the `work2` label stay here, even when they have a linked pull request | All |
-| Discuss | Issues that need careful thought or a conversation. They wait here so that simple Triage items move first | Human |
 | Triage | Open issues only. New issues arrive here, including tickets that are not yet worked out. Nothing enters Backlog until the ticket is right. The manager agent reviews each new one that does not have the `human-review` label, usually the same day, and moves it to Backlog, merges it into a duplicate, or closes it. An issue with the `human-review` label stays here until the human reviews the design and moves it to Backlog. Bots must never move that issue out of Triage. An untagged issue also stays here when it needs real input from the human: a decision about product direction, spending money, or a security trade-off. That issue carries a one-line question for the human. See [The human-review label: two checkpoints](#the-human-review-label-two-checkpoints) | Coordinator (in), manager agent (out, no label), human (out, `human-review`) |
+| Discuss | Issues that need careful thought or a conversation. They wait here so that simple Triage items move first | Human |
 | Backlog | Open issues only. Each one has an approved plan, but it is not in the current sprint. Workers can take these lower-priority issues when they have time | Human or coordinator |
 | Active | Open issues only. Each one is assigned to the swarm, does not have the `work2` label, and has exactly one open linked pull request in a flow column (In Progress, Auto Review, Needs Input, Staging, Human Review, or Ready). The number of cards in Active equals the number of pull requests in those flow columns that belong to issues without the `work2` label | Coordinator |
 | In Progress | Draft pull requests for active issues. A worker works on each one now | Coordinator |
 | Auto Review | Pull requests that are marked ready. The worker is finished, and the automated, adversarial reviewer runs. When the review is clean and the post-check passes on the current head, the pull request keeps waiting here for the Staging place. Its MinBot pass comment on the exact head shows that it waits. A change that a person can see also stays here during the preview check | Coordinator |
-| Needs Input | Draft pull requests where the worker needs more information. The latest comment is a question from the worker or the coordinator that a human must answer. Examples: a missing decision, configuration, credential, or service. A comment alone does not move the card, except when it is the human's answer to that question. When the human answers that question in a comment on the pull request or the issue himself, that comment is his answer. The coordinator picks it up, acts on it, and moves the card on. It does not ask the same question again in chat, and it does not leave the card stuck. A comment that is not an answer does not move the card. The human can also move the card out | Coordinator (in), coordinator or human (out) |
 | Staging | The Staging place. It holds zero or one pull request: the one that the swarm is now putting on staging. In this column the swarm runs the tests on the exact head, merges the pull request into pre-staging (main plus every pull request in Human Review and in Ready), smoke-tests the result, redeploys staging from the pre-staging that passed, and runs the gate. The card leaves as soon as that is done: to Human Review when the pull request has the `human-review` label, otherwise to Ready. A failure sends the card to In Progress. This column was formerly named Pending. See [The Staging place](#the-staging-place) | Coordinator, from Auto Review |
 | Human Review | Finished pull requests that have the `human-review` label and are already on the staging environment. They wait on the human to test them there. There is no cap and no slot count. The human approves a pull request by moving its card to Ready, never by pressing merge. Every pull request in this column merges cleanly with main and with every other pull request in this column. See [Staging-first review](#staging-first-review) | Coordinator (in), human (out) |
 | Ready | Finished pull requests that are on the staging environment and wait on the manager agent of the board to review them there and merge them to main. A pull request without the `human-review` label comes here from Staging. A pull request with that label comes here only when the human moves its card from Human Review. That move is his approval. When a card enters Ready, the swarm script wakes the manager agent with a plain HTTP call. The manager agent merges to main right away. At most one pull request without the `human-review` label is in Staging or Ready at a time. See [Staging-first review](#staging-first-review) | Coordinator (from Staging), human (from Human Review) |
 | Done | Pull requests that are merged to main | The manager agent, or the board on merge |
-| Canceled | Closed pull requests that will not merge. This is an error state: work started that must not have started | Human or coordinator |
+| Needs Input | Draft pull requests where the worker needs more information. The latest comment is a question from the worker or the coordinator that a human must answer. Examples: a missing decision, configuration, credential, or service. A comment alone does not move the card, except when it is the human's answer to that question. When the human answers that question in a comment on the pull request or the issue himself, that comment is his answer. The coordinator picks it up, acts on it, and moves the card on. It does not ask the same question again in chat, and it does not leave the card stuck. A comment that is not an answer does not move the card. The human can also move the card out | Coordinator (in), coordinator or human (out) |
 | Blocked | Issues and pull requests that wait only on other tickets that did not land yet. Each one has a native "blocked by" relationship to each blocker and the `blocked` label. A blocked card never starts, and the merge gates skip it. When its last blocker lands, the unblock step removes the label and moves an issue to Backlog and a pull request to In Progress. This column was formerly named Parked. It is not the same as [parking a worker session](#park-a-worker-session). See [dependencies.md](dependencies.md) | Coordinator (in), unblock step (out) |
+| Canceled | Closed pull requests that will not merge. This is an error state: work started that must not have started | Human or coordinator |
 
 The Staging column was formerly named Pending, and the Blocked column was formerly named Parked. The board option ids did not change, so no card lost its status. Tools must match the option id, not the name. The old meaning of Parked ("we decided not to merge it yet") is retired.
 
@@ -104,7 +104,33 @@ A comment from the human on a pull request in Human Review does not move the car
 
 Automation must act directly on these column-move events.
 
-Discuss is a side column. It is not a step in the loop. It holds issues that need careful thought or a conversation. They wait here so that simple Triage items move first. The coordinator does not start a worker for a Discuss item. It does not count a Discuss item as waiting on the human. The human writes comments on the issue. The agent then writes the issue body again to agree with the answers. This continues until the issue is ready for Backlog or Active. Agents do not move the card forward themselves. On a board that also has Inbox and Triage, Discuss is after Inbox and before Triage.
+Discuss is a side column. It is not a step in the loop. It holds issues that need careful thought or a conversation. They wait here so that simple Triage items move first. The coordinator does not start a worker for a Discuss item. It does not count a Discuss item as waiting on the human. The human writes comments on the issue. The agent then writes the issue body again to agree with the answers. This continues until the issue is ready for Backlog or Active. Agents do not move the card forward themselves. On a board that also has Inbox and Triage, Discuss is after Triage and before Backlog. It has a place in the column sequence because an issue that leaves it goes to Backlog or Active.
+
+### Keep the columns in progression order
+
+<!-- rule:workflow-column-order -->
+<div class="rule-note" id="rule-workflow-column-order"><a class="rule-id" href="#rule-workflow-column-order">workflow-column-order</a> <a class="rule-reason octicon-issue-opened" href="https://github.com/tangentcode/methodology/issues/432" title="Reason">Reason #432</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
+
+Keep the board columns in the order in which a card moves through the workflow, from left to right. Do this each time you add, rename, or remove a column. A person who reads the board from left to right then sees the path of a card.
+
+The rule applies in two places:
+
+- The options of the Status field in the GitHub Project.
+- Each board view that shows the columns, such as the Kanban view and the Table view of the swarm.
+
+For example, a board with staging and a merge queue has this main sequence:
+
+`Inbox -> Triage -> Discuss -> Backlog -> Active -> In Progress -> Auto Review -> Human Review -> Pre-Merge -> Merge Queue -> Merging -> Ready -> Done`
+
+- **Side states.** Needs Input, Blocked, Deferred, and Canceled are hold or side states. Keep them together in one group, after Done. Do not put them between the steps of the main sequence. Use the same group on every board.
+- **A smaller set of columns.** A board that does not have all these columns keeps the others in the same sequence. For example, on a board with no Merging column, Ready is immediately before Done. A board with a Staging column has it between Auto Review and Human Review.
+- **A new column.** Put it between the step that a card comes from and the step that the card goes to. Do not leave it at the end of the list, where a tool usually adds it.
+- **A renamed column.** If the new name means a different step, move the column to the place of that step.
+- **Keep the option ids.** When you change the options through the GitHub API, read the current options first, then send the full list in the new order. Include the `id` of each existing option. The list that you send replaces the old one, and an option without its `id` can clear the Status of its cards.
+- **Check all the views.** After the change, compare the Status options and each board view with the sequence. A view with its own column order in code needs its own fix.
+
+The reason is [tangentswarm #892](https://github.com/tangentcode/tangentswarm/issues/892). Ready was before Merging on the board, but it belongs between Merging and Done.
 
 ### Issues and pull requests on the board
 

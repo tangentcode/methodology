@@ -15,7 +15,7 @@ The examples come from the original team. In that team, MethBot is the manager a
 
 ## 1. The board
 
-- [ ] **The columns.** A single-select Status field with these options: Inbox, Deferred, Discuss, Triage, Backlog, Active, In Progress, Auto Review, Needs Input, Staging, Human Review, Ready, Done, Canceled, and Parked.
+- [ ] **The columns.** A single-select Status field with these options, in this sequence: Inbox, Triage, Discuss, Backlog, Active, In Progress, Auto Review, Staging, Human Review, Ready, Done, Needs Input, Parked, Deferred, and Canceled.
   - Why: each column tells what occurs next to a card. The tools read the column to decide what to do. The manager agent reads it to find its work.
   - Verify: list the options of the Status field (for example `gh project field-list N --owner ORG`). Compare them with the table below.
   - If missing: a tool that tries to move a card to a missing column fails. For example, a board with no Parked column cannot hold a card in Parked, and a sweep that expects it reports an error.
@@ -23,22 +23,27 @@ The examples come from the original team. In that team, MethBot is the manager a
   | Column | Meaning |
   |---|---|
   | Inbox | Out of the flow for now, or a new ticket from a customer |
-  | Deferred | Work that the team put off on purpose. Issues and draft pull requests wait here until a person moves them back. It is not a step in the loop |
-  | Discuss | Issues that need thought or a conversation before Triage |
   | Triage | New issues. The manager agent triages each one that does not have the `human-review` label |
+  | Discuss | Issues that need thought or a conversation before Backlog |
   | Backlog | Approved issues that wait for a worker |
   | Active | Issues that a worker builds now. Each one has one open pull request in a flow column |
   | In Progress | Draft pull requests that a worker changes now |
   | Auto Review | Ready pull requests under automated review, then waiting for the Staging place |
-  | Needs Input | Draft pull requests that wait on an answer from a person |
   | Staging | The Staging place: zero or one pull request that the swarm puts on staging now (formerly Pending) |
   | Human Review | Staged pull requests with the `human-review` label. Only the human moves them out |
   | Ready | Staged pull requests that wait for the manager agent to review and merge them |
   | Done | Merged pull requests and their closed issues |
-  | Canceled | Closed pull requests that did not merge, and issues closed as not planned |
+  | Needs Input | Draft pull requests that wait on an answer from a person |
   | Parked | Draft pull requests with real work that the team decided not to merge yet |
+  | Deferred | Work that the team put off on purpose. Issues and draft pull requests wait here until a person moves them back. It is not a step in the loop |
+  | Canceled | Closed pull requests that did not merge, and issues closed as not planned |
 
   See [Board columns](workflow.md#board-columns) for the full rules of each column.
+
+- [ ] **The column order.** The columns are in the order in which a card moves through the workflow, from left to right. The side states are together after Done. Keep this order each time you add, rename, or remove a column. See [Keep the columns in progression order](workflow.md#keep-the-columns-in-progression-order).
+  - Why: a person reads the board from left to right. A column in the wrong place shows a path that no card takes.
+  - Verify: compare the order of the Status options, and of each board view (for example the Kanban view and the Table view of the swarm), with the table above.
+  - If missing: a new column stays where the tool put it. In the original team, Ready was before Merging. See [tangentswarm #892](https://github.com/tangentcode/tangentswarm/issues/892).
 
 - [ ] **The option ids in the config.** The swarm config maps each column to its option id. Tools match a column by its id, not by its name.
   - Why: a person can rename a column. The id does not change, so no card loses its status. The Staging column kept the option id of Pending for this reason.

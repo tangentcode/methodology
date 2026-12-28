@@ -27,19 +27,19 @@ Make one board for the repository. Give it a single-select status field with the
 | Column | Put a card here when | Card type |
 |---|---|---|
 | Inbox | The item is out of the flow for now, or it is a new ticket from a customer. Issues with the `work2` label stay here, even when they have a linked pull request | issue |
-| Discuss | The issue needs careful thought or a conversation. It waits here so that simple Triage items move first | issue |
 | Triage | A new issue, or a ticket that is not yet worked out. The manager agent triages issues that do not have the `human-review` label. An issue with that label stays here until the human reviews the design and moves it to Backlog. An untagged issue stays only when the human must decide, or when the ticket is not yet worked out | issue |
+| Discuss | The issue needs careful thought or a conversation. It waits here so that simple Triage items move first | issue |
 | Backlog | The plan is approved, but it is not in the current sprint | issue |
 | Active | The issue is assigned to the swarm, it does not have the `work2` label, and it has exactly one open linked pull request in a flow column (In Progress, Auto Review, Needs Input, Staging, Human Review, or Ready). The number of cards in Active equals the number of pull requests in those flow columns that belong to issues without the `work2` label | issue |
 | In Progress | A worker works on the draft pull request now | draft pull request |
 | Auto Review | The worker is finished, and the automated reviewer reviews the change. When the review is clean and the post-check passed, the pull request waits here for the Staging place | ready pull request |
-| Needs Input | The latest comment is a question from a worker or the coordinator that a human must answer. A comment alone does not move the card, except when it is the human's answer to that question. When the human answers in a comment on the pull request or the issue himself, that comment is his answer. The coordinator picks it up, acts on it, and moves the card on. A comment that is not an answer does not move the card. The human can also move it to In Progress | draft pull request |
 | Staging | The Staging place: zero or one pull request. The swarm runs the tests on the head, merges the pull request into pre-staging (main plus every Human Review and Ready pull request), smoke-tests it, redeploys the staging environment, and runs the gate. This column was formerly named Pending. Then the card goes to Human Review (with the `human-review` label) or to Ready | ready pull request |
 | Human Review | The issue or the pull request has the `human-review` label, so the pull request always goes here from Staging, with no exceptions, before Ready. It is already on the staging environment. There is no cap. The human tests it there and approves it by moving the card to Ready. He never presses merge. To reject it, he comments first, then moves the card to In Progress | ready pull request |
 | Ready | The pull request is on the staging environment. The manager agent of the board reviews it there and merges it to main. A pull request without the `human-review` label comes here from Staging. A pull request with that label comes here when the human moves its card. At most one pull request without the label is in Staging or Ready at a time | ready pull request |
 | Done | The manager agent merged it to main | merged pull request |
-| Canceled | The pull request is closed and not merged | closed pull request |
+| Needs Input | The latest comment is a question from a worker or the coordinator that a human must answer. A comment alone does not move the card, except when it is the human's answer to that question. When the human answers in a comment on the pull request or the issue himself, that comment is his answer. The coordinator picks it up, acts on it, and moves the card on. A comment that is not an answer does not move the card. The human can also move it to In Progress | draft pull request |
 | Blocked | The item waits only on other tickets that did not land yet. It has a native "blocked by" relationship and the `blocked` label. It never starts, and the merge gates skip it. This column was formerly named Parked. It is not the same as [parking a worker session](workflow.md#park-a-worker-session). See [dependencies.md](dependencies.md) | issue or draft pull request |
+| Canceled | The pull request is closed and not merged | closed pull request |
 
 The Staging column was formerly named Pending, and the Blocked column was formerly named Parked. The board option ids did not change, so no card lost its status. Tools must match the option id, not the name. See [workflow.md](workflow.md#board-columns) for the full meaning of each column.
 
@@ -47,6 +47,7 @@ Every board has a Triage column, including the board that tracks this methodolog
 
 Board settings:
 
+- [ ] The columns are in the order in which a card moves through the workflow, from left to right, with the side states together after Done. Check this again each time you add, rename, or remove a column, in the status field and in each board view. See [Keep the columns in progression order](workflow.md#keep-the-columns-in-progression-order).
 - [ ] Each pull request card has a Status. Use In Progress for drafts and for pull requests that still get pushes. Use Auto Review, with a review request, for all others.
 - [ ] If the tracker can do it, add new issues and pull requests of the repository to the board automatically.
 - [ ] When a pull request merges, move its card to Done automatically.
