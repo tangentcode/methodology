@@ -492,6 +492,19 @@
       "ai_enforced": true
     },
     {
+      "id": "workflow-column-order",
+      "file": "workflow.md",
+      "heading": "Keep the columns in progression order",
+      "text": "Board columns stay in the left-to-right order in which a card moves through the workflow, in the Status options and in each board view, with the side states grouped after Done.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 432,
+        "state": "open"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
       "id": "workflow-issues-and-prs",
       "file": "workflow.md",
       "heading": "Issues and pull requests on the board",
