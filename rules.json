@@ -54,6 +54,10 @@
       "rules": false,
       "why": "A proposal, not an adopted rule."
     },
+    "proposals/tangentswarm-cleanup.md": {
+      "rules": false,
+      "why": "A proposal, not an adopted rule."
+    },
     "review.md": {
       "rules": true
     },
