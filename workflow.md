@@ -150,7 +150,7 @@ When the coordinator starts a worker, the worker pushes a first commit on its br
 
 If the issue has open questions when the human moves it to Active, the worker takes the default or recommended answer and builds it. It does not ask the human again for those questions. It states which default it took in the pull request body. The card does not go to Needs Input for those questions.
 
-Active holds only open issues that are assigned to the swarm, that do not have the `work2` label, and that have exactly one open linked pull request in a flow column (In Progress, Auto Review, Needs Input, Staging, Human Review, or Ready). The number of cards in Active equals the number of pull requests in those flow columns that belong to issues without the `work2` label. A pull request of a `work2` issue still moves through the flow columns, but it does not have an Active issue card and it does not count in that total. A pull request in a flow column belongs to exactly one Active issue. If one pull request fixes more than one issue, only one of those issues is in Active, and the others stay in Backlog until the pull request merges. An Active issue has only one pull request in a flow column at a time. If a follow-up must run at the same time as the first change, make the follow-up a separate issue. The pull request card of an Active issue moves through the flow columns. Do not move the issue card through those columns. Do not remove the issue from the board while that linked pull request is open.
+Active holds only open issues that are assigned to the swarm, that do not have the `work2` label, and that have exactly one open linked pull request in a flow column (In Progress, Auto Review, Needs Input, Staging, Human Review, or Ready). The number of cards in Active equals the number of pull requests in those flow columns that belong to issues without the `work2` label. A pull request of a `work2` issue still moves through the flow columns, but it does not have an Active issue card and it does not count in that total. A pull request in a flow column belongs to exactly one Active issue. One pull request can fix more than one issue only as the section [One pull request for several issues](#one-pull-request-for-several-issues) says. Then all of those issues are in Active. An Active issue has only one pull request in a flow column at a time. If a follow-up must run at the same time as the first change, make the follow-up a separate issue. The pull request card of an Active issue moves through the flow columns. Do not move the issue card through those columns. Do not remove the issue from the board while that linked pull request is open.
 
 When the issue no longer has exactly one open linked pull request in a flow column, it goes out of Active. If a pull request used `Fixes` (or an equivalent closing phrase) and GitHub closed the issue, the issue card goes to Done. If the issue is still open, it goes back to Triage or Backlog, as necessary.
 
@@ -324,6 +324,23 @@ Before this change, [methodology #401](https://github.com/tangentcode/methodolog
 - **Close an umbrella that gets onto the board.** The manager agent does not keep an umbrella open in Backlog or in any other column, and does not write a brief for it. It moves each real piece of work into its own actionable issue, puts the list of tickets in a milestone, a label, or a plan, and closes the umbrella as not planned.
 - **No worker and no pull request.** An umbrella never gets a worker, a brief, or a pull request. A pull request never has a closing link to an umbrella.
 - **A worker that gets an umbrella by mistake.** The worker does not change code and does not call `needs_input`. It writes one comment on the pull request that says the issue is an umbrella, and reports done. The coordinator closes the pull request with no merge, and the manager agent closes the umbrella as above.
+
+### One pull request for several issues
+
+<!-- rule:workflow-combined-pull-request -->
+<div class="rule-note" id="rule-workflow-combined-pull-request"><a class="rule-id" href="#rule-workflow-combined-pull-request">workflow-combined-pull-request</a> <a class="rule-reason octicon-issue-opened" href="https://github.com/tangentcode/tangentswarm/issues/988" title="Reason">Reason tangentswarm#988</a> <a class="rule-impl octicon-git-merge" href="https://github.com/tangentcode/tangentswarm/pull/990" title="Implementation">tangentswarm#990</a></div>
+<!-- /rule -->
+
+A pull request in a flow column belongs to exactly one Active issue. There are two exceptions. A pull request can close several Active issues when:
+
+- **The issues are linked as parent and child, and the pull request closes both.** The link is a native sub-issue, or an item in the `Child issues` section of the parent. Sibling issues count only when the pull request also closes their parent.
+- **The human or the board owner bot approved the combined scope.** The approval is one line in a comment on the pull request, and it names every issue: `Combined scope approved: #12, #13`. An issue that is added later needs a new line. `Combined scope not approved` ends the approval. The newest line wins.
+
+Each issue that the pull request closes is taken by that pull request. All of them are in Active while it is open. The launcher does not start a second worker for them, the sanity check accepts them, and the sweep does not move them to Backlog. Such a pull request counts once for each of its issues in the Active total.
+
+Any other pull request with two or more Active issues goes to Needs Input. Split it, change the extra closing links to "Part of", or get the approval.
+
+A closing link closes the issue at the merge. Close a parent only when the pull request completes it. When other child issues stay open, write "Part of" for the parent. A parent that only tracks other tickets is an umbrella, and no pull request closes it. See [Umbrella and tracking issues](#umbrella-and-tracking-issues).
 
 ### Story tickets and headline-driven design
 

@@ -620,6 +620,25 @@
       "ai_enforced": true
     },
     {
+      "id": "workflow-combined-pull-request",
+      "file": "workflow.md",
+      "heading": "One pull request for several issues",
+      "text": "One pull request closes several Active issues only when they are linked as parent and child, or when the human or the board owner bot approved the combined scope.",
+      "reason": {
+        "repo": "tangentcode/tangentswarm",
+        "number": 988,
+        "state": "open"
+      },
+      "implementation": [
+        {
+          "kind": "pr",
+          "repo": "tangentcode/tangentswarm",
+          "number": 990
+        }
+      ],
+      "ai_enforced": false
+    },
+    {
       "id": "workflow-story-tickets",
       "file": "workflow.md",
       "heading": "Story tickets and headline-driven design",
