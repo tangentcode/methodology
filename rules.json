@@ -198,6 +198,26 @@
       "file": "dependencies.md",
       "heading": "Example: the gs-phaser chain",
       "why": "An example of the rules above it."
+    },
+    {
+      "file": "review.md",
+      "heading": "The basic rule",
+      "why": "Part of the rule review-test-tiers."
+    },
+    {
+      "file": "review.md",
+      "heading": "A red hourly run",
+      "why": "Part of the rule review-test-tiers."
+    },
+    {
+      "file": "review.md",
+      "heading": "One test suite at a time on tcode",
+      "why": "Part of the rule review-test-tiers."
+    },
+    {
+      "file": "review.md",
+      "heading": "Each repository",
+      "why": "Part of the rule review-test-tiers."
     }
   ],
   "rules": [
@@ -974,6 +994,19 @@
           "sha": "5faa880d7902f8266e07ad7c9a1f12a497228fed"
         }
       ],
+      "ai_enforced": true
+    },
+    {
+      "id": "review-test-tiers",
+      "file": "review.md",
+      "heading": "Test tiers",
+      "text": "Every board repository runs a fast unit tier at merge and deploy, and the full suite hourly on main; a red hourly run gets a bug ticket from the board bot; one test suite runs at a time on tcode through the shared serial lock.",
+      "reason": {
+        "repo": "tangentcode/tangentswarm",
+        "number": 1026,
+        "state": "open"
+      },
+      "implementation": [],
       "ai_enforced": true
     },
     {
