@@ -53,6 +53,41 @@ The maintainer set this policy on 2026-11-07. Before that, on the same day, pull
 - Before each staging deploy, the swarm runs a quick smoke test of the merged result in pre-staging. See [Pre-staging and the staging redeploy](#pre-staging-and-the-staging-redeploy). After a merge into the staging branch, the shared build machine runs only quick staging smoke checks. It makes sure of the deployed commit and the site authentication, and it runs a remote smoke test. It never runs full suites.
 - A pull request leaves the Staging place only when each Linux test workflow that applies has a green manual run on the current head. The coordinator looks up those workflow runs by the head SHA, not the pull request check list, because a manual run is attached to the branch and the commit, not automatically as a pull request check. A later skipped pull-request run on the same head must not hide an earlier green manual run. A skipped run is not green, except for a workflow that the path filters of the change skip, which does not apply. The results of an older head do not count. The tests do not check the merge of the pull request with other work. The smoke test of the merged result does.
 
+## Test tiers
+
+<!-- rule:review-test-tiers -->
+<div class="rule-note" id="rule-review-test-tiers"><a class="rule-id" href="#rule-review-test-tiers">review-test-tiers</a> <a class="rule-reason octicon-issue-opened" href="https://github.com/tangentcode/tangentswarm/issues/1026" title="Reason">Reason tangentswarm#1026</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
+
+This rule is from 2026-12-30, 10:00 AM ET. The maintainer decided that tangentswarm follows the same basic test rules as platform, and that these rules are written here. Platform has followed them since 2026-12-28 ([platform #1363](https://github.com/tangentcode/platform/issues/1363), [tangentswarm #918](https://github.com/tangentcode/tangentswarm/issues/918), [PR #950](https://github.com/tangentcode/tangentswarm/pull/950)). Where the older text in [Tests and CI](#tests-and-ci) says that full suites run in GitHub Actions, this section is the current rule for the repositories below: their full suites run hourly on main, on tcode.
+
+### The basic rule
+
+Every board's repositories follow the same basic rule. There are two tiers:
+
+- **Fast unit tier, at merge and deploy.** The checks before a merge, and the deploy, run only the repository's fast unit tests. They do not run the full suite, heavy integration tests, or drives of the real app. The unit tier is a fixed, named set of tests. It is not a guess about which tests a change can touch.
+- **Full suite, hourly on main.** Once an hour, on tcode, the full suite of main runs, and only when main has new merges since the last finished run. Every run that executes reports its result where people can see it.
+
+Workers still run only the test files they add or change, through the shared test slot.
+
+### A red hourly run
+
+- Each run that executes posts a commit status on the tested main commit and a report comment on the repository's results issue. It also tells the board bot.
+- When the run is red, the board bot opens a `bug` ticket in that repository, links the report, and puts the ticket on the board. For platform, minbot does this, and the reports go to [platform #1366](https://github.com/tangentcode/platform/issues/1366). Examples are [platform #1457](https://github.com/tangentcode/platform/issues/1457), [platform #1459](https://github.com/tangentcode/platform/issues/1459) and [platform #1540](https://github.com/tangentcode/platform/issues/1540).
+- A run that was killed, timed out, or failed in setup has no result. It is not a pass, and the next hourly check tries again.
+- A check that skips because main has no new merges posts nothing.
+
+### One test suite at a time on tcode
+
+On 2026-12-30 the maintainer agreed that only one test suite runs at a time on tcode while he renders videos. Every suite on tcode takes the shared lock `~/.cache/test-slot/serial.lock` before it runs, and waits for it when another suite holds it. The file `~/.config/test-slot-serial.off` turns this off. Time spent waiting for the lock does not count against a suite's time limit. This covers the platform merge checks, the hourly full CI, and the tangentswarm merge gate and deploy.
+
+### Each repository
+
+| Repository | Fast unit tier at merge and deploy | Full suite hourly on main |
+|---|---|---|
+| tangentcode/platform | The bounded `unit-core` and `unit-*` suites of `scripts/test-suites` for the changed areas, plus the changed test files. Never the whole Vitest suite, and never the `mna-app` or `mna-diagram` drives. | `~/bin/platform-full-ci`, started by `platform-full-ci.timer`. Reports on [platform #1366](https://github.com/tangentcode/platform/issues/1366). |
+| tangentcode/tangentswarm | Today the Ready merge gate and the deploy still run the whole pytest suite, about 11 minutes each. [tangentswarm #1026](https://github.com/tangentcode/tangentswarm/issues/1026) changes this to a fixed unit subset and adds the hourly full run. | Not set up yet. [tangentswarm #1026](https://github.com/tangentcode/tangentswarm/issues/1026) adds it, with the same reporting and red-run handling as platform. |
+
 ## Round limit
 
 <!-- rule:review-round-limit -->
