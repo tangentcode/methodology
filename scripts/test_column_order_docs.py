@@ -76,6 +76,13 @@ class ColumnOrderTest(unittest.TestCase):
             with self.subTest(name):
                 self.assert_in_order(table_columns(name, header))
 
+    def test_each_side_state_of_the_rule_has_a_row(self):
+        """tangentswarm #1012: Deferred is a hold column on every board."""
+        columns = table_columns('workflow.md', '| Column | Holds |')
+        for name in ('Needs Input', 'Blocked', 'Deferred', 'Canceled'):
+            with self.subTest(name):
+                self.assertIn(name, columns)
+
     def test_setup_list_matches_its_table(self):
         text = read('board-manager-setup.md')
         found = re.search(r'with these options, in this sequence: (.*?)\.', text)
