@@ -482,6 +482,19 @@
       "ai_enforced": false
     },
     {
+      "id": "workflow-agent-cloud",
+      "file": "workflow.md",
+      "heading": "The Agent field and the cloud label",
+      "text": "The Agent field (claude, codex, gemini; empty means the board default, claude) picks which agent works a card, and the cloud label runs it in that agent's vendor cloud instead of a local tmux worker on tcode; the Backlog pull and the launch read both, review and merge do not change, cloud and old agent:<name> labels are removed at Done, and the Agent field stays as a record.",
+      "reason": {
+        "repo": "tangentcode/methodology",
+        "number": 455,
+        "state": "open"
+      },
+      "implementation": [],
+      "ai_enforced": true
+    },
+    {
       "id": "workflow-stop-the-line",
       "file": "workflow.md",
       "heading": "Stop the line: the methodology board comes first",

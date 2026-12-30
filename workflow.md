@@ -37,6 +37,49 @@ The `slow-track` label is the opposite of `fast-track`. It keeps low-priority wo
 - While pickup is on, slow-track tickets come after every other Backlog ticket in the pick order.
 - The label only affects the start of new work. A slow-track pull request that is already in flight keeps its place in every queue.
 
+### The Agent field and the cloud label
+
+<!-- rule:workflow-agent-cloud -->
+<div class="rule-note" id="rule-workflow-agent-cloud"><a class="rule-id" href="#rule-workflow-agent-cloud">workflow-agent-cloud</a> <a class="rule-reason octicon-issue-opened" href="https://github.com/tangentcode/methodology/issues/455" title="Reason">Reason #455</a> <span class="rule-ai" title="No code enforces all of this rule. An AI that reads the docs enforces it.">AI-enforced</span></div>
+<!-- /rule -->
+
+This rule is from the maintainer, 2026-12-30 ([methodology #455](https://github.com/tangentcode/methodology/issues/455)). Some tickets are worked by an agent other than Claude, and some by a worker in a vendor's cloud instead of a worker on tcode. The first such ticket is [tangentproofs/laptop #88](https://github.com/tangentproofs/laptop/issues/88), which goes to Codex cloud.
+
+**The Agent field.** Each board has a single-select field named Agent on its GitHub Project. Its values are the model families `claude`, `codex`, and `gemini`. The field says which agent works the card.
+
+- An empty Agent field means the default agent of the board. Today that default is Claude, in a local tmux worker on tcode.
+- The values name model families, not products. There is no separate `jules` value: Jules is the cloud runner of the gemini family (see the table below).
+- Only the maintainer, or a bot that he told, sets the Agent field. The swarm reads it. It does not change it, except to copy it (see below).
+
+**The `cloud` label.** The `cloud` label says where the worker runs. A card with the `cloud` label runs in the cloud of its agent's vendor, not in a local tmux worker on tcode. A card with no `cloud` label runs locally, as it does now.
+
+| Agent | No `cloud` label | With the `cloud` label |
+|---|---|---|
+| empty (the board default) or `claude` | Local Claude CLI in a tmux window on tcode | Claude cloud (`claude --cloud`) |
+| `codex` | Local Codex CLI in a tmux window on tcode | Codex cloud (`codex exec --cloud`) |
+| `gemini` | Local Gemini CLI in a tmux window on tcode | Jules, Google's cloud agent (`jules remote new`, or the Jules API) |
+
+**What reads them.**
+
+- The Backlog pull and the launch read the Agent field and the `cloud` label of the issue, and they pick the worker from the table above.
+- Until the launch of cloud and non-Claude workers exists, local pickup skips a card with the `cloud` label, or with an Agent value other than empty or `claude`. The card stays in Backlog, and no local Claude worker starts on it. See [tangentswarm #1029](https://github.com/tangentcode/tangentswarm/issues/1029) and [tangentswarm #1030](https://github.com/tangentcode/tangentswarm/issues/1030).
+- A local worker for codex or gemini (no `cloud` label) starts only when the swarm knows how to run that CLI in tmux. Until then, the card stays in Backlog, and the coordinator posts one comment that says so. It does not go to Needs Input, because that column is only for a real question for the maintainer.
+- A cloud worker takes no worker slot on tcode and does not count toward the load gate.
+- When a cloud worker starts, the coordinator posts the cloud thread or session id in a comment on the issue, so the worker can be resumed and its transcript found.
+- A cloud worker opens its draft pull request the normal way. After that, the pull request follows the usual columns and gates: review, Auto Review, the tests, Staging, Human Review, Ready, and the merge. The Agent field and the `cloud` label change only which worker does the work and where it runs.
+- The stall and live-worker checks treat a running cloud run as a live worker, although it has no tmux window.
+- When a card returns for rework, the same agent and the same place do the rework. A cloud worker is resumed by its recorded thread or session id, not replaced by a local Claude worker.
+- The tools copy the `cloud` label from the issue onto its pull request, like `fast-track`. When the pull request opens, the swarm copies the Agent value of the issue card onto the pull request card.
+- A change of the Agent field or the `cloud` label after the worker started does not switch the running worker.
+
+**The Runner and Worker fields.** The Runner field (tmux or cursor-cloud) and the Worker field are a record that the swarm writes at launch: where the worker ran, and its session. The Agent field and the `cloud` label are the request: which worker to start. The two pairs stay separate.
+
+**At Done.** When an item reaches Done, the swarm removes the `cloud` label from it, and any old `agent:<name>` label, together with `fast-track`, `blocked`, and `slow-track`. The Agent field stays as it is, as a record of which agent did the work. An item that is canceled keeps its labels.
+
+**Which boards.** The Agent field exists on every board, so each board looks the same. Only a board whose swarm config enables an agent route starts a cloud or non-Claude worker. On every board, also one with no route enabled, local pickup skips a card marked for the cloud or for another agent, so it never starts the wrong worker. A tracking-only board starts no worker at all, so the field and the label start nothing there, unless a card opted in to a swarm worker.
+
+**The old `agent:<name>` labels.** The Agent field replaces the `agent:<name>` labels. When the Agent field exists on a board, the board bot sets the field of each card that has an `agent:<name>` label to that name, and then removes the label from the card. Until then, the swarm reads an `agent:<name>` label as a fallback. The label definitions stay in the repository. The `runner:cloud` label was already renamed to `cloud`.
+
 ### Stop the line: the methodology board comes first
 
 <!-- rule:workflow-stop-the-line -->
