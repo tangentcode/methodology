@@ -60,6 +60,11 @@ The examples come from the original team. In that team, MethBot is the manager a
   - Verify: `gh label list -R OWNER/REPO` on each repository of the board.
   - If missing: a person cannot mark a ticket, or a bot invents a label with a different spelling that no tool reads.
 
+- [ ] **The Agent field and the `cloud` label.** The board has a single-select field named Agent, with the values `claude`, `codex`, and `gemini`. Each repository on a board that uses cloud workers has the `cloud` label. The swarmbot and the board bots add the field after the rule is agreed.
+  - Why: the Backlog pull and the launch read the field and the label to pick which agent works a card, and whether it runs in that agent's vendor cloud or in a local tmux worker on tcode. An empty field means the board default, Claude on tcode. See [The Agent field and the cloud label](workflow.md#the-agent-field-and-the-cloud-label).
+  - Verify: `gh project field-list N --owner ORG` shows the Agent field with those three values. `gh label list -R OWNER/REPO` shows `cloud` where cloud workers are used. A Backlog card with the `cloud` label, or with Agent set to `codex` or `gemini`, does not get a local Claude worker.
+  - If missing: local pickup starts a local Claude worker on a card that was meant for another agent or for the cloud. The first such card is [tangentproofs/laptop #88](https://github.com/tangentproofs/laptop/issues/88).
+
 - [ ] **Blocking between tickets.** A ticket that waits for another ticket uses the native "Blocked by" relationship of GitHub issues, not "Depends on #N" text.
   - Why: the tools read the relationship through the API before they start a worker. They do not read free text.
   - Verify: add a "Blocked by" link to a Backlog issue. The fill must skip it until the blocker closes.
