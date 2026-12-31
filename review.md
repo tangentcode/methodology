@@ -73,20 +73,20 @@ Workers still run only the test files they add or change, through the shared tes
 ### A red hourly run
 
 - Each run that executes posts a commit status on the tested main commit and a report comment on the repository's results issue. It also tells the board bot.
-- When the run is red, the board bot opens a `bug` ticket in that repository, links the report, and puts the ticket on the board. For platform, minbot does this, and the reports go to [platform #1366](https://github.com/tangentcode/platform/issues/1366). Examples are [platform #1457](https://github.com/tangentcode/platform/issues/1457), [platform #1459](https://github.com/tangentcode/platform/issues/1459) and [platform #1540](https://github.com/tangentcode/platform/issues/1540).
+- When the run is red, the board bot, or the swarm for tangentswarm, opens a `bug` ticket in that repository, links the report, and puts the ticket on the board. For platform, minbot does this, and the reports go to [platform #1366](https://github.com/tangentcode/platform/issues/1366). Examples are [platform #1457](https://github.com/tangentcode/platform/issues/1457), [platform #1459](https://github.com/tangentcode/platform/issues/1459) and [platform #1540](https://github.com/tangentcode/platform/issues/1540).
 - A run that was killed, timed out, or failed in setup has no result. It is not a pass, and the next hourly check tries again.
 - A check that skips because main has no new merges posts nothing.
 
 ### One test suite at a time on tcode
 
-On 2026-12-30 the maintainer agreed that only one test suite runs at a time on tcode while he renders videos. Every suite on tcode takes the shared lock `~/.cache/test-slot/serial.lock` before it runs, and waits for it when another suite holds it. The file `~/.config/test-slot-serial.off` turns this off. Time spent waiting for the lock does not count against a suite's time limit. This covers the platform merge checks, the hourly full CI, and the tangentswarm merge gate and deploy.
+On 2026-12-30 the maintainer agreed that only one test suite runs at a time on tcode while he renders videos. Every suite on tcode takes the shared lock `~/.cache/test-slot/serial.lock` before it runs, and waits for it when another suite holds it. The file `~/.config/test-slot-serial.off` turns this off. Time spent waiting for the lock does not count against a suite's time limit. This covers the platform merge checks, the hourly full runs of platform and tangentswarm, and the tangentswarm merge gate and deploy.
 
 ### Each repository
 
 | Repository | Fast unit tier at merge and deploy | Full suite hourly on main |
 |---|---|---|
 | tangentcode/platform | The bounded `unit-core` and `unit-*` suites of `scripts/test-suites` for the changed areas, plus the changed test files. Never the whole Vitest suite, and never the `mna-app` or `mna-diagram` drives. | `~/bin/platform-full-ci`, started by `platform-full-ci.timer`. Reports on [platform #1366](https://github.com/tangentcode/platform/issues/1366). |
-| tangentcode/tangentswarm | Today the Ready merge gate and the deploy still run the whole pytest suite, about 11 minutes each. [tangentswarm #1026](https://github.com/tangentcode/tangentswarm/issues/1026) changes this to a fixed unit subset and adds the hourly full run. | Not set up yet. [tangentswarm #1026](https://github.com/tangentcode/tangentswarm/issues/1026) adds it, with the same reporting and red-run handling as platform. |
+| tangentcode/tangentswarm | Every test file that is not in the checked-in list `tests/full-only.txt`. The set does not depend on the change, and a new test file is in it. The deploy does not run the tests again for a tree that passed before the merge. | `python -m tangentswarm.hourlyci run`, started by `swarm-hourly-tests.timer` at half past each hour. Reports on [tangentswarm #1041](https://github.com/tangentcode/tangentswarm/issues/1041). The swarm opens the `bug` ticket of a red run itself, and only while no earlier one is open. |
 
 ## Round limit
 

@@ -1013,7 +1013,7 @@
       "id": "review-test-tiers",
       "file": "review.md",
       "heading": "Test tiers",
-      "text": "Every board repository runs a fast unit tier at merge and deploy, and the full suite hourly on main; a red hourly run gets a bug ticket from the board bot; one test suite runs at a time on tcode through the shared serial lock.",
+      "text": "Every board repository runs a fast unit tier at merge and deploy, and the full suite hourly on main; a red hourly run gets a bug ticket from the board bot, or from the swarm for tangentswarm; one test suite runs at a time on tcode through the shared serial lock.",
       "reason": {
         "repo": "tangentcode/tangentswarm",
         "number": 1026,
